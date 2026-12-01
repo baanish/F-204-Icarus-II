@@ -26,7 +26,7 @@ def portable_record(value):
     if isinstance(value, str):
         result = portable_text(value)
         normalized = result.replace('\\', '/')
-        checkout = re.fullmatch(r'[A-Za-z]:/(?:[^/]+/)*F-240-Icarus-II/(t3-[0-9a-f]+)', normalized)
+        checkout = re.fullmatch(r'[A-Za-z]:/(?:[^/]+/)+(t3-[0-9a-f]+)', normalized)
         if checkout:
             return 'checkout:' + checkout[1]
         if normalized == ROOT.as_posix():
