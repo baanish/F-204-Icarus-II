@@ -26,11 +26,11 @@ def portable_record(value):
     if isinstance(value, str):
         result = portable_text(value)
         normalized = result.replace('\\', '/')
+        if normalized == ROOT.as_posix():
+            return '.'
         checkout = re.fullmatch(r'[A-Za-z]:/(?:[^/]+/)+(t3-[0-9a-f]+)', normalized)
         if checkout:
             return 'checkout:' + checkout[1]
-        if normalized == ROOT.as_posix():
-            return '.'
         if normalized.startswith(REPO_PREFIXES):
             result = normalized
         return result
