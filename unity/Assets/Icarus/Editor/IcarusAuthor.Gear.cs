@@ -31,6 +31,16 @@ namespace Icarus.Editor
         // share of its 0.5285 m travel (the Revoker's 200000 sat it at 24.0%). Damping keeps the Ifrit nose's ratio, 0.443,
         // on the 2590 kg it carries.
         private const float NoseSpringRate = 268698f, NoseDampingRate = 23347f;
+        // The main legs keep the aircraft upright in a turn on the runway, where the tyres push sideways at up to their
+        // 0.8 grip (LandingGear.cs:650-654). Rigid, the Icarus tips at half its track over its CG height: 1.24 m over
+        // 1.568 m (CG y 0.023 above the free contacts at y -1.545) is 0.79, at the grip, where every stock jet sits at 0.86
+        // or more. Each degree the body leans on its springs takes the CG outboard and the tipping point lower, so the
+        // springs hold the lean to 7% of it: roll stiffness springRate x track^2 / 2 at 14 times the overturning moment
+        // at maxWeight, 11438 kg x 9.81 x 1.568 m, on the 2.48 m track, gives 800000 N/m. The Revoker's 400000 lost 14%.
+        // Damping is 0.7 of critical on the 4424 kg each carries, 0.7 x 2 x sqrt(springRate x 4424) = 83288 N s/m: lighter,
+        // legs this stiff throw the jet back up at touchdown and the tail hook skips the wires; heavier, they pass the
+        // touchdown into the tail's joint near its break limit.
+        private const float MainSpringRate = 800000f, MainDampingRate = 83288f;
         // The share of a leg's carrier mass that leaves with it when the wheel breaks off: LandingGear.BreakWheel takes
         // LandingGear.mass from the carrier's Rigidbody and gives it to the falling leg, so it must stay under the carrier's.
         private const float GearBreakShare = 0.5f;
@@ -332,6 +342,11 @@ namespace Icarus.Editor
                 {
                     Prop(so, "springRate").floatValue = NoseSpringRate;
                     Prop(so, "dampingRate").floatValue = NoseDampingRate;
+                }
+                else
+                {
+                    Prop(so, "springRate").floatValue = MainSpringRate;
+                    Prop(so, "dampingRate").floatValue = MainDampingRate;
                 }
                 // LandingGear writes extendedDrag over the host's whole dragArea, so it carries the host's own share and the
                 // drag of every leg on that host (both mains write the same value onto the root).
