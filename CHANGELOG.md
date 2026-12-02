@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- The main gear springs are twice as stiff, so the Icarus no longer nearly tips over when you turn on the runway at takeoff speed.
+
 ## 0.4.2
 
 - The tip tanks no longer carry nav lenses of their own. Those lenses looked lit but gave off no light. With tip tanks fitted, the tanks hide part of the wingtip position lights.
