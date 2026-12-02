@@ -36,7 +36,9 @@ class RecordPathTests(unittest.TestCase):
         self.assertEqual(portable_text(text),
                          'Source: art/textures/generated/part.png.\n- .cache\\review\\guide.png')
         self.assertEqual(portable_record('Z:\\old\\art\\textures\\part.png'), 'art/textures/part.png')
-        self.assertEqual(portable_record('X:/old/F-240-Icarus-II/t3-123abc'), 'checkout:t3-123abc')
+        self.assertEqual(portable_record('X:/old/any checkout/t3-123abc'), 'checkout:t3-123abc')
+        with patch('record_paths.ROOT', Path('X:/work/t3-456def')):
+            self.assertEqual(portable_record('X:/work/t3-456def'), '.')
 
     def test_conversion_updates_transitive_hashes_and_is_idempotent(self):
         spec = importlib.util.spec_from_file_location('convert_records', ROOT / 'tools/Make-TextureRecordsPortable.py')

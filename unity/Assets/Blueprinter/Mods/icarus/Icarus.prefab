@@ -39285,8 +39285,8 @@ MonoBehaviour:
   bumpStop: {fileID: 1867366422023685826}
   unsprung: {fileID: 7787397503337011348}
   suspensionTravel: 0.6300001
-  springRate: 400000
-  dampingRate: 50000
+  springRate: 800000
+  dampingRate: 83288
   castPoint: {fileID: 6286332524166913015}
   wheelRadius: 0.3300001
   wheels:
@@ -47750,8 +47750,8 @@ MonoBehaviour:
   bumpStop: {fileID: 7201882040333577162}
   unsprung: {fileID: 7729931320147590905}
   suspensionTravel: 0.6300001
-  springRate: 400000
-  dampingRate: 50000
+  springRate: 800000
+  dampingRate: 83288
   castPoint: {fileID: 911090727816192347}
   wheelRadius: 0.3300001
   wheels:
