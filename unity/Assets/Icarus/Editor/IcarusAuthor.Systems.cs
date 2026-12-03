@@ -191,6 +191,10 @@ namespace Icarus.Editor
             var landingLight = root.Find("gearlight_F") ?? throw new MissingReferenceException("rescued gearlight_F");
             landingLight.SetParent(FindDeep(b.Root.transform, "gear_leg_N_hinge"), true);
             landingLight.SetPositionAndRotation(b.Blockout.Local("light_landing"), Quaternion.LookRotation(new Vector3(0f, -0.07f, 1f), Vector3.up));
+            // The lamp shines from gear extending on, and as the nose leg swings down its beam turns from straight up to ahead,
+            // through the cockpit above the well. Its light casts no shadows, so it would light the inner glass from inside; keep the
+            // cockpit layer out of its reach.
+            landingLight.GetComponent<Light>().cullingMask &= ~(1 << CockpitLayer);
             var gearLightEntry = Enumerable.Range(0, Prop(navLights, "navLights").arraySize).Select(Prop(navLights, "navLights").GetArrayElementAtIndex)
                 .Single(e => e.FindPropertyRelative("gear").objectReferenceValue != null);
             gearLightEntry.FindPropertyRelative("part").objectReferenceValue = b.Part("gear_leg_N");

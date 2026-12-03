@@ -143,6 +143,8 @@ namespace Icarus.Editor
                 if (found.Length != 1) p.Add($"{found.Length} objects named {name}");
                 else if (!b.Placed.Contains(found[0])) p.Add(name + " left at its Revoker offset");
             }
+            if (b.Root.GetComponentsInChildren<Light>(true).Any(l => l.name == "gearlight_F" && (l.cullingMask & 1 << CockpitLayer) != 0))
+                p.Add("the nose leg's landing lamp lights the cockpit layer");
             var bayAudio = b.Root.GetComponentsInChildren<AudioSource>(true).Where(a => a.transform.name.StartsWith("weaponbay", StringComparison.Ordinal)).ToArray();
             if (bayAudio.Length > 0) p.Add("bay audio remains");
             return $"{navLights.arraySize} nav lights with parts, stock 14 triangle wing lenses, white rear dome and generated formation lenses with stock switching, {effects.Length} effects and markers placed, no beacons, separate antennas or bay audio";
