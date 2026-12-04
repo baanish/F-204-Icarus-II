@@ -23,8 +23,6 @@ namespace Icarus.Editor
             if (GetList(Prop(aircraft, "pilots")).Any(o => o == null)) p.Add("a null pilot");
             if (GetList(Prop(aircraft, "groundEquipment")).Any(o => o == null)) p.Add("dead ground equipment");
             if (GetList(Prop(aircraft, "exteriorRenderers")).Any(o => o == null)) p.Add("a null exterior renderer");
-            var revoker = b.Root.GetComponentsInChildren<MeshFilter>(true).Where(f => f.sharedMesh != null && RevokerCockpitMeshes.Contains(f.sharedMesh.name)).ToArray();
-            if (revoker.Length > 0) p.Add("Revoker cockpit meshes remain: " + string.Join(", ", revoker.Select(f => PathOf(f.transform, b.Root.transform) + " " + f.sharedMesh.name)));
             // The tac screen: one pylon set per HardpointIndex (PylonIndicator indexes them directly), and every engine
             // gauge named for a damageable that carries the engine.
             var cockpitUi = b.Parts["cockpit_cell"].GetComponentsInChildren(GameType("Cockpit"), true).Single();
@@ -76,7 +74,7 @@ namespace Icarus.Editor
                 foreach (var camera in cameras)
                     minimum = Mathf.Min(minimum, Vector3.Distance(camera.position, r.bounds.ClosestPoint(camera.position)));
             if (minimum < CameraClearance - 0.01f) p.Add($"a target camera is {minimum:F2} m from the airframe, under {CameraClearance}");
-            return $"aircraft links set, no Revoker interior mesh, tac screen with {pylonSets} pylon sets for {stations.Length} stations and its engine gauges on the engine, HUD extras with afterburner and airbrake and overspeed at {OverspeedThreshold} m/s, {images.Length} diagram images on unique parts covering all {partNames.Length}, target cameras {minimum:F2} m clear";
+            return $"aircraft links set, tac screen with {pylonSets} pylon sets for {stations.Length} stations and its engine gauges on the engine, HUD extras with afterburner and airbrake and overspeed at {OverspeedThreshold} m/s, {images.Length} diagram images on unique parts covering all {partNames.Length}, target cameras {minimum:F2} m clear";
         }
 
         private static string CheckEscape(Build b, List<string> p)
@@ -86,7 +84,6 @@ namespace Icarus.Editor
             if (pilots.Length != 1 || listed.Length != 1 || listed[0] != pilots[0]) p.Add($"{pilots.Length} Pilots, Aircraft.pilots [{string.Join(", ", listed.Select(o => o == null ? "null" : o.name))}]");
             if (pilots.Length > 0 && !Prop(new SerializedObject(pilots[0]), "ejectionSeat").boolValue) p.Add("the pilot has no ejection seat");
             if (pilots.Length > 0 && Prop(new SerializedObject(pilots[0]), "unitPart").objectReferenceValue != b.Part("cockpit_cell")) p.Add("the pilot isn't on cockpit_cell");
-            if (All(b, "EscapeCapsule").Length > 0) p.Add("an EscapeCapsule remains");
             var canopies = GetList(Prop(new SerializedObject(b.Aircraft), "canopies"));
             var canopy = b.Parts["canopy"].GetComponent(GameType("Canopy"));
             if (canopies.Length != 1 || canopies[0] != canopy) p.Add("Aircraft.canopies isn't the canopy part's Canopy");

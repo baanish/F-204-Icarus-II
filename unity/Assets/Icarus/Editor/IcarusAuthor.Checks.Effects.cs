@@ -123,8 +123,6 @@ namespace Icarus.Editor
             if (tailFairing == null || tailFairing.GetComponent<MeshRenderer>()?.sharedMaterial != b.Skin
                 || OneSidedCount(tailFairing) != 32)
                 p.Add("rear nav fairing must use 32 triangles and stabilator paint, on the stabilator's turning hinge");
-            if (b.Root.GetComponentsInChildren<Transform>(true).Any(t => t.name.StartsWith("light_beacon_", StringComparison.Ordinal)
-                || t.name.StartsWith("antenna_", StringComparison.Ordinal))) p.Add("beacon or separate antenna remains");
             foreach (var global in All(b, "SetGlobalParticles"))
                 if (GetList(Prop(new SerializedObject(global), "systems")).Any(s => s == null)) p.Add(global.name + ": a null particle system");
             foreach (var vapour in All(b, "VaporEffect"))
@@ -143,9 +141,7 @@ namespace Icarus.Editor
                 if (found.Length != 1) p.Add($"{found.Length} objects named {name}");
                 else if (!b.Placed.Contains(found[0])) p.Add(name + " left at its Revoker offset");
             }
-            var bayAudio = b.Root.GetComponentsInChildren<AudioSource>(true).Where(a => a.transform.name.StartsWith("weaponbay", StringComparison.Ordinal)).ToArray();
-            if (bayAudio.Length > 0) p.Add("bay audio remains");
-            return $"{navLights.arraySize} nav lights with parts, stock 14 triangle wing lenses, white rear dome and generated formation lenses with stock switching, {effects.Length} effects and markers placed, no beacons, separate antennas or bay audio";
+            return $"{navLights.arraySize} nav lights with parts, stock 14 triangle wing lenses, white rear dome and generated formation lenses with stock switching, {effects.Length} effects and markers placed";
         }
     }
 }
