@@ -128,7 +128,7 @@ namespace Icarus.Editor
             {
                 Object.DestroyImmediate(probe.gameObject);
             }
-            return $"one pilot with an ejection seat, no capsule, the canopy part ejects, the seat clears {airframe.Length} colliders at {RailCollidable} and {RailEnd} m";
+            return $"one pilot with an ejection seat, the canopy part ejects, the seat clears {airframe.Length} colliders at {RailCollidable} and {RailEnd} m";
         }
 
         // The renderers the cockpit view draws (Cockpit rule 1): the joined interior, both inner frames, both inner panes, the
