@@ -372,7 +372,7 @@ def local_paths(stage, model):
     folder anywhere, and in the model files any absolute drive path. Folders are sought without their drive too: a
     path left in a fixed-size .blend field after a shorter one was saved over it can have lost its first bytes."""
     folders = {ROOT, model.resolve(), Path.home()}
-    needles = {form[len(folder.drive):].encode() for folder in folders for form in (str(folder), folder.as_posix())}
+    needles = {form[len(folder.anchor):].encode() for folder in folders for form in (str(folder), folder.as_posix())}
     found = []
     for path in sorted(p for p in stage.rglob('*') if p.is_file()):
         data = path.read_bytes()
