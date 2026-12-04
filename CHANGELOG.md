@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4
+
+- The landing lamp no longer lights up the inside of the canopy as the gear comes down.
+
 ## 0.4.3
 
 - The main gear springs are twice as stiff, so the Icarus no longer nearly tips over when you turn on the runway at takeoff speed.
