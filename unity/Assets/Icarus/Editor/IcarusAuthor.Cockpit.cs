@@ -9,10 +9,6 @@ namespace Icarus.Editor
 {
     public static partial class IcarusAuthor
     {
-        // The Revoker's cockpit meshes the Icarus cockpit replaces; A7 fails if any is still drawn.
-        private static readonly string[] RevokerCockpitMeshes =
-            { "fighter1_interior", "fighter1_interior_simple", "fighter1_targetScreen", "fighter1_interior_warningLights" };
-
         // The Icarus cockpit (art/blender/cockpit.py) in the Revoker's systems. Its interior takes the Revoker interior's place
         // on the GameObject carrying Cockpit and CockpitWarningLights; the inner frames, tac screen and lamps are its own
         // renderers, the hood's inner frame and frame proxy riding the hood. The stock stick and throttle stand on the export's

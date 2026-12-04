@@ -177,7 +177,7 @@ namespace Icarus.Editor
             var doomed = new List<Object>();
             foreach (var path in new[]
                      {
-                         // A3: the cannon, both canards (under the cheeks), both weapon bays with their four BayDoors.
+                         // The cannon, both canards (under the cheeks), both weapon bays with their four BayDoors.
                          "fuselage/cannon", "fuselage/cockpit/cheek_L", "fuselage/cockpit/cheek_R", "weaponbay_L", "weaponbay_R",
                          // The rest of the Revoker airframe the Icarus replaces.
                          "fuselage/wing1a_L", "fuselage/wing1a_R", "fuselage/intake_L", "fuselage/intake_R", "wing1b_L", "wing1b_R", "vstab1",

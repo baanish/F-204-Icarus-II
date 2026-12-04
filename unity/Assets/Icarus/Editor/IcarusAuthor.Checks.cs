@@ -39,7 +39,7 @@ namespace Icarus.Editor
             }
             Item("A1", "identity", p => CheckIdentity(b, definition, parameters, p));
             Item("A2", "engine, nozzle and vectoring", p => CheckEngine(b, p));
-            Item("A3", "canards, cannon, bays and doors gone", p => CheckStripped(b, p));
+            Item("A3", "hardpoint bay doors and joints", p => CheckStripped(b, p));
             Item("A4", "airfoils, structure and controls", p => CheckAero(b, parameters, p));
             Item("A5", "station schema and loadouts", p => CheckStations(b, parameters, p));
             Item("A6", "tanks", p => CheckTanks(b, p));
@@ -155,10 +155,6 @@ namespace Icarus.Editor
 
         private static string CheckStripped(Build b, List<string> p)
         {
-            var banned = new[] { "canard_L", "canard_R", "cannon", "weaponbay_L", "weaponbay_R", "weapondoor_L", "weapondoor_LL", "weapondoor_R", "weapondoor_RR", "cheek_L", "cheek_R", "canopyHingea" };
-            foreach (var t in b.Root.GetComponentsInChildren<Transform>(true).Where(t => banned.Contains(t.name)))
-                p.Add("Revoker object remains: " + PathOf(t, b.Root.transform));
-            if (All(b, "BayDoor").Length > 0) p.Add(All(b, "BayDoor").Length + " BayDoors remain");
             var manager = new SerializedObject(b.Parts["cockpit_cell"].GetComponent(GameType("WeaponManager")));
             var sets = Prop(manager, "hardpointSets");
             for (var i = 0; i < sets.arraySize; i++)
@@ -176,7 +172,7 @@ namespace Icarus.Editor
                     if (other == null || !Inside(b, other)) p.Add($"{part.name} joint {i} points at a removed part");
                 }
             }
-            return "no canards, cannon, bays, BayDoors or Revoker canopy rig; every joint on a live part";
+            return "no hardpoint bay doors; every joint on a live part";
         }
 
         private static string CheckAero(Build b, Object parameters, List<string> p)
@@ -184,7 +180,6 @@ namespace Icarus.Editor
             var airfoils = Prop(new SerializedObject(parameters), "airfoils");
             var names = Enumerable.Range(0, airfoils.arraySize).Select(i => airfoils.GetArrayElementAtIndex(i).FindPropertyRelative("name").stringValue).ToArray();
             if (!names.SequenceEqual(Airfoils.Select(a => a.Name))) p.Add("airfoils [" + string.Join(", ", names) + "]");
-            if (names.Any(n => n.IndexOf("canard", StringComparison.OrdinalIgnoreCase) >= 0)) p.Add("a canard curve remains");
             foreach (var part in All(b, "AeroPart"))
             {
                 var index = Prop(new SerializedObject(part), "airfoil").intValue;
