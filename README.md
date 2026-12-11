@@ -24,7 +24,7 @@ Version 0.4.4 is a prerelease. See the [changelog](CHANGELOG.md) for what change
 
 ## Requirements
 
-- Nuclear Option. The current build is made against game version 0.34.2.
+- Nuclear Option. Each release's notes give the game version it was built against.
 - [BepInEx 5](https://github.com/BepInEx/BepInEx) installed in the game.
 - Blueprinter 2.1.1 or later, which loads the aircraft content.
 

@@ -37,13 +37,14 @@ class ReleaseToolsTests(unittest.TestCase):
         self.env = self.painted_hashes(b"painted livery")
 
     def package(self, *, local=False, extra=None, mismatch=False, metadata=None, sources=None, kit_root=None,
-                invalid_kit_png=None, invalid_kit_data=b"placeholder text", plugin=b"plugin"):
+                invalid_kit_png=None, invalid_kit_data=b"placeholder text", plugin=b"plugin", game_version="0.34.6"):
+        (self.root / "game-version.txt").write_text(game_version)
         meta = {
             "id": "baanish.icarus", "sourceCommit": "a" * 40, "local": local,
             "bundle": {"fileName": "icarus_0.0.1.nobp", "hash": "sha256:" + sha256(b"bundle")},
             "artifact": {
                 "fileName": "Icarus.dll", "version": "0.0.1", "category": "preRelease",
-                "type": "plugin", "gameVersion": "0.34.2", "downloadUrl": "",
+                "type": "plugin", "gameVersion": game_version, "downloadUrl": "",
                 "hash": "sha256:" + sha256(plugin),
                 "dependencies": [{"id": "com.nikkorap.blueprinter", "version": "2.1.1"}],
             },
@@ -98,7 +99,7 @@ class ReleaseToolsTests(unittest.TestCase):
             for path in kit.expected_files(kit.specifications()):
                 data = kit_payload.get(path, png.getvalue() if path.endswith(".png") else b"kit fixture")
                 archive.writestr(zipfile.ZipInfo(f"{top}/{path}", date_time=kit.FIXED_TIME), data)
-        (self.root / "RELEASE-NOTES.md").write_text("Prerelease, Blueprinter required.")
+        (self.root / "RELEASE-NOTES.md").write_text(f"Built against Nuclear Option {game_version}. Requires Blueprinter.")
         self.assets = names + ["RELEASE-NOTES.md", "SHA256SUMS.txt"]
         self.checksums()
 
@@ -117,10 +118,16 @@ class ReleaseToolsTests(unittest.TestCase):
         self.package()
         result = self.verify()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.package(local=True)
+        self.package(local=True, game_version="0.35.0")
         self.assertNotEqual(self.verify().returncode, 0)
         result = self.verify("-AllowLocal")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_game_version_must_match_the_build(self):
+        self.package(metadata=lambda m: m["artifact"].update(gameVersion="0.34.2"))
+        self.assertIn("Packaged meta.json", self.verify().stderr)
+        (self.root / "game-version.txt").write_text("0.34.2")
+        self.assertIn("Release notes must match", self.verify().stderr)
 
     def test_verification_requires_roundel_references(self):
         self.package()
@@ -273,6 +280,7 @@ class ReleaseToolsTests(unittest.TestCase):
         self.package()
         base = "https://github.com/baanish/F-204-Icarus-II/releases"
         release = {"tag_name": TAG, "draft": False, "prerelease": True,
+                   "body": (self.root / "RELEASE-NOTES.md").read_text(),
                    "html_url": f"{base}/tag/{TAG}", "assets": [
                        {"name": name, "browser_download_url": f"{base}/download/{TAG}/{name}",
                         "size": (self.root / name).stat().st_size,
@@ -284,6 +292,9 @@ class ReleaseToolsTests(unittest.TestCase):
             return self.verify("-ReleaseJson", str(path))
         result = verify_release()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        release["body"] = "Built against Nuclear Option 0.34.2. Requires Blueprinter."
+        self.assertIn("Release notes must match", verify_release().stderr)
+        release["body"] = (self.root / "RELEASE-NOTES.md").read_text()
         release["assets"].reverse()
         self.assertIn("NOMM archive first", verify_release().stderr)
         release["assets"].reverse()

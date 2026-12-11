@@ -10,7 +10,7 @@ The build has only been run on the developer's machine. If a step fails on yours
 - The .NET SDK (8 or later).
 - Python 3.10 or later, available as `python`. The build and the public file check need NumPy, Pillow and SciPy. Install them with `python -m pip install numpy pillow scipy`.
 - Unity Editor **2022.3.62f2**.
-- A purchased copy of Nuclear Option **0.34.2** with BepInEx 5 installed in it. The build reads the game's assemblies and BepInEx's from there. The build finds the game in your Steam libraries. If it can't, set `NUCLEAR_OPTION_DIR` to the game folder.
+- A purchased copy of Nuclear Option with BepInEx 5 installed in it. The build reads the game's assemblies and BepInEx's from there and records the game's version in `build/game-version.txt`. The build finds the game in your Steam libraries. If it can't, set `NUCLEAR_OPTION_DIR` to the game folder.
 - An export of your game install from **AssetRipper 2.0.0** (Script Content Level **Level 1**, Script Export Format **Decompilation**). The repository holds no game assets; the build clones the FS-12 Revoker and other stock settings from your local import.
 
 ## Get the textures (once per clone)
@@ -27,10 +27,12 @@ If the check reports files that differ right after cloning, the LFS download is 
 
 The build reads only the committed exports and shipped maps. The generated images the skin maps are composed from are not in git; only [rebuilding the skin](#rebuild-the-skin) needs them.
 
-## Prepare the Unity project (once)
+## Prepare the Unity project
+
+When the game version changes, repeat steps 2 through 4 with a fresh asset export from the same game folder.
 
 1. Open the `unity` folder in Unity Hub and let Unity restore its packages. Blueprinter Editor is pinned to commit `9a4a8e509480cbcde901a577985d5e9cbc570d91` in `unity/Packages/manifest.json`.
-2. Open **Blueprinter > Project Setup** and enter game version `0.34.2`.
+2. Open **Blueprinter > Project Setup** and enter the version of the game you build against.
 3. Choose **Import Game Assemblies** and select your `NuclearOption.exe`. Let Unity finish compiling and reload.
 4. Import the game assets from your AssetRipper export's `ExportedProject/Assets` folder through Blueprinter's importer. They land in `Assets/Blueprinter/_donotship`, where the build looks stock assets up by path.
 5. Import **TMP Essentials** when Unity asks.
