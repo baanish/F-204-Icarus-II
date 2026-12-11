@@ -33,11 +33,21 @@ static class OriginShiftPoses
     static readonly List<(Rigidbody Body, Vector3 Position, Quaternion Rotation)> held = new List<(Rigidbody, Vector3, Quaternion)>();
     static Vector3 originBefore;
 
+    static Aircraft[] RegisteredAircraft()
+    {
+        if (!MissionManager.IsRunning)
+            return UnityEngine.Object.FindObjectsOfType<Aircraft>();
+        // Match FindObjectsOfType's active/hidden filtering and instance-ID ordering.
+        return UnitRegistry.allAircraft
+            .Where(a => a != null && a.gameObject.activeInHierarchy && (a.hideFlags & HideFlags.DontSave) == 0)
+            .OrderBy(a => a.GetInstanceID()).ToArray();
+    }
+
     static void BeforeOriginShift(FloatingOrigin __instance, Vector3 cameraPosition)
     {
         held.Clear();
         if (IcarusPlugin.FeaturesOff.Contains("origin-shift-poses") || Datum.origin == null || !ShouldShift(__instance, cameraPosition)) return;
-        foreach (Aircraft aircraft in UnityEngine.Object.FindObjectsOfType<Aircraft>())
+        foreach (Aircraft aircraft in RegisteredAircraft())
         {
             if (aircraft.definition == null || aircraft.definition.jsonKey != IcarusPlugin.JsonKey) continue;
             foreach (Rigidbody body in IcarusSystems.Parts(aircraft).Select(p => p.rb).Append(aircraft.rb)
