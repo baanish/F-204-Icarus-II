@@ -252,27 +252,31 @@ sealed class TipTanks : MonoBehaviour
         }
     }
 
+    static float FreeSpace(FuelTank cell, out UnitPart? part)
+    {
+        part = null;
+        if (cell == null) return 0f;
+        part = CellPart(cell);
+        if (part == null || part.IsDetached()) return 0f;
+        return Mathf.Max(0f, cell.GetCapacity() - cell.fuelMass);
+    }
+
     void Transfer(float dt)
     {
         float external = External;
         if (external <= 0f) return;
         List<FuelTank> cells = aircraft.GetFuelTanks();
         float room = 0f;
-        foreach (FuelTank cell in cells)
-        {
-            if (cell != null) room += Mathf.Max(0f, cell.GetCapacity() - cell.fuelMass);
-        }
+        foreach (FuelTank cell in cells) room += FreeSpace(cell, out _);
 
         float amount = Mathf.Min(room, external, TransferRate * dt);
         if (amount <= 0.0001f) return;
         foreach (FuelTank cell in cells)
         {
-            if (cell == null) continue;
-            float free = Mathf.Max(0f, cell.GetCapacity() - cell.fuelMass);
+            float free = FreeSpace(cell, out var part);
             if (free <= 0f) continue;
             float share = amount * free / room;
             cell.fuelMass += share;
-            UnitPart part = CellPart(cell);
             if (part != null && part.rb != null) part.ModifyMass(share);
         }
 
