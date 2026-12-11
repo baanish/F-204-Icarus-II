@@ -63,7 +63,7 @@ namespace Icarus.Editor
                 if (partNames.Count(n => n == image) != 1) p.Add($"damage diagram image {image} matches {partNames.Count(n => n == image)} parts");
             // The intakes are parts without an image, as on the stock Revoker's diagram, whose intakes are outside chunks
             // carrying their own skin too.
-            foreach (var part in partNames.Except(images).Except(new[] { "intake_duct_L", "intake_duct_R" }))
+            foreach (var part in partNames.Except(images).Except(new[] { "intake_duct_L", "intake_duct_R", BellyPart }))
                 p.Add($"part {part} has no damage diagram image");
             if (images.Length == 0) p.Add("no damage diagram images");
             var cameras = new[] { "camMountForward", "camMountRear" }.Select(f => (Transform)Prop(new SerializedObject(b.Parts["radome"].GetComponent(GameType("TargetCam"))), f).objectReferenceValue).ToArray();

@@ -146,8 +146,8 @@ namespace Icarus.Editor
             P("intake_duct_L", RootPart, JointClass.Primary, "fuselage/intake_L"),
             P("intake_duct_R", RootPart, JointClass.Primary, "fuselage/intake_L"),
         };
-        // 26 parts and the two intakes; the Revoker has 28.
-        private const int DesignedParts = 28;
+        private const string BellyPart = "fuselage_belly";
+        private const int DesignedParts = 29;
 
         // A part's export entry: its mesh, or for a hinged surface the hinge empty whose _visible child is the mesh.
         private static BlockoutPart MeshEntry(Blockout blockout, string name) =>
@@ -156,6 +156,7 @@ namespace Icarus.Editor
         private static void BuildParts(Build b)
         {
             PlanParts(b);
+            SplitBelly(b);
             var aeroType = GameType("AeroPart");
             var reused = b.Specs.Where(s => s.Reuse != null).ToDictionary(s => s.Name, s => s.Reuse == "" ? b.Root : b.Find(s.Reuse).gameObject);
             foreach (var spec in b.Specs)
@@ -211,6 +212,59 @@ namespace Icarus.Editor
                 b.Joints[brace.Owner].Add(brace.To);
             b.Report.Add($"parts: {b.Specs.Count} AeroParts ({Tree.Length} on the base tree), {b.Mass.Values.Sum():0} kg dry, " +
                 $"tanks {string.Join(", ", b.Tanks.Select(t => t + " " + b.Blockout.Parts[t].Number("fuel_kg")))}");
+        }
+
+        private static void SplitBelly(Build b)
+        {
+            const float skinMass = 45f, seam = -0.30f;
+            var hull = b.Meshes[RootPart].Colliders.Single();
+            var pivot = hull.bounds.center;
+            pivot.y = (hull.bounds.min.y + seam) / 2;
+            var box = new List<object> { -pivot.x, -pivot.z, pivot.y, -pivot.x, -pivot.z, pivot.y };
+            var root = b.Blockout.Parts[RootPart];
+            b.Blockout.Parts.Add(BellyPart, new BlockoutPart
+            {
+                Name = BellyPart, Pivot = root.Pivot + pivot, Rotation = Quaternion.identity, Drawn = false,
+                Props = new Dictionary<string, object>
+                {
+                    ["family"] = RootPart, ["family_mass_kg"] = root.Number("family_mass_kg"),
+                    ["mass_box_local"] = box, ["mass_box_world"] = box,
+                },
+            });
+            b.Specs.Add(P(BellyPart, RootPart, JointClass.Primary, ""));
+            b.Mass[RootPart] -= skinMass;
+            b.Mass[BellyPart] = skinMass;
+            foreach (var half in new[] { "front", "rear" })
+                foreach (var side in new[] { "L", "R" })
+                    b.Blockout.Parts[$"skin_mid_{half}_belly_{side}"].Props["folded_into"] = BellyPart;
+            b.Meshes[RootPart].Colliders = new[] { Cut(RootPart, Vector3.zero, false) };
+            b.Meshes.Add(BellyPart, new PartMeshes { Colliders = new[] { Cut(BellyPart, pivot, true) } });
+
+            Mesh Cut(string name, Vector3 origin, bool below)
+            {
+                var vertices = hull.vertices;
+                var triangles = hull.triangles;
+                var points = new List<Vector3>();
+                var faces = new List<int>();
+                for (var i = 0; i < triangles.Length; i += 3)
+                {
+                    var start = points.Count;
+                    for (var j = 0; j < 3; j++)
+                    {
+                        var a = vertices[triangles[i + j]];
+                        var c = vertices[triangles[i + (j + 1) % 3]];
+                        if ((a.y < seam) == below) points.Add(a - origin);
+                        if ((a.y < seam) != (c.y < seam))
+                            points.Add(Vector3.Lerp(a, c, (seam - a.y) / (c.y - a.y)) - origin);
+                    }
+                    for (var k = start + 2; k < points.Count; k++)
+                        faces.AddRange(new[] { start, k - 1, k });
+                }
+                var mesh = new Mesh { name = name + "_hull" };
+                mesh.SetVertices(points);
+                mesh.SetTriangles(faces, 0);
+                return SaveMesh(mesh);
+            }
         }
 
         // The export must hold every base part, each under its designed parent through its Blender parents; the only other parts
