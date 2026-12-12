@@ -28,7 +28,7 @@ Three mono 44.1 kHz PCM24 clips, the owner's picks from the audio research's air
 
 | File | Role | Length, loudness, true peak | SHA-256 |
 |---|---|---|---|
-| `gear_fold_icarus.wav` | Gear travel (LandingGear.foldSound, all three legs, at volume 0.379) | 4.6 s, -11.8 LUFS, -1.56 dBTP | `2a30a3bcb290fdf93d27b27ee7842091b56e747501402d61e16d7f9fc4f37441` |
+| `gear_fold_icarus.wav` | Gear travel (LandingGear.foldSound, all three legs, at volume 0.379) | 4.01 s, -11.7 LUFS, -1.6 dBTP | `fff268caf7f8b5efc612577b376723f0a636e86cb146599065105d703b8ff74d` |
 | `gear_latch_icarus.wav` | Gear lock (LandingGear.latchSound, at volume 0.373) | 0.85 s, -17.6 LUFS, -1.0 dBTP | `2f1751f273cb1262773bc00b50ddff845a342305aed8780a6ac301b13d7932d3` |
 | `runway_scrape_icarus.wav` | Belly scrape (Aircraft.scrapeSound), seamless loop | 7.98 s, -12.6 LUFS, -1.3 dBTP | `7ae94e681c14309e8d037fd7c571b3ee63b430202e1cc66026d7d4d908209ec1` |
 
@@ -36,17 +36,16 @@ Three mono 44.1 kHz PCM24 clips, the owner's picks from the audio research's air
 
 All CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), a public-domain dedication, read from each sound's own licence link on its Freesound page. The audio used was Freesound's high-quality preview.
 
-- "landing gear" by Ramstar757, https://freesound.org/people/Ramstar757/sounds/763119/ (gear travel)
 - "Motors_Hydraulic_Handycap_Ramp" by SoundsofTheMachine, https://freesound.org/people/SoundsofTheMachine/sounds/784981/ (gear travel, gear lock)
-- "metal heavy dungeon prison door unlatch open close thud rattle and hatch open close slide squeak various ext perspective on offmic +bg hostel kitchen sounds2.wav" by kyles, https://freesound.org/people/kyles/sounds/407323/ (gear travel)
 - "METAL SFX & FOLEY, Metal slide, clunk and clink (door bolt).wav" by Alexbuk, https://freesound.org/people/Alexbuk/sounds/391794/ (gear lock)
 - "crowbar metal drag on concrete scrape and handling.wav" by kyles, https://freesound.org/people/kyles/sounds/452587/ (scrape)
 - "over the bridge Highway drive interior" by gecop, https://freesound.org/people/gecop/sounds/521767/ (scrape)
 
 ### How each clip was made
 
-Each clip is a sum of Earshot v0.4.0 renders of fits to excerpts of those recordings, so it is fresh noise and resynthesized tones, not the recordings themselves:
-- **Gear travel:** the hydraulic pump (gesture fit, 2.5-7.5 s) spinning up from 0.85x to 1x over 0.3 s, the ramp motor as mechanical travel (gesture fit, 4-9 s, -5 dB) and an uplock clunk (modal fit, 17.8 s, -8 dB). Filtered 35 Hz to 9 kHz, crest lowered by magnitude-preserving shaping, then linear gain to the donor gearfold's loudness. It lasts 4.6 s, longer than the nose leg's 4.0 s cycle, so no leg goes quiet before its lock. The game plays it at 0.379 instead of 0.3, 2.0 dB over the donor, at the owner's request.
+Gear lock and belly scrape are sums of Earshot v0.4.0 renders of fits to excerpts of those recordings, so they are fresh noise and resynthesized tones, not the recordings themselves.
+
+- **Gear travel:** the ramp recording's electric drive (excerpt at 1.04 s) over its hydraulic pump (excerpt at 7.59 s) at -3 dB, both reinforced with synthesized motor harmonics. Both layers get the same phase shift at each frequency, which spreads coincident peaks without changing their balance, then fixed gain and edge fades with no limiting. It has no lock hit of its own: every lock comes from the gear lock clip.
 - **Gear lock:** the ramp motor's end-stop clunk (modal fit, 10.45 s) with a steel bolt snap 6 ms in (modal fit, 5.38 s, -7 dB). Played at 0.373, which matches the donor latch1's loudness, because the file's peak reaches -1 dBTP first.
 - **Belly scrape:** the crowbar drag (spectral fit, 22-30 s) over the road-tyre roar raised 1.5x, low-passed at 400 Hz and 6 dB down, as an 8 s seamless loop. A 4x oversampled soft clip above 2.5x RMS bends only its loudest grit grains (1.9% of samples, distortion 24 dB under the signal) to reach the donor's loudness, since the game drives its volume to 1 in code.
 
