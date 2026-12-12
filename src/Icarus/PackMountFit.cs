@@ -67,16 +67,18 @@ static class PackMountFit
         foreach (MountedMissile missile in __result.GetComponentsInChildren<MountedMissile>(true))
         {
             Traverse rail = Traverse.Create(missile);
+            Traverse mountedPosition = rail.Field("mountedPosition");
             Traverse direction = rail.Field("railDirection"), length = rail.Field("railLength"), speed = rail.Field("railSpeed"), delay = rail.Field("railDelay");
-            if (!direction.FieldExists() || !length.FieldExists() || !speed.FieldExists() || !delay.FieldExists())
+            if (!mountedPosition.FieldExists() || !direction.FieldExists() || !length.FieldExists() || !speed.FieldExists() || !delay.FieldExists())
             {
                 // Left on its pylon: hung in the trough it would light its motor against the belly.
-                IcarusPlugin.Log.Warning($"{weaponMount.jsonKey} stays on its pylon: MountedMissile has no rail fields to eject it from the trough");
+                IcarusPlugin.Log.Warning($"{weaponMount.jsonKey} stays on its pylon: MountedMissile lacks a position or rail field");
                 return;
             }
             foreach (Transform piece in __result.transform)
                 if (piece != missile.transform) piece.gameObject.SetActive(false);
             missile.transform.localPosition = seat.Origin;
+            mountedPosition.SetValue(seat.Origin);
             missile.transform.localRotation = Quaternion.Euler(PitchDeg, 0f, 0f); // +x turns the nose down
             if (missile.TryGetComponent(out CapsuleCollider capsule)) capsule.radius = seat.Capsule;
             direction.SetValue(MountedMissile.RailDirection.Down);
