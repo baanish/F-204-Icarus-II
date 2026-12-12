@@ -26,17 +26,12 @@ namespace Icarus.Editor
         // roar's source shares thrust_vector with the JetNozzle.
         private const string ReheatAudioName = "afterburner_audio";
 
-        // The owner's aircraft sounds (audio research, aircraft pass): new gear travel, gear lock and belly scrape,
-        // Earshot v0.4.0 renders of CC0 recordings (Audio/CREDITS.md). By the owner's choice, flare release, tyre roll
-        // and skid, speed-brake airflow and canopy jettison keep the Revoker's stock clips (StockAircraftClips).
         private const string GearTravelClipPath = AudioFolder + "/gear_fold_icarus.wav";
         private const string GearLockClipPath = AudioFolder + "/gear_latch_icarus.wav";
-        private const string ScrapeClipPath = AudioFolder + "/runway_scrape_icarus.wav";
-        private static readonly string[] DonorAircraftClips = { "gearfold", "latch1", "runway scrape" };
+        private static readonly string[] DonorAircraftClips = { "gearfold", "latch1" };
         // LandingGear plays fold and latch at these volumes (stock 0.3 each). The travel file matches the donor
         // gearfold's loudness, so 0.379 sits 2.0 dB over the donor in game, as the owner asked. The lock file is
-        // 1.88 LU under the donor latch1 with its peak already at -1 dBTP, so 0.373 brings it level. Aircraft drives the
-        // scrape source's volume to 1 in code, so the scrape file carries the donor's loudness itself.
+        // 1.88 LU under the donor latch1 with its peak already at -1 dBTP, so 0.373 brings it level.
         private const float GearTravelVolume = 0.379f, GearLockVolume = 0.373f;
         // A leg opens its doors for 1 s before extending and closes them for 1 s after retracting, then latches, which
         // stops the travel clip (LandingGear.cs:369-446). The clip must last the slowest leg's cycle, 1 s +
@@ -45,6 +40,7 @@ namespace Icarus.Editor
         // The kept stock clips, by component and field: the owner heard the new ones and chose these.
         private static readonly (string type, string field, string clip)[] StockAircraftClips =
         {
+            ("Aircraft", "scrapeSound", "runway scrape"),
             ("LandingGear", "tireNoiseSound", "wheelRollingRoad"), ("LandingGear", "tireSkidSound", "wheelSlidingRoad"),
             ("Airbrake", "airbrakeSound", "airbrake"), ("Canopy", "ejectSound", "canopyJettison"), ("FlareEjector", "ejectionSound", "flare1"),
         };
@@ -87,8 +83,7 @@ namespace Icarus.Editor
                 Set(gear, "latchSound", lockClip);
                 Set(gear, "latchVolume", GearLockVolume);
             }
-            Set(b.Aircraft, "scrapeSound", ImportEngineClip(ScrapeClipPath));
-            b.Report.Add($"aircraft sounds: {Path.GetFileName(GearTravelClipPath)} at {GearTravelVolume}, {Path.GetFileName(GearLockClipPath)} at {GearLockVolume}, {Path.GetFileName(ScrapeClipPath)}");
+            b.Report.Add($"aircraft sounds: {Path.GetFileName(GearTravelClipPath)} at {GearTravelVolume}, {Path.GetFileName(GearLockClipPath)} at {GearLockVolume}");
         }
 
         // PCM, decompressed on load: the loops are seamless and the reheat sits at its clean -1.2 dBTP ceiling, so no
@@ -167,7 +162,6 @@ namespace Icarus.Editor
                 slowest = Mathf.Max(slowest, GearDoorSeconds + Mathf.Abs(GetFloat(gear, "foldDegrees")) / GetFloat(gear, "foldSpeed"));
             }
             if (travel.length <= slowest) p.Add($"gear travel clip {travel.length:F2} s ends before the slowest leg's {slowest:F2} s cycle");
-            if (AssetDatabase.GetAssetPath(GetRef(b.Aircraft, "scrapeSound")) != ScrapeClipPath) p.Add("scrapeSound is " + ClipName(GetRef(b.Aircraft, "scrapeSound")));
 
             var kept = 0;
             foreach (var (type, field, stock) in StockAircraftClips)
@@ -182,12 +176,12 @@ namespace Icarus.Editor
                     else kept++;
                 }
             }
-            foreach (var path in new[] { GearTravelClipPath, GearLockClipPath, ScrapeClipPath })
+            foreach (var path in new[] { GearTravelClipPath, GearLockClipPath })
             {
                 var s = ((AudioImporter)AssetImporter.GetAtPath(path)).defaultSampleSettings;
                 if (s.compressionFormat != AudioCompressionFormat.PCM || s.loadType != AudioClipLoadType.DecompressOnLoad) p.Add(Path.GetFileName(path) + " isn't PCM decompressed on load");
             }
-            return $"{gears.Length} legs play the Icarus travel ({travel.length:F2} s, slowest cycle {slowest:F2} s) at {GearTravelVolume} and lock at {GearLockVolume}, Icarus scrape, {kept} kept stock slots, no donor gearfold, latch1 or runway scrape";
+            return $"{gears.Length} legs play the Icarus travel ({travel.length:F2} s, slowest cycle {slowest:F2} s) at {GearTravelVolume} and lock at {GearLockVolume}, {kept} kept stock slots, no donor gearfold or latch1";
         }
     }
 }

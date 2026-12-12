@@ -61723,7 +61723,7 @@ MonoBehaviour:
     countermeasureStations: []
     activeIndex: 0
     aircraft: {fileID: 1127727850116043153}
-  scrapeSound: {fileID: 8300000, guid: bfdb89aabc245a04c9c9e9075c6a7491, type: 3}
+  scrapeSound: {fileID: 8300000, guid: c8140c97dbb2f5d42b421ba78469b62a, type: 3}
   cockpit: {fileID: 5772666748922920662}
   controlsFilter: {fileID: 3380648834707684124}
   relaxedStabilityController: {fileID: 0}
