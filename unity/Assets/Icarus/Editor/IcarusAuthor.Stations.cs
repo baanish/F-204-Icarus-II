@@ -220,7 +220,7 @@ namespace Icarus.Editor
             {
                 (SetNames[0], "wing_spar_outer_", null, TipPoint, WingtipRoll),
                 (SetNames[1], "wing_spar_", "pylon_inner_", s => PylonPoint("pylon_inner_" + s), 0f),
-                (SetNames[2], RootPart, null, ConformalPoint, 0f),
+                (SetNames[2], BellyPart, null, ConformalPoint, 0f),
             };
             var manager = b.Parts["cockpit_cell"].GetComponent(GameType("WeaponManager"));
             var so = new SerializedObject(manager);
@@ -242,7 +242,7 @@ namespace Icarus.Editor
                 hardpoints.arraySize = 2;
                 foreach (var (side, j) in new[] { ("L", 0), ("R", 1) })
                 {
-                    var partName = sets[i].Part == RootPart ? RootPart : sets[i].Part + side;
+                    var partName = sets[i].Part == BellyPart ? BellyPart : sets[i].Part + side;
                     var part = b.Parts[partName].transform;
                     var point = new GameObject("hardpoint_" + sets[i].Name.Replace(" ", "").ToLowerInvariant() + "_" + side) { layer = part.gameObject.layer }.transform;
                     point.SetParent(part, false);

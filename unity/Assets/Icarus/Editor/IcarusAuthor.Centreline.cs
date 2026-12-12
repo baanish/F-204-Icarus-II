@@ -19,7 +19,7 @@ namespace Icarus.Editor
         // pylons do: the loadout menu empties and greys the one while the other is loaded (HardpointSet.BlockedByOtherHardpoint).
         private static string BuildCentrelineStation(Build b, SerializedProperty set, SerializedProperty conformal, Vector3 where)
         {
-            var part = b.Parts[RootPart].transform;
+            var part = b.Parts[BellyPart].transform;
             var point = new GameObject("hardpoint_centreline") { layer = part.gameObject.layer }.transform;
             point.SetParent(part, false);
             point.SetPositionAndRotation(where, b.Root.transform.rotation);
@@ -40,7 +40,7 @@ namespace Icarus.Editor
             hardpoints.arraySize = 1;
             var hp = hardpoints.GetArrayElementAtIndex(0);
             hp.FindPropertyRelative("transform").objectReferenceValue = point;
-            hp.FindPropertyRelative("part").objectReferenceValue = b.Part(RootPart);
+            hp.FindPropertyRelative("part").objectReferenceValue = b.Part(BellyPart);
             hp.FindPropertyRelative("bayDoors").arraySize = 0;
             hp.FindPropertyRelative("doorOpenDuration").floatValue = 0f;
             hp.FindPropertyRelative("pylonOptions").arraySize = 0;
@@ -49,7 +49,7 @@ namespace Icarus.Editor
             hp.FindPropertyRelative("BuiltInWeapons").arraySize = 0;
             hp.FindPropertyRelative("BuiltInTurrets").arraySize = 0;
             hp.FindPropertyRelative("HardpointIndex").intValue = -1;
-            return $"{point.name} #-1 on {RootPart} at {point.position.ToString("F4")}";
+            return $"{point.name} #-1 on {BellyPart} at {point.position.ToString("F4")}";
         }
 
         private static void CheckCentrelineStation(Build b, SerializedProperty set, List<string> p)
