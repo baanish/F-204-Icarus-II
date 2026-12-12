@@ -49,6 +49,10 @@ sealed class TipTanks : MonoBehaviour
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterGetFuelLevel))),
         new("tip-tanks", typeof(Aircraft), nameof(Aircraft.GetFuelQuantity), Type.EmptyTypes,
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterGetFuelQuantity))),
+        new("tip-tanks", typeof(Aircraft), nameof(Aircraft.CheckNeedsFuel), new[] { typeof(float) },
+            prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeCheckNeedsFuel))),
+        new("tip-tanks", typeof(Aircraft), "SetFuelLevel", new[] { typeof(Unit) },
+            postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterSetFuelLevel))),
         new("tip-tanks", typeof(Missile), "StartMissile", Type.EmptyTypes,
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterStartMissile))),
         new("tip-tank-release", typeof(MountedMissile), nameof(MountedMissile.Fire),
@@ -99,16 +103,7 @@ sealed class TipTanks : MonoBehaviour
     /// there, never fitted, dropped or lost with its wing. The cockpit's tip tank tape reads it (StandbyInstruments).</summary>
     internal float Fill(string side) => tanks.Where(t => t.Attached && t.Side == side).Sum(t => t.Fuel) / FuelKg;
 
-    void Start()
-    {
-        aircraft = GetComponent<Aircraft>();
-        aircraft.OnRearmUnit += OnRearm;
-    }
-
-    void OnDestroy()
-    {
-        if (aircraft != null) aircraft.OnRearmUnit -= OnRearm;
-    }
+    void Start() => aircraft = GetComponent<Aircraft>();
 
     static bool IsTank(WeaponInfo? info)
     {
@@ -156,11 +151,19 @@ sealed class TipTanks : MonoBehaviour
         }
     }
 
-    // Rearmed on the ground: a tank still hanging is full again (the game puts the full store mass back on a fired one;
-    // one that never left gets back the mass it gave the cells).
-    void OnRearm()
+    static void BeforeCheckNeedsFuel(Aircraft __instance, ref float fuelRatio, float ___fuelCapacity)
     {
-        foreach (Tank t in tanks)
+        if (!__instance.TryGetComponent<TipTanks>(out var ledger)) return;
+        float extra = ledger.ExternalCapacity;
+        if (extra <= 0f) return;
+        float target = __instance.fuelLevel * ___fuelCapacity + extra;
+        fuelRatio = __instance.fuelLevel * (fuelRatio * ___fuelCapacity + ledger.External) / target;
+    }
+
+    static void AfterSetFuelLevel(Aircraft __instance, Unit refueler)
+    {
+        if (refueler == null || !__instance.LocalSim || !__instance.TryGetComponent<TipTanks>(out var ledger)) return;
+        foreach (Tank t in ledger.tanks)
         {
             if (!t.Attached || t.Weapon == null) continue;
             ShiftStoreMass(t, t.Moved);
