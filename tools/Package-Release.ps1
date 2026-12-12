@@ -186,7 +186,8 @@ else { $notes += @('## Changes', '', "See the [changelog]($sourceUrl/CHANGELOG.m
 $notes += @(
     '## Install', '',
     'NOMM supplies the install folder for the flat NOMM archive. Confirm BepInEx 5 and Blueprinter 2.1.1+ are installed and Blueprinter is enabled.', '',
-    "For manual installation, extract [Icarus-$tag-plugin-only.zip]($releaseUrl/Icarus-$tag-plugin-only.zip) beside NuclearOption.exe. It includes BepInEx/plugins/baanish.icarus/.", '',
+    'For manual installation, close the game. If you''re upgrading, remove the old `icarus_<version>.nobp` from anywhere under `BepInEx/plugins`. Keep `BepInEx/config/baanish.icarus.cfg`.', '',
+    "Extract [Icarus-$tag-plugin-only.zip]($releaseUrl/Icarus-$tag-plugin-only.zip) beside NuclearOption.exe to install ``Icarus.dll`` and ``$nobpName`` in ``BepInEx/plugins/baanish.icarus/``. Replace ``Icarus.dll`` if prompted.", '',
     "[Install instructions]($sourceUrl/README.md#install) | [Known issues]($sourceUrl/README.md#known-issues)", '',
     "[Icarus-$tag-texture-sources.zip]($releaseUrl/Icarus-$tag-texture-sources.zip) holds the generated texture source images for rebuilding the skin; installing and playing do not need it.", '',
     "[$kitName]($releaseUrl/$kitName) holds the paint model, templates and builder for custom liveries. See the [livery kit guide]($sourceUrl/docs/livery-kit/README.md).", '',

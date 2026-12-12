@@ -75,7 +75,9 @@ The build rewrites the authored assets under `unity/Assets/Blueprinter/Mods/icar
 
 To package your build as reproducible release archives, or to publish it, see [RELEASE.md](docs/RELEASE.md).
 
-Close the game, then copy `build/Icarus.dll` and `build/icarus_<version>.nobp` into `BepInEx/plugins/baanish.icarus/` in the game folder. Blueprinter 2.1.1 or later must be installed and enabled; 2.1.1 is the version the current build is tested with. `BepInEx/LogOutput.log` names the version on load: `F-204 Icarus II <version> (baanish.icarus)`.
+Close the game. If you're upgrading, remove the old `icarus_<version>.nobp` from anywhere under `BepInEx/plugins`. Keep `BepInEx/config/baanish.icarus.cfg`.
+
+Copy `build/Icarus.dll` and `build/icarus_<version>.nobp` into `BepInEx/plugins/baanish.icarus/` in the game folder. Replace `Icarus.dll` if prompted. Blueprinter 2.1.1 or later must be installed and enabled; 2.1.1 is the version the current build is tested with. `BepInEx/LogOutput.log` names the version on load: `F-204 Icarus II <version> (baanish.icarus)`.
 
 In a dev build, the flight-model knobs live in `BepInEx/config/baanish.icarus.cfg` under `[Tuning.*]`. A value below 0 is the shipped value; saving the file applies the rest to every Icarus in flight. While another player is connected, every knob reads its shipped value.
 
