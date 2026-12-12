@@ -51,6 +51,8 @@ static class StockMissionSupply
 
     internal static readonly PatchTarget[] PatchTargets =
     {
+        new("stock-supply", typeof(Mission), nameof(Mission.OnSceneLoaded),
+            prefix: AccessTools.Method(typeof(StockMissionSupply), nameof(BeforeSceneLoaded))),
         new("stock-supply", typeof(Factory), nameof(Factory.SetFactory), new[] { typeof(string), typeof(float) },
             prefix: AccessTools.Method(typeof(StockMissionSupply), nameof(BeforeSetFactory))),
         new("stock-supply", typeof(Factory), "ProduceUnit",
@@ -58,6 +60,8 @@ static class StockMissionSupply
     };
 
     static ConfigEntry<bool> enabled = null!;
+    static string? factoryName;
+    static Factory? rotatingFactory;
 
     internal static void Install(ConfigFile config, IcarusLog log)
     {
@@ -66,18 +70,21 @@ static class StockMissionSupply
         log.Info($"Missions.StockMissionSupply={enabled.Value}");
     }
 
-    /// <summary>The covered mission's Icarus factory, or null when this mission keeps its stock supply.</summary>
+    /// <summary>Choose the supply for this load before the mission sets up its factories.</summary>
     /// A built-in mission opened in the Customize Mission menu loads as its Temp copy (CustomizeMissionMenu saves it as
     /// "CurrentMission" under the original Name), so the Temp group counts too.
-    static string? CoveredFactory(Mission? mission) =>
-        enabled.Value && GameManager.gameState != GameState.Editor && mission?.LoadKey is { } key
-        && (key.Group == MissionGroup.BuiltIn || key.Group == MissionGroup.Temp)
-        && Factories.TryGetValue(key.Name, out string factory) ? factory : null;
+    static void BeforeSceneLoaded(Mission __instance)
+    {
+        rotatingFactory = null;
+        factoryName = enabled.Value && GameManager.gameState != GameState.Editor && __instance.LoadKey is { } key
+            && (key.Group == MissionGroup.BuiltIn || key.Group == MissionGroup.Temp)
+            && Factories.TryGetValue(key.Name, out string factory) ? factory : null;
+    }
 
     public static void Apply(IcarusLog log)
     {
         Mission? mission = MissionManager.CurrentMission;
-        if (IcarusPlugin.FeaturesOff.Contains("stock-supply") || !NetworkManagerNuclearOption.i.Server.Active || CoveredFactory(mission) == null)
+        if (IcarusPlugin.FeaturesOff.Contains("stock-supply") || !NetworkManagerNuclearOption.i.Server.Active || factoryName == null)
         {
             return;
         }
@@ -109,33 +116,33 @@ static class StockMissionSupply
 
     static void BeforeSetFactory(Factory __instance, ref string productionType)
     {
-        if (IcarusPlugin.FeaturesOff.Contains("stock-supply") || productionType != Revoker)
+        if (IcarusPlugin.FeaturesOff.Contains("stock-supply") || productionType != Revoker || rotatingFactory is not null)
         {
             return;
         }
 
         Mission? mission = MissionManager.CurrentMission;
-        string? factory = CoveredFactory(mission);
-        if (factory == null || __instance.attachedUnit == null || __instance.attachedUnit.UniqueName != factory)
+        if (factoryName == null || __instance.attachedUnit == null || __instance.attachedUnit.UniqueName != factoryName)
         {
             return;
         }
 
+        rotatingFactory = __instance;
         // An unknown key would leave the factory building nothing (SetFactory skips it), so it keeps the Revoker.
         if (!Encyclopedia.Lookup.ContainsKey(IcarusPlugin.JsonKey))
         {
-            IcarusPlugin.Log.Warning($"stock supply: {IcarusPlugin.JsonKey} is not in the encyclopedia yet, so {factory} in {mission!.Name} keeps building {Revoker}");
+            IcarusPlugin.Log.Warning($"stock supply: {IcarusPlugin.JsonKey} is not in the encyclopedia yet, so {factoryName} in {mission!.Name} keeps building {Revoker}");
             return;
         }
 
         productionType = IcarusPlugin.JsonKey;
-        IcarusPlugin.Log.Info($"stock supply: {factory} in {mission!.Name} builds {IcarusPlugin.JsonKey} and {Revoker} in turn");
+        IcarusPlugin.Log.Info($"stock supply: {factoryName} in {mission!.Name} builds {IcarusPlugin.JsonKey} and {Revoker} in turn");
     }
 
     static void AfterProduceUnit(Factory __instance)
     {
-        if (IcarusPlugin.FeaturesOff.Contains("stock-supply") || __instance.attachedUnit == null || __instance.attachedUnit.NetworkHQ == null
-            || __instance.attachedUnit.UniqueName != CoveredFactory(MissionManager.CurrentMission))
+        if (IcarusPlugin.FeaturesOff.Contains("stock-supply") || !ReferenceEquals(__instance, rotatingFactory)
+            || __instance.attachedUnit == null || __instance.attachedUnit.NetworkHQ == null)
         {
             return;
         }
