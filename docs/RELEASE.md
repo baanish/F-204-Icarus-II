@@ -39,14 +39,16 @@ The final line must say `RELEASE PASS`. Outputs are under `.cache/release/v<vers
 
 The NOMM and plugin-only archives contain exactly `Icarus.dll`, `icarus_<version>.nobp`, `meta.json`, `README.md`, `LICENSE`, `audio/CREDITS.md` and `fonts/OFL.txt`. The DLL and bundle stay together when NOMM enables or disables the mod. Entries are sorted and carry fixed timestamps, so identical payloads produce byte-identical archives. The texture-sources archive holds every file `art/textures/texture-sources.json` pins, at its repository path, plus a copy of that manifest; `tools/Fetch-TextureSources.ps1` unpacks it.
 
-The output directory also holds staging copies of `meta.json` and `README.md`, already inside both ZIPs. Do not upload these separately. `meta.json` identifies the mod as `baanish.icarus`, records the full source commit and the hashes of the DLL and bundle actually shipped, and declares Blueprinter `com.nikkorap.blueprinter`, minimum `2.1.1`, in `artifact.dependencies`. Blueprinter and BepInEx are separate prerequisites and are never bundled. It holds no absolute paths and no enabled state.
+The output directory also holds `game-version.txt` and staging copies of `meta.json` and `README.md`. Do not upload these separately. The packager takes `artifact.gameVersion` in `meta.json` and the game version in the release notes from `game-version.txt`.
+
+`meta.json` identifies the mod as `baanish.icarus`, records the full source commit and the hashes of the DLL and bundle actually shipped, and declares Blueprinter `com.nikkorap.blueprinter`, minimum `2.1.1`, in `artifact.dependencies`. Blueprinter and BepInEx are separate prerequisites and are never bundled. It holds no absolute paths and no enabled state.
 
 Options:
 
 - `-NotesFile <markdown-file>` adds release-specific changes to the notes.
 - `-CheckOnly` checks the tree, versions, credits and exports without building.
 - `-AllowDirty` permits an uncommitted local rehearsal. Archive names and the output directory carry `-LOCAL`, and `meta.json` records `local: true`. `sourceCommit` then identifies the base commit, not all payload changes. Version disagreement and build failures still stop packaging. These outputs cannot be published.
-- `-SkipBuild -AllowDirty` reuses this checkout's `build/Icarus.dll` and `build/icarus_<version>.nobp` after checking their hashes against `build/SHA256SUMS.txt`. The reused build must be a release build, made without `-Dev`; the packager stops at once on a dev build. It still builds the livery kit, which runs Blender if the paint model is uncached. Publishable packages always require a fresh build.
+- `-SkipBuild -AllowDirty` reuses this checkout's `build/Icarus.dll`, `build/icarus_<version>.nobp` and `build/game-version.txt` after checking their hashes against `build/SHA256SUMS.txt`. The reused build must be a release build, made without `-Dev`; the packager stops at once on a dev build. It still builds the livery kit, which runs Blender if the paint model is uncached. Publishable packages always require a fresh build.
 
 ## Packaging is reproducible, Unity builds are not
 
@@ -62,7 +64,7 @@ Verify a release without Unity. The roundel scan needs stock roundels from the l
 pwsh -NoProfile -File tools/Verify-Release.ps1 -Directory <package-directory> -Tag v0.4.0
 ```
 
-For `-LOCAL` outputs, add `-AllowLocal` and keep the numeric tag. Verification checks checksums, exact paths, fixed timestamps, entry order, paired payloads, credits, dependency metadata and the embedded commit. It checks every texture source against its manifest and checks the livery kit's versioned folder, file list and timestamps.
+For `-LOCAL` outputs, add `-AllowLocal` and keep the numeric tag. Verification checks checksums, exact paths, fixed timestamps, entry order, paired payloads, credits, dependency metadata and the embedded commit. It checks the game version in `meta.json` and the release notes against `game-version.txt`. It checks every texture source against its manifest and checks the livery kit's versioned folder, file list and timestamps.
 
 ## Publish after owner approval
 

@@ -79,7 +79,14 @@ function Find-GameDir {
 }
 $gameDir = Find-GameDir
 if (-not $gameDir) { Fail 'Nuclear Option not found in any Steam library; set NUCLEAR_OPTION_DIR to its folder' }
-$env:NUCLEAR_OPTION_DIR = $gameDir
+$gameDir = (Resolve-Path -LiteralPath $gameDir).Path
+$settings = Join-Path $gameDir 'NuclearOption_Data/globalgamemanagers'
+if (-not (Test-Path -LiteralPath $settings) -or
+    [IO.File]::ReadAllText($settings, [Text.Encoding]::Latin1) -cnotmatch '(?s)Shockfront\x00.{0,64}?NuclearOption\x00.{0,2048}?\x00(\d+\.\d+\.\d+)\x00') {
+    Fail "cannot read the Nuclear Option version from $settings"
+}
+$gameVersion = $Matches[1]
+$env:GameDir = $gameDir
 $dotnetOut = Join-Path $repo '.cache/build-staging/dotnet'
 # --no-incremental: an up-to-date skip would leave a DLL older than this run.
 $devProperty = if ($Dev) { 'true' } else { 'false' }
@@ -195,7 +202,9 @@ if ($problems) {
     Fail (($problems -join '; ') + "; log $log")
 }
 
-$outputs = @($nobp, $dll)
+$versionFile = Join-Path $dotnetOut 'game-version.txt'
+[IO.File]::WriteAllText($versionFile, $gameVersion)
+$outputs = @($nobp, $dll, $versionFile)
 $sums = foreach ($file in $outputs) {
     Copy-Item -LiteralPath $file -Destination $build -Force
     $name = Split-Path -Leaf $file

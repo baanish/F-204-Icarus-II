@@ -25,6 +25,14 @@ $releaseAssetNames = [string[]]($assetNames + 'SHA256SUMS.txt')
 if ($releaseAssetNames[0] -cne $nommName) { throw 'Release asset names must sort with the NOMM archive first' }
 function Get-Sha256([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
 
+$gameVersion = [IO.File]::ReadAllText((Join-Path $Directory 'game-version.txt'))
+if ($gameVersion -cnotmatch '\A\d+\.\d+\.\d+\z') { throw 'Invalid build record in game-version.txt' }
+function Confirm-GameVersion([string]$notes) {
+    if ($notes -cnotmatch '(?m)^Built against Nuclear Option (\S+)\. ' -or $Matches[1] -cne $gameVersion) {
+        throw "Release notes must match the build for Nuclear Option $gameVersion"
+    }
+}
+
 $sums = @{}
 foreach ($line in Get-Content -LiteralPath (Join-Path $Directory 'SHA256SUMS.txt')) {
     if ($line -cnotmatch '^([0-9a-f]{64})  ([A-Za-z0-9._-]+)$') { throw "Invalid checksum line: $line" }
@@ -34,6 +42,7 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $Directory 'SHA256SUMS.txt
     if ((Get-Sha256 (Join-Path $Directory $name)) -cne $sums[$name]) { throw "Checksum mismatch: $name" }
 }
 if ($sums.Count -ne $assetNames.Count) { throw 'SHA256SUMS.txt must cover every archive and the release notes' }
+Confirm-GameVersion (Get-Content -LiteralPath (Join-Path $Directory 'RELEASE-NOTES.md') -Raw)
 & python (Join-Path $PSScriptRoot 'livery_kit.py') --check (Join-Path $Directory $kitName) --version $version
 if ($LASTEXITCODE -ne 0) { throw "Invalid livery kit: $kitName" }
 # The texture-sources archive holds only pinned generated sources, each matching its own manifest entry.
@@ -116,7 +125,7 @@ foreach ($name in @($nommName, $manualName)) {
             if ($meta.id -cne $modId -or $meta.sourceCommit -cnotmatch '^[0-9a-f]{40}$' -or $meta.local -isnot [bool] -or $meta.local -ne [bool]$AllowLocal -or
                 $meta.artifact.fileName -cne 'Icarus.dll' -or $meta.artifact.version -cne $version -or $meta.artifact.downloadUrl -cne '' -or
                 $meta.artifact.hash -cne "sha256:$($payloadHashes['Icarus.dll'])" -or $meta.artifact.type -cne 'plugin' -or
-                $meta.artifact.category -cne 'preRelease' -or $meta.artifact.gameVersion -cne '0.34.2') { throw 'Packaged meta.json does not match the payload, commit or prerelease policy' }
+                $meta.artifact.category -cne 'preRelease' -or $gameVersion -cne $meta.artifact.gameVersion) { throw 'Packaged meta.json does not match the payload, commit or prerelease policy' }
             if ($meta.bundle.fileName -cne "icarus_$version.nobp" -or $meta.bundle.hash -cne "sha256:$($payloadHashes["icarus_$version.nobp"])") { throw 'Packaged bundle hash does not match the payload' }
             $dependencies = @($meta.artifact.dependencies)
             if ($dependencies.Count -ne 1 -or $dependencies[0].id -cne 'com.nikkorap.blueprinter' -or $dependencies[0].version -cne '2.1.1' -or
@@ -129,6 +138,7 @@ if ($ReleaseJson) {
     $release = Get-Content -LiteralPath $ReleaseJson -Raw | ConvertFrom-Json
     if ($release.tag_name -cne $Tag -or $release.draft -or -not $release.prerelease -or
         $release.html_url -cne "https://github.com/$repository/releases/tag/$Tag") { throw 'Expected a published prerelease at the requested tag' }
+    Confirm-GameVersion $release.body
     $uploaded = @($release.assets)
     if ($uploaded.Count -ne $releaseAssetNames.Count -or (@($uploaded.name) -join "`n") -cne ($releaseAssetNames -join "`n")) {
         throw 'Upload exactly the checksummed assets and SHA256SUMS.txt in name order, with the NOMM archive first'

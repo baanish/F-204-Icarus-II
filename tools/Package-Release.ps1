@@ -100,7 +100,7 @@ try {
         if ($line -match '^([0-9a-f]{64})  (\S+)$') { $sums[$Matches[2]] = $Matches[1] }
     }
     if (-not $sums.ContainsKey($nobpName) -or ($nobpPrefix -and -not $sums[$nobpName].StartsWith($nobpPrefix))) { Fail 'another build replaced build/ after this one passed' }
-    foreach ($name in $nobpName, 'Icarus.dll') {
+    foreach ($name in $nobpName, 'Icarus.dll', 'game-version.txt') {
         if (-not $sums.ContainsKey($name) -or (Get-Sha256 (Join-Path $build $name)) -cne $sums[$name]) { Fail "build/$name differs from build/SHA256SUMS.txt" }
     }
     $assembly = [Reflection.AssemblyName]::GetAssemblyName((Join-Path $build 'Icarus.dll'))
@@ -109,13 +109,15 @@ try {
     $tag = "v$version$local"
     $out = Join-Path $repo ('.cache/release/' + $tag + '-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ'))
     New-Item -ItemType Directory -Path $out | Out-Null
+    Copy-Item -LiteralPath (Join-Path $build 'game-version.txt') -Destination $out
+    $gameVersion = [IO.File]::ReadAllText((Join-Path $out 'game-version.txt'))
     $metaPath = Join-Path $out 'meta.json'
     [ordered]@{
         id = $modId; sourceCommit = $commit; local = [bool]$AllowDirty
         bundle = [ordered]@{ fileName = $nobpName; hash = "sha256:$($sums[$nobpName])" }
         artifact = [ordered]@{
             fileName = 'Icarus.dll'; version = $version; category = 'preRelease'; type = 'plugin'
-            gameVersion = '0.34.2'; downloadUrl = ''; hash = "sha256:$(Get-Sha256 (Join-Path $build 'Icarus.dll'))"
+            gameVersion = $gameVersion; downloadUrl = ''; hash = "sha256:$(Get-Sha256 (Join-Path $build 'Icarus.dll'))"
             dependencies = @([ordered]@{ id = 'com.nikkorap.blueprinter'; version = '2.1.1' })
         }
     } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $metaPath -Encoding utf8NoBOM
@@ -178,7 +180,7 @@ Copy-Item -LiteralPath (Join-Path $build "icarus_livery_kit_$version.zip") -Dest
 $releaseUrl = "https://github.com/$repository/releases/download/$tag"
 $notes = @(
     "# F-204 Icarus II $tag", '',
-    'For Nuclear Option 0.34.2. Requires BepInEx 5 and Blueprinter 2.1.1 or later. Blueprinter is a separate dependency and is not bundled.', '',
+    "Built against Nuclear Option $gameVersion. Requires BepInEx 5 and Blueprinter 2.1.1 or later. Blueprinter is a separate dependency and is not bundled.", '',
     'Two-PC multiplayer validation is pending. This is a prerelease.', ''
 )
 if ($changes) { $notes += @('## Changes', '', $changes.Trim(), '') }
