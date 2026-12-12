@@ -14,7 +14,7 @@ Version 0.4.4 is a prerelease. See the [changelog](CHANGELOG.md) for what change
 - Carrier operations from the Hyperion. It spawns on the deck and launches over the ski jump, and an arrestor hook on every standard loadout catches the wire on recovery.
 - An iris nozzle that opens with afterburner and vectors thrust up to 4 degrees in pitch and yaw.
 - Seven liveries with faction roundels. Primeva gets PALA Navy, Black, Desert and Bare Metal. Boscali gets BDF Matte Gray, Gray Camo and Bare Metal. The aircraft menu opens in your faction's Bare Metal until you pick a livery.
-- Its own engine, gear and belly-scrape sounds.
+- Its own engine and gear sounds.
 
 ![A low, fast pass over the desert in Bare Metal, afterburner lit](docs/img/icarus-flyby.gif)
 
@@ -84,7 +84,7 @@ The `[Tuning.*]` sections of a dev build's `BepInEx/config/baanish.icarus.cfg` h
 - The flight model was tuned before the latest fuel and tail changes, so takeoff, top speed and handling may drift until it is flown again.
 - Rolling hard at high dynamic pressure, above about Mach 1.4 low down, gives a quick yaw twitch that settles within a second.
 - Near Mach 2.8 at 60,000 ft the jet can porpoise in pitch by several degrees.
-- The flaps, nozzle and canopy move silently. Only the engine, gear and belly scrape have new sounds. The rest keep the stock or donor sounds.
+- The flaps, nozzle and canopy move silently. Only the engine and gear have new sounds. The rest keep the stock or donor sounds.
 - Small visual gaps remain: a notch shows behind the stabilator at full travel, and a sliver of gear-bay interior can show with the doors open.
 - Opening the speed brakes at top speed below about 5 km can tear off the tail cone, from about Mach 1.70 near sea level.
 - A heavily loaded AI Icarus often fails to recover aboard the Hyperion carrier.
@@ -95,7 +95,7 @@ The `[Tuning.*]` sections of a dev build's `BepInEx/config/baanish.icarus.cfg` h
 ## Credits
 
 - The texture source records are in [`art/textures/generated/`](art/textures/generated/). The source images and arrays are in `Icarus-v<version>-texture-sources.zip`.
-- The engine sound comes from a public-domain DVIDS hush-house recording of an F110 engine. The gear and scrape sounds are resynthesized from CC0 recordings on Freesound, using [Earshot](https://github.com/Leonxlnx/earshot). [`Audio/CREDITS.md`](unity/Assets/Blueprinter/Mods/icarus/Audio/CREDITS.md) lists every source.
+- The engine sound comes from a public-domain DVIDS hush-house recording of an F110 engine. The gear sounds are resynthesized from CC0 recordings on Freesound, using [Earshot](https://github.com/Leonxlnx/earshot). [`Audio/CREDITS.md`](unity/Assets/Blueprinter/Mods/icarus/Audio/CREDITS.md) lists every source.
 - The cockpit lettering uses the [Barlow](https://github.com/jpt/barlow) font.
 - The aircraft is authored onto the game's FS-12 Revoker and loads through Blueprinter.
 

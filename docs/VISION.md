@@ -86,6 +86,6 @@ The Unity build bakes its own values, set in the authoring scripts, into the air
 7. Full in-game build (done); multiplayer tested on two PCs (not yet: so far host and client have run only on one PC)
 8. Flight model (first in-game tuning done; to fly again after the latest fuel and tail changes)
 9. Polish (in progress)
-10. Custom audio (done: engine, gear travel and lock, belly scrape)
+10. Custom audio (done: engine, gear travel and lock)
 
 Droppable tip tanks, 170 US gal each and burned before the internal fuel, hang on the wingtips in place of a missile. The default Interceptor loadout carries them.
