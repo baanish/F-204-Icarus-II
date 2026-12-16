@@ -6448,23 +6448,23 @@
      1.278
     ]
    ],
-   "sha256": "8a3bc6f73789d52691858537d43685909388f7e7d80e97d87d5a49fc759e7d82",
+   "sha256": "b5bba744d9280511bed994fe40eef68775ac1bab51977b0adea8249f58574e70",
    "drawn": true,
    "colliders": [
     {
      "name": "intake_duct_L_colmesh0",
-     "verts": 28,
-     "tris": 52,
+     "verts": 29,
+     "tris": 54,
      "bounds_unity": [
       [
-       -0.27864,
-       -0.11803,
+       -0.25637,
+       -0.08082,
        -1.278
       ],
       [
        0.30988,
        0.42301,
-       1.27728
+       1.27719
       ]
      ]
     }
@@ -6569,23 +6569,23 @@
      1.278
     ]
    ],
-   "sha256": "19015b900024866b1f3acbb3cf6f950d7bb2e76a0236f3dcd21d0f54e1c5b4b6",
+   "sha256": "d60d902b7704a2e866b8a5e9600b9cff94b903fd41ba7cd6d3eddd8e688245cc",
    "drawn": true,
    "colliders": [
     {
      "name": "intake_duct_R_colmesh0",
-     "verts": 31,
-     "tris": 58,
+     "verts": 32,
+     "tris": 60,
      "bounds_unity": [
       [
        -0.30988,
-       -0.11809,
+       -0.08102,
        -1.278
       ],
       [
-       0.2801,
+       0.25888,
        0.42301,
-       1.27728
+       1.27719
       ]
      ]
     }
