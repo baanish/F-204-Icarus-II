@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+- The landing gear has a new motor sound, and the clunk now comes only as each leg locks.
+- The Icarus uses the stock runway scrape in place of its own.
+- With the Baanish Armory 0.4.0 installed, the wing pylons take a pod of four AGK-4 Lances, or two or four SAAM-18 Karambits.
+- Missiles from the Aryx Weaponry Pack and Meridian Works stay in the conformal troughs after a rearm.
+- Fuel service fills the tip tanks, and rearming no longer adds fuel to them.
+- A surviving tip tank no longer feeds fuel to a wing that has broken off.
+- Conformal and centreline stores keep their drag when the main gear retracts.
+- The intakes keep clear of the wing boxes without the fix that ran every time the game moved the world origin, so fast flight loses a short hitch every few seconds.
+- A change to the stock mission supply setting takes effect at the next mission load.
+
 ## 0.4.4
 
 - The landing lamp no longer lights up the inside of the canopy as the gear comes down.
