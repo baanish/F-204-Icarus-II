@@ -11,10 +11,12 @@
 #
 #   pwsh -NoProfile -File tools/Build-Icarus.ps1
 #   pwsh -NoProfile -File tools/Build-Icarus.ps1 -UnityPath <Unity.exe>
+#   pwsh -NoProfile -File tools/Build-Icarus.ps1 -GameDir <Nuclear Option folder>
 
 param(
     [string]$ExecuteMethod = 'Icarus.Editor.IcarusBuild.Build',
     [string]$UnityPath,
+    [string]$GameDir,
     [switch]$Dev
 )
 
@@ -65,8 +67,9 @@ $modVersion = (Get-Content -Raw -LiteralPath (Join-Path $project 'Assets/Bluepri
 if ($dllVersion -ne $modVersion) { Fail "src/Icarus is version $dllVersion but modinfo.json is $modVersion" }
 
 # Staged outside build/ until Unity succeeds, so a failed build never leaves a DLL beside an older bundle there.
-# The game folder: NUCLEAR_OPTION_DIR, else the Steam library that holds Nuclear Option.
+# The game folder: -GameDir, else NUCLEAR_OPTION_DIR, else the Steam library that holds Nuclear Option.
 function Find-GameDir {
+    if ($GameDir) { return $GameDir }
     if ($env:NUCLEAR_OPTION_DIR) { return $env:NUCLEAR_OPTION_DIR }
     $steam = (Get-ItemProperty -Path 'HKCU:\Software\Valve\Steam' -Name SteamPath -ErrorAction SilentlyContinue).SteamPath
     if (-not $steam) { return $null }
@@ -78,7 +81,8 @@ function Find-GameDir {
     $libraries | ForEach-Object { Join-Path $_ 'steamapps/common/Nuclear Option' } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 }
 $gameDir = Find-GameDir
-if (-not $gameDir) { Fail 'Nuclear Option not found in any Steam library; set NUCLEAR_OPTION_DIR to its folder' }
+if (-not $gameDir) { Fail 'Nuclear Option not found in any Steam library; pass -GameDir or set NUCLEAR_OPTION_DIR to its folder' }
+if (-not (Test-Path -LiteralPath $gameDir -PathType Container)) { Fail "no Nuclear Option folder at $gameDir" }
 $gameDir = (Resolve-Path -LiteralPath $gameDir).Path
 $settings = Join-Path $gameDir 'NuclearOption_Data/globalgamemanagers'
 if (-not (Test-Path -LiteralPath $settings) -or

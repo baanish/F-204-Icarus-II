@@ -10,7 +10,7 @@ The build has only been run on the developer's machine. If a step fails on yours
 - The .NET SDK (8 or later).
 - Python 3.10 or later, available as `python`. The build and the public file check need NumPy, Pillow and SciPy. Install them with `python -m pip install numpy pillow scipy`.
 - Unity Editor **2022.3.62f2**.
-- A purchased copy of Nuclear Option with BepInEx 5 installed in it. The build reads the game's assemblies and BepInEx's from there and records the game's version in `build/game-version.txt`. The build finds the game in your Steam libraries. If it can't, set `NUCLEAR_OPTION_DIR` to the game folder.
+- A purchased copy of Nuclear Option with BepInEx 5 installed in it. The build reads the game's assemblies and BepInEx's from there and records the game's version in `build/game-version.txt`. The build finds the game in your Steam libraries. If it can't, pass `-GameDir <folder>` to `tools/Build-Icarus.ps1` or `tools/Package-Release.ps1`, or set `NUCLEAR_OPTION_DIR` to the game folder.
 - An export of your game install from **AssetRipper 2.0.0** (Script Content Level **Level 1**, Script Export Format **Decompilation**). The repository holds no game assets; the build clones the FS-12 Revoker and other stock settings from your local import.
 
 ## Get the textures (once per clone)

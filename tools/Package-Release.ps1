@@ -3,7 +3,8 @@ param(
     [switch]$AllowDirty,
     [switch]$SkipBuild,
     [string]$NotesFile,
-    [switch]$CheckOnly
+    [switch]$CheckOnly,
+    [string]$GameDir
 )
 
 $ErrorActionPreference = 'Stop'
@@ -66,7 +67,7 @@ if (-not $SkipBuild) {
     $before = @(Get-InputState) -join "`n"
     Write-Output "release: $modId $version from $commit; building"
     $buildLast = $null
-    & pwsh -NoProfile -File (Join-Path $repo 'tools/Build-Icarus.ps1') | ForEach-Object { Write-Output "  $_"; $buildLast = $_ }
+    & pwsh -NoProfile -File (Join-Path $repo 'tools/Build-Icarus.ps1') @($GameDir ? @('-GameDir', $GameDir) : @()) | ForEach-Object { Write-Output "  $_"; $buildLast = $_ }
     if ($LASTEXITCODE -ne 0 -or $buildLast -notmatch '^B0 PASS: build/(\S+) ([0-9a-f]{12}) with Icarus\.dll') { Fail "the build did not pass: $buildLast" }
     $builtName = $Matches[1]
     $nobpPrefix = $Matches[2]
