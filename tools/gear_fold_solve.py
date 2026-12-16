@@ -27,9 +27,10 @@ LEG_R = 0.06  # the leg's half-width about its line, pivot to wheel centre
 # Stores the folding gear must keep STORE_GAP from, by hardpoint name part, and the airframe it cannot pass through,
 # by mesh name prefix: everything else on its way is skin a door opens or structure a well clears.
 STORE_HARDPOINTS = ("innerwing_L", "conformal_L", "centreline")
-# The optional weapon packs' mount keys begin so (IcarusAuthor.Identity.cs AryxPackMounts, MeridianWorksMounts): one
-# whose pack has no mod_bundles entry is skipped and named; any other key that resolves nowhere is an error.
-PACK_KEY_PREFIXES = ("aryx_", "meridian")
+# The optional weapon packs' mount keys begin so (IcarusAuthor.Identity.cs AryxPackMounts, MeridianWorksMounts,
+# ArmoryMounts): one whose pack has no mod_bundles entry is skipped and named; any other key that resolves nowhere is
+# an error.
+PACK_KEY_PREFIXES = ("aryx_", "meridian", "baanish_agk4_", "baanish_karambit_")
 HARD = ("wing_skin_inner_upper_L", "wing_skin_inner_lower_L", "wing_skin_outer_upper_L", "wing_skin_outer_lower_L",
         "intake_duct_L", "engine_core")
 # And skin no door can open, as (s from, s to, x from, x to) boxes of skin faces wholly inside them below z -0.1: the
