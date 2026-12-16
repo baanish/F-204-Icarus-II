@@ -43,9 +43,11 @@ FLEX_DEFAULT = 0.001
 # not hold them apart: (prefix, prefix, metres), replacing their two FLEX values; src/Icarus/TailFlex.cs's approach line
 # in full_stick_low_fast at 9.2 g. Each inner wing box toward fuselage_aft, which carries the engine since the internals
 # fold into it (1,540 kg): 27.5 and 29.0 mm at the roll reversals, a tenth over. The fin skin toward the tail cone:
-# 21.2 mm, a tenth over. Both were measured before src/Icarus/OriginShiftPoses.cs, so they hold the floating-origin
-# shift's one-frame jumps; with it the wing boxes come no nearer than 0.2 mm in the same pull.
-FLEX_PAIRS = (("wing_spar_", "fuselage_aft", 0.032), ("fin_skin", "fuselage_tail", 0.024))
+# 21.2 mm, a tenth over. Both measurements include the floating-origin shift's one-step jumps. Each intake duct toward
+# its wing box: no flex brings them together, but the shift's jump does in full-stick rolls (26 g at 26 mm apart, still
+# 6 g at 46 mm at Mach 2, none at 62 mm), so they stand 62 mm apart with the contact offsets. Much more leaves the
+# intake's origin outside its hull.
+FLEX_PAIRS = (("wing_spar_", "fuselage_aft", 0.032), ("fin_skin", "fuselage_tail", 0.024), ("intake_duct_", "wing_spar_", 0.058))
 # Who keeps its shape where two hulls are too close: the lower rank is cut.
 # Moving parts aren't listed: they rank above all. Fuselage sections yield to the parts inside them.
 RANK = (("wing_spar_", 5), ("wing_skin_", 5), ("fin_spar", 5), ("fin_skin", 5), ("canopy", 4.5), ("skin_", 4),
