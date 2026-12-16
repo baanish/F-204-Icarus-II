@@ -63,6 +63,13 @@ namespace Icarus.Editor
             ("MeridianJackal_x2", new[] { 1 }), ("MeridianAGM58F_x2", new[] { 1 }),
             ("MeridianBlackArrow_x2", new[] { 1 }),
         };
+        // Mounts of the Baanish Armory, on the same terms: the AGK-4 Lance pod, built on the Kingpin pod the pylons take,
+        // and the SAAM-18 Karambit on the Armory's tandem racks for the AAM-29 Scythe, the single and the twin rack the
+        // pylons take of it. No triple rack, as with every other missile.
+        private static readonly (string Key, int[] Sets)[] ArmoryMounts =
+        {
+            ("baanish_agk4_lance_4pod", new[] { 1 }), ("baanish_karambit_2_external", new[] { 1 }), ("baanish_karambit_4_external", new[] { 1 }),
+        };
         // The conformal mounts' jsonKeys (art/blender/stations.py MOUNTS).
         private const string ConformalAAM1 = "baanish_icarus_AAM1_conformal", ConformalAAM3 = "baanish_icarus_AAM3_conformal",
             ConformalAAM2 = "baanish_icarus_AAM2_conformal";
@@ -405,7 +412,7 @@ namespace Icarus.Editor
                 offered.Remove(key);
             if (unknown.Length > 0)
                 Debug.Log("[Icarus] note: not registered, unknown to OpReferenceIndex: " + string.Join(", ", unknown));
-            foreach (var (key, packSets) in AryxPackMounts.Concat(MeridianWorksMounts))
+            foreach (var (key, packSets) in AryxPackMounts.Concat(MeridianWorksMounts).Concat(ArmoryMounts))
                 offered.Add(key, packSets.ToList());
             foreach (var path in Directory.GetFiles(ModFolder, "OpAddWeaponToHardpoint_*.asset"))
                 if (!offered.ContainsKey(Path.GetFileNameWithoutExtension(path).Substring("OpAddWeaponToHardpoint_".Length)))
