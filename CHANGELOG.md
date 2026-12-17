@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Runs on Nuclear Option 0.35, and needs Blueprinter 2.2.0 or later.
+- The Baanish Armory's Lance pod and Karambit racks work on 0.35.
+- The Icarus uses the stock FS-12 Revoker engine sound for now.
+
 ## 0.5.0
 
 - The landing gear has a new motor sound, and the clunk now comes only as each leg locks.
