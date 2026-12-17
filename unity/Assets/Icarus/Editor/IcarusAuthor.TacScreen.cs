@@ -76,7 +76,7 @@ namespace Icarus.Editor
             ("Box_TipR", "R.TIP"), ("Box_PylonR", "R.PYLON"), ("Box_Gun", "R.CONF"), ("Box_Bay", "L.CONF"), ("Box_PylonL", "L.PYLON"),
             ("Box_TipL", "L.TIP"),
         };
-        private const float BoxWidth = 70f, BoxHeight = 64f, BoxGap = 3f, PanelMargin = 4f, LinePitch = 20f;
+        private const float BoxWidth = 69f, BoxHeight = 64f, BoxGap = 3f, PanelMargin = 4f, LinePitch = 20f;
 
         // Returns the cannon box's new WEAPON line, for its pylon set to recolour.
         private static Component LayOutStores(GameObject screen)
@@ -107,7 +107,7 @@ namespace Icarus.Editor
                     var text = new SerializedObject(Text(rect));
                     if (line == "Title") Prop(text, "m_text").stringValue = StationBoxes[i].Title;
                     Prop(text, "m_HorizontalAlignment").intValue = 2; // centre
-                    Prop(text, "m_enableWordWrapping").boolValue = false;
+                    Prop(text, "m_TextWrappingMode").intValue = 0; // no wrap
                     Prop(text, "m_enableAutoSizing").boolValue = true;
                     Prop(text, "m_fontSizeMin").floatValue = 20f;
                     Prop(text, "m_fontSizeMax").floatValue = Prop(text, "m_fontSize").floatValue;

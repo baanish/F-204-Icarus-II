@@ -1,4 +1,5 @@
 using HarmonyLib;
+using NuclearOption.SavedMission;
 
 namespace Icarus;
 
@@ -24,10 +25,10 @@ static class FourSetLoadouts
     {
         if (IcarusPlugin.FeaturesOff.Contains(Feature) || ___aircraft == null || ___aircraft.definition == null ||
             ___aircraft.definition.jsonKey != IcarusPlugin.JsonKey || __instance.hardpointSets.Length != SetsBeforeCentreline + 1) return;
-        var weapons = ___aircraft.loadout?.weapons;
-        if (weapons == null || weapons.Count != SetsBeforeCentreline) return;
-        weapons.Add(null);
+        var mounts = ___aircraft.loadout?.mounts;
+        if (mounts == null || mounts.Count != SetsBeforeCentreline) return;
+        mounts.Add(Loadout.Mount.Empty);
         if (IcarusPlugin.Log.StageEnabled)
-            IcarusPlugin.Log.Stage(Feature, "filled in an empty Centreline entry: " + string.Join("|", weapons.ConvertAll(m => m != null ? m.jsonKey : "")), everyOccurrence: true);
+            IcarusPlugin.Log.Stage(Feature, "filled in an empty Centreline entry: " + string.Join("|", mounts.ConvertAll(m => m.WeaponMount != null ? m.WeaponMount.jsonKey : "")), everyOccurrence: true);
     }
 }

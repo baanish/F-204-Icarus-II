@@ -190,8 +190,8 @@ namespace Icarus.Editor
                 EditorUtility.SetDirty(asset);
                 return new SerializedObject(asset);
             }
-            var effect = Load<GameObject>(Stock + "GameObject/cannonHit_50mm_dusty_PLACEHOLDER.prefab");
-            var splash = Load<GameObject>(Stock + "GameObject/ShellSplash_10kg_PLACEHOLDER.prefab");
+            var effect = Load<GameObject>(Stock + "GameObject/cannonHit_50mm_dirt_PLACEHOLDER.prefab");
+            var splash = Load<GameObject>(Stock + "GameObject/waterSplashSmall_PLACEHOLDER.prefab");
 
             EditPrefab(round, root =>
             {

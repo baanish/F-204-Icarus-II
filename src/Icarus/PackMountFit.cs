@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using NuclearOption.SavedMission;
 using UnityEngine;
 
 namespace Icarus;
@@ -40,14 +41,15 @@ static class PackMountFit
 
     internal static readonly PatchTarget[] PatchTargets =
     {
-        new(Feature, typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(WeaponMount) },
+        new(Feature, typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(Loadout.Mount), typeof(HardpointSet) },
             postfix: AccessTools.Method(typeof(PackMountFit), nameof(AfterSpawnMount))),
     };
 
     // After Meridian Works' own patch of the same method, which moves and dresses every piece of its mounts as they spawn.
     [HarmonyAfter("com.meridianworks")]
-    static void AfterSpawnMount(Hardpoint __instance, Aircraft aircraft, WeaponMount weaponMount, GameObject __result)
+    static void AfterSpawnMount(Hardpoint __instance, Aircraft aircraft, Loadout.Mount mount, GameObject __result)
     {
+        WeaponMount weaponMount = mount.WeaponMount;
         if (IcarusPlugin.FeaturesOff.Contains(Feature) || __result == null || weaponMount == null || aircraft == null ||
             aircraft.definition == null || aircraft.definition.jsonKey != IcarusPlugin.JsonKey || __instance.transform == null) return;
         if (__instance.transform.name.StartsWith("hardpoint_wingtip") && weaponMount.jsonKey.StartsWith("Meridian") && weaponMount.prefab != null)

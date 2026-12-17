@@ -9,9 +9,10 @@ namespace Icarus;
 
 /// <summary>
 /// The F-204 Icarus II plugin: config (BepInEx/config/baanish.icarus.cfg), the "[Icarus]" logger, the Harmony install,
-/// the startup hold, AI supply repair and stock-mission supply, the iris nozzle driver, the cockpit's live instruments, the tip tanks' fuel, the live tuning knobs and its liveries' Workshop tag.
+/// AI supply repair and stock-mission supply, the iris nozzle driver, the cockpit's live instruments, the tip tanks' fuel, the live tuning knobs and its liveries' Workshop tag.
 /// </summary>
 [BepInPlugin(Guid, "F-204 Icarus II", Version)]
+[BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class IcarusPlugin : BaseUnityPlugin
 {
     public const string Guid = "baanish.icarus";
@@ -23,7 +24,7 @@ public sealed class IcarusPlugin : BaseUnityPlugin
     /// <summary>Seconds between a mission starting and the supply repair and stock-mission supply, so the HQs have loaded.</summary>
     const float SupplyRepairDelayS = 3f;
 
-    static readonly PatchTarget[] PatchTargets = StartupHold.PatchTargets.Concat(IcarusSystems.PatchTargets).Concat(JointAnchors.PatchTargets).Concat(PartContactLog.PatchTargets).Concat(TankFireLog.PatchTargets).Concat(ContactOffset.PatchTargets).Concat(TailFlex.PatchTargets).Concat(StockMissionSupply.PatchTargets).Concat(CockpitCamera.PatchTargets).Concat(BareMetalLivery.PatchTargets).Concat(GroundSteering.PatchTargets).Concat(AiTaxiSpeed.PatchTargets).Concat(TipTanks.PatchTargets).Concat(TailHookFairing.PatchTargets).Concat(BareMetalFirstPick.PatchTargets).Concat(HelipadLaunch.PatchTargets).Concat(LeadingEdgeFlaps.PatchTargets).Concat(DamageRegistrations.PatchTargets).Concat(AiApproachSpeed.PatchTargets).Concat(PackMountFit.PatchTargets).Concat(GunPodSeats.PatchTargets).Concat(GunPodPaint.PatchTargets).Concat(FourSetLoadouts.PatchTargets).ToArray();
+    static readonly PatchTarget[] PatchTargets = IcarusSystems.PatchTargets.Concat(JointAnchors.PatchTargets).Concat(PartContactLog.PatchTargets).Concat(TankFireLog.PatchTargets).Concat(ContactOffset.PatchTargets).Concat(TailFlex.PatchTargets).Concat(StockMissionSupply.PatchTargets).Concat(CockpitCamera.PatchTargets).Concat(BareMetalLivery.PatchTargets).Concat(GroundSteering.PatchTargets).Concat(AiTaxiSpeed.PatchTargets).Concat(TipTanks.PatchTargets).Concat(TailHookFairing.PatchTargets).Concat(BareMetalFirstPick.PatchTargets).Concat(HelipadLaunch.PatchTargets).Concat(LeadingEdgeFlaps.PatchTargets).Concat(DamageRegistrations.PatchTargets).Concat(AiApproachSpeed.PatchTargets).Concat(PackMountFit.PatchTargets).Concat(GunPodSeats.PatchTargets).Concat(GunPodPaint.PatchTargets).Concat(FourSetLoadouts.PatchTargets).Concat(LoadoutMounts.PatchTargets).ToArray();
 
     internal static IcarusLog Log = null!;
 
@@ -75,7 +76,7 @@ public sealed class IcarusPlugin : BaseUnityPlugin
         var key = aircraft.NetworkLiveryKey;
         return new
         {
-            loadout = string.Join("|", aircraft.Networkloadout.weapons.Select(m => m != null ? m.jsonKey : "")),
+            loadout = string.Join("|", aircraft.Networkloadout.mounts.Select(m => m.WeaponMount != null ? m.WeaponMount.jsonKey : "")),
             liveries = string.Join("|", options.Select(o => o.label)),
             first_livery = parameters.liveries[parameters.GetFirstLiveryForFaction(faction)].name,
             livery = key.Type == LiveryKey.KeyType.Builtin && key.Index < parameters.liveries.Count ? parameters.liveries[key.Index].name : "",

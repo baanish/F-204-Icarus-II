@@ -46,7 +46,7 @@ class ReleaseToolsTests(unittest.TestCase):
                 "fileName": "Icarus.dll", "version": "0.0.1", "category": "preRelease",
                 "type": "plugin", "gameVersion": game_version, "downloadUrl": "",
                 "hash": "sha256:" + sha256(plugin),
-                "dependencies": [{"id": "com.nikkorap.blueprinter", "version": "2.1.1"}],
+                "dependencies": [{"id": "com.nikkorap.blueprinter", "version": "2.2.0"}],
             },
         }
         if metadata:

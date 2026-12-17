@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefab: {fileID: 1709254077376921, guid: 70f19d108736e294c8f2eacb269040c2, type: 3}
   jsonKey: baanish_icarus_AAM1_conformal
-  info: {fileID: 11400000, guid: 13deb9cc6ab60a1449336830d4066392, type: 2}
+  info: {fileID: 11400000, guid: a4e6b814a361e9d4d8453d573b4492aa, type: 2}
   mountName: MMR-S3
+  description: 
   ammo: 1
   turret: 0
   missileBay: 0

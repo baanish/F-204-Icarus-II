@@ -35,7 +35,6 @@ namespace Icarus.Editor
             var options = set.FindPropertyRelative("weaponOptions");
             options.arraySize = 1; // "none"; the bombs arrive through OpAddWeaponToHardpoint, as every mount does
             options.GetArrayElementAtIndex(0).objectReferenceValue = null;
-            set.FindPropertyRelative("weaponMount").objectReferenceValue = null;
             var hardpoints = set.FindPropertyRelative("hardpoints");
             hardpoints.arraySize = 1;
             var hp = hardpoints.GetArrayElementAtIndex(0);

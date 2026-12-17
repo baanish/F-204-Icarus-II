@@ -26,7 +26,7 @@ if ($releaseAssetNames[0] -cne $nommName) { throw 'Release asset names must sort
 function Get-Sha256([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
 
 $gameVersion = [IO.File]::ReadAllText((Join-Path $Directory 'game-version.txt'))
-if ($gameVersion -cnotmatch '\A\d+\.\d+\.\d+\z') { throw 'Invalid build record in game-version.txt' }
+if ($gameVersion -cnotmatch '\A\d+\.\d+(?:\.\d+)?\z') { throw 'Invalid build record in game-version.txt' }
 function Confirm-GameVersion([string]$notes) {
     if ($notes -cnotmatch '(?m)^Built against Nuclear Option (\S+)\. ' -or $Matches[1] -cne $gameVersion) {
         throw "Release notes must match the build for Nuclear Option $gameVersion"
@@ -128,8 +128,8 @@ foreach ($name in @($nommName, $manualName)) {
                 $meta.artifact.category -cne 'preRelease' -or $gameVersion -cne $meta.artifact.gameVersion) { throw 'Packaged meta.json does not match the payload, commit or prerelease policy' }
             if ($meta.bundle.fileName -cne "icarus_$version.nobp" -or $meta.bundle.hash -cne "sha256:$($payloadHashes["icarus_$version.nobp"])") { throw 'Packaged bundle hash does not match the payload' }
             $dependencies = @($meta.artifact.dependencies)
-            if ($dependencies.Count -ne 1 -or $dependencies[0].id -cne 'com.nikkorap.blueprinter' -or $dependencies[0].version -cne '2.1.1' -or
-                $meta.artifact.PSObject.Properties['extends']) { throw 'Expected standalone plugin with Blueprinter dependency com.nikkorap.blueprinter, minimum 2.1.1' }
+            if ($dependencies.Count -ne 1 -or $dependencies[0].id -cne 'com.nikkorap.blueprinter' -or $dependencies[0].version -cne '2.2.0' -or
+                $meta.artifact.PSObject.Properties['extends']) { throw 'Expected standalone plugin with Blueprinter dependency com.nikkorap.blueprinter, minimum 2.2.0' }
             if ((Get-Sha256 (Join-Path $Directory 'meta.json')) -cne $payloadHashes['meta.json']) { throw 'Staged meta.json differs from packaged metadata' }
         }
     } finally { $archive.Dispose() }

@@ -86,7 +86,7 @@ if (-not (Test-Path -LiteralPath $gameDir -PathType Container)) { Fail "no Nucle
 $gameDir = (Resolve-Path -LiteralPath $gameDir).Path
 $settings = Join-Path $gameDir 'NuclearOption_Data/globalgamemanagers'
 if (-not (Test-Path -LiteralPath $settings) -or
-    [IO.File]::ReadAllText($settings, [Text.Encoding]::Latin1) -cnotmatch '(?s)Shockfront\x00.{0,64}?NuclearOption\x00.{0,2048}?\x00(\d+\.\d+\.\d+)\x00') {
+    [IO.File]::ReadAllText($settings, [Text.Encoding]::Latin1) -cnotmatch '(?s)Shockfront\x00.{0,64}?NuclearOption\x00.{0,2048}?\x00(0\.\d+(?:\.\d+)?)\x00') {
     Fail "cannot read the Nuclear Option version from $settings"
 }
 $gameVersion = $Matches[1]

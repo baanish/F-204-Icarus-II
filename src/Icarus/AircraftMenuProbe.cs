@@ -49,7 +49,7 @@ static class AircraftMenuProbe
         var ui = SceneSingleton<GameplayUI>.i;
         ui.SelectAirbase(at);
         ui.SelectAircraft();
-        var menu = Object.FindObjectOfType<AircraftSelectionMenu>();
+        var menu = Object.FindFirstObjectByType<AircraftSelectionMenu>();
         if (menu == null || !offeredBy(menu).Contains(definition))
         {
             IcarusPlugin.Log.Info($"menu-livery: {name} opened no menu offering the Icarus");

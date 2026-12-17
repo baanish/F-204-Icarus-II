@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using NuclearOption.PhysicalHUD;
+using NuclearOption.SavedMission;
 using UnityEngine;
 
 namespace Icarus;
@@ -58,7 +60,7 @@ sealed class TipTanks : MonoBehaviour
         new("tip-tank-release", typeof(MountedMissile), nameof(MountedMissile.Fire),
             new[] { typeof(Unit), typeof(Unit), typeof(Vector3), typeof(WeaponStation), typeof(GlobalPosition) },
             prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeFire))),
-        new("tip-tank-flip", typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(WeaponMount) },
+        new("tip-tank-flip", typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(Loadout.Mount), typeof(HardpointSet) },
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterSpawnMount))),
         new("tip-tank-hud", typeof(CombatHUD), nameof(CombatHUD.ShowWeaponStation),
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterShowWeaponStation))),
@@ -386,9 +388,9 @@ sealed class TipTanks : MonoBehaviour
     // rack's origin is the tank's, so the tank stays where the mount put it. The round spawns where the store is, so it
     // spawns upright too. The rail is authored for the left tip (the store's -X, outboard there); once the store is upright
     // outboard is the store's +X on the right tip.
-    static void AfterSpawnMount(Aircraft aircraft, WeaponMount weaponMount, GameObject __result)
+    static void AfterSpawnMount(Aircraft aircraft, Loadout.Mount mount, GameObject __result)
     {
-        if (IcarusPlugin.FeaturesOff.Contains("tip-tank-flip") || __result == null || weaponMount == null || weaponMount.jsonKey != MountKey) return;
+        if (IcarusPlugin.FeaturesOff.Contains("tip-tank-flip") || __result == null || mount.WeaponMount == null || mount.WeaponMount.jsonKey != MountKey) return;
         foreach (MountedMissile store in __result.GetComponentsInChildren<MountedMissile>(true))
         {
             Transform rack = store.transform.parent;
@@ -435,8 +437,19 @@ sealed class TipTanks : MonoBehaviour
         if (IcarusPlugin.FeaturesOff.Contains("tip-tank-hud") || weaponStation == null || !IsTank(weaponStation.WeaponInfo)) return;
         ___weaponState.gameObject.SetActive(false);
         Destroy(___weaponState.gameObject);
-        ___weaponState = Instantiate(___NoWeaponUI, SceneSingleton<FlightHud>.i.GetHUDCenter()).GetComponent<HUDWeaponState>();
-        ___weaponState.SetHUDWeaponState(__instance.targetDesignator, __instance.aircraft, weaponStation);
+        // The same choice of HUD as the stock ShowWeaponStation: the 3D HUD's own no-weapon reticle, or the flat one.
+        PhysicalHUDRoot? physical = SceneSingleton<HUDModeManager>.i != null && SceneSingleton<HUDModeManager>.i.IsPhysical3D ? SceneSingleton<PhysicalHUDRoot>.i : null;
+        if (physical != null)
+        {
+            var reticle = Instantiate(physical.GetReticlePrefabForStation(null), physical.GetReticleMountForStation(null)).GetComponent<PhysicalHUDWeaponState>();
+            reticle.SetHUDWeaponState(SceneSingleton<PhysicalHMDCenter>.i.TargetDesignator, __instance.aircraft, weaponStation);
+            ___weaponState = reticle;
+        }
+        else
+        {
+            ___weaponState = Instantiate(___NoWeaponUI, SceneSingleton<FlightHud>.i.GetHUDCenter()).GetComponent<HUDWeaponState>();
+            ___weaponState.SetHUDWeaponState(__instance.targetDesignator, __instance.aircraft, weaponStation);
+        }
         if (IcarusPlugin.Log.StageEnabled)
             IcarusPlugin.Log.Stage("tip-tank-hud", $"tip tank selected, no weapon sight (selection {++hudSwaps})", everyOccurrence: true);
     }

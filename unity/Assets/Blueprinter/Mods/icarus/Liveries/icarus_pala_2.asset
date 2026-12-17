@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: -65840929, guid: 06dd3d5416bf43ea368cc39ff96e6d5a, type: 3}
   m_Name: icarus_pala_2
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp.dll::LiveryData
   Texture: {fileID: 2800000, guid: c2dae76a0d4445c4e9a20b27c3c10da6, type: 3}
   Glossiness: 0
   Colors:

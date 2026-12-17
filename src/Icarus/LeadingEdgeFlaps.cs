@@ -35,7 +35,7 @@ static class LeadingEdgeFlaps
         if (aircraft == null || aircraft.definition.jsonKey != IcarusPlugin.JsonKey || !__instance.name.StartsWith("lef_")) return;
         // The same speed share and AoA as the stock FixedUpdate.
         float bySpeed = Mathf.Clamp01(1f - Mathf.Max(aircraft.speed - SpeedDeployed(__instance), 0f) / (SpeedRetracted(__instance) - SpeedDeployed(__instance)));
-        Vector3 velocity = __instance.transform.InverseTransformDirection(aircraft.rb.velocity);
+        Vector3 velocity = __instance.transform.InverseTransformDirection(aircraft.rb.linearVelocity);
         float alpha = Mathf.Abs(Mathf.Atan2(velocity.y, velocity.z) * Mathf.Rad2Deg);
         AlphaMin(__instance) = alpha - 1f;
         AlphaFactor(__instance) = Mathf.Min(Mathf.InverseLerp(AlphaStartDeg, AlphaFullDeg, alpha), 1f - bySpeed);

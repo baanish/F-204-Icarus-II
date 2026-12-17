@@ -37,7 +37,7 @@ namespace Icarus.Editor
         private static readonly string[] StockSlots =
         {
             "jet_mechanical", "aircraft_structure", "honeycomb", "Matte_black", "Mirror", "Aircraft_wheels", "Fighter1_gear", "fighter1_canopy",
-            "fighter1_canopy_int", "tacScreenDisplay", "CockpitWarningLight", "hotas", "Seats", "light_red_off", "light_green_off",
+            "tacScreenDisplay", "CockpitWarningLight", "hotas", "Seats", "light_red_off", "light_green_off",
             "slimelight_on",
         };
         private static Material AuthorSkin()
@@ -67,6 +67,8 @@ namespace Icarus.Editor
                 map[slot] = AuthorFlat(slot, colour, metallic, smoothness);
             foreach (var slot in StockSlots)
                 map[slot] = Load<Material>(Stock + "Material/" + slot + "_PLACEHOLDER.mat");
+            // The inner panes' slot keeps its old name; the game calls the Revoker's inner glass fighter1_glass_int.
+            map["fighter1_canopy_int"] = Load<Material>(Stock + "Material/fighter1_glass_int_PLACEHOLDER.mat");
             AuthorCockpitMaterial(map);
             return map;
         }

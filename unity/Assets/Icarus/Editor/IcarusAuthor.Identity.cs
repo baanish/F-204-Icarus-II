@@ -85,7 +85,7 @@ namespace Icarus.Editor
             public readonly Dictionary<string, Object> ByKey = new Dictionary<string, Object>();
         }
 
-        // Standard loadouts by mount jsonKey, one per set in SetNames order. loadouts[1], the default, is the first: the
+        // Standard loadouts by mount jsonKey, one per set in SetNames order. DefaultPlayerLoadout, the default, is the first: the
         // Interceptor carries the tip tanks on its wingtips (the owner's call), the others an MMR-S3 on each wingtip, never the
         // IRM-S2, and every one the AAM-29 Scythe on the conformal stations (the owner's call, 2026-10-30). Every one
         // carries the hook (the owner's call): the faction AI spawns a jet on the Hyperion with any standard loadout, and
@@ -233,10 +233,7 @@ namespace Icarus.Editor
                 airfoil.FindPropertyRelative("dragCoef").animationCurveValue = Curve(Airfoils[i].Drag);
             }
 
-            var loadouts = Prop(so, "loadouts");
-            loadouts.arraySize = 2;
-            SetList(loadouts.GetArrayElementAtIndex(0).FindPropertyRelative("weapons"), new Object[SetNames.Length]);
-            SetList(loadouts.GetArrayElementAtIndex(1).FindPropertyRelative("weapons"), LoadoutMounts(stations, StandardLoadouts[0].Name, StandardLoadouts[0].Keys));
+            SetMounts(Prop(so, "DefaultPlayerLoadout"), LoadoutMounts(stations, StandardLoadouts[0].Name, StandardLoadouts[0].Keys));
             var standard = Prop(so, "StandardLoadouts");
             standard.arraySize = StandardLoadouts.Length;
             for (var i = 0; i < StandardLoadouts.Length; i++)
@@ -245,7 +242,7 @@ namespace Icarus.Editor
                 entry.FindPropertyRelative("disabled").boolValue = false;
                 entry.FindPropertyRelative("Name").stringValue = StandardLoadouts[i].Name;
                 entry.FindPropertyRelative("FuelRatio").floatValue = 1f;
-                SetList(entry.FindPropertyRelative("loadout").FindPropertyRelative("weapons"), LoadoutMounts(stations, StandardLoadouts[i].Name, StandardLoadouts[i].Keys));
+                SetMounts(entry.FindPropertyRelative("loadout"), LoadoutMounts(stations, StandardLoadouts[i].Name, StandardLoadouts[i].Keys));
             }
             Num(so, "DefaultFuelLevel", 1f);
             // The Revoker's takeoff music is its own theme.

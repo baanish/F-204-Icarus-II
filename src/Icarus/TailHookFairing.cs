@@ -1,5 +1,6 @@
 using System.Linq;
 using HarmonyLib;
+using NuclearOption.SavedMission;
 using UnityEngine;
 
 namespace Icarus;
@@ -17,12 +18,13 @@ public static class TailHookFairing
 
     internal static readonly PatchTarget[] PatchTargets =
     {
-        new("tail-hook-fairing", typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(WeaponMount) },
+        new("tail-hook-fairing", typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(Loadout.Mount), typeof(HardpointSet) },
             postfix: AccessTools.Method(typeof(TailHookFairing), nameof(AfterSpawnMount))),
     };
 
-    static void AfterSpawnMount(Hardpoint __instance, WeaponMount weaponMount, GameObject __result)
+    static void AfterSpawnMount(Hardpoint __instance, Loadout.Mount mount, GameObject __result)
     {
+        WeaponMount weaponMount = mount.WeaponMount;
         if (IcarusPlugin.FeaturesOff.Contains("tail-hook-fairing") || __result == null || __instance.part == null
             || weaponMount == null || weaponMount.jsonKey != MountKey) return;
         GameObject part = __instance.part.gameObject;

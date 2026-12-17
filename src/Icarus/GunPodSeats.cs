@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using NuclearOption.SavedMission;
 using UnityEngine;
 
 namespace Icarus;
@@ -23,12 +24,13 @@ static class GunPodSeats
 
     internal static readonly PatchTarget[] PatchTargets =
     {
-        new(Feature, typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(WeaponMount) },
+        new(Feature, typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(Loadout.Mount), typeof(HardpointSet) },
             postfix: AccessTools.Method(typeof(GunPodSeats), nameof(AfterSpawnMount))),
     };
 
-    static void AfterSpawnMount(Hardpoint __instance, Aircraft aircraft, WeaponMount weaponMount, GameObject __result)
+    static void AfterSpawnMount(Hardpoint __instance, Aircraft aircraft, Loadout.Mount mount, GameObject __result)
     {
+        WeaponMount weaponMount = mount.WeaponMount;
         if (IcarusPlugin.FeaturesOff.Contains(Feature) || __result == null || weaponMount == null || aircraft == null
             || aircraft.definition == null || aircraft.definition.jsonKey != IcarusPlugin.JsonKey || __instance.transform == null) return;
         var hardpoint = __instance.transform.name;

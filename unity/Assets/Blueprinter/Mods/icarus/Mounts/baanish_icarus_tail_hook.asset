@@ -16,6 +16,7 @@ MonoBehaviour:
   jsonKey: baanish_icarus_tail_hook
   info: {fileID: 0}
   mountName: Tail Hook
+  description: 
   ammo: 0
   turret: 0
   missileBay: 0
