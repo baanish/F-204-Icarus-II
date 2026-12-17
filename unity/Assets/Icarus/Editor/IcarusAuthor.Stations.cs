@@ -237,7 +237,6 @@ namespace Icarus.Editor
                 var options = set.FindPropertyRelative("weaponOptions");
                 options.arraySize = 1; // index 0 is "empty"; stock mounts arrive through OpAddWeaponToHardpoint
                 options.GetArrayElementAtIndex(0).objectReferenceValue = null;
-                set.FindPropertyRelative("weaponMount").objectReferenceValue = null;
                 var hardpoints = set.FindPropertyRelative("hardpoints");
                 hardpoints.arraySize = 2;
                 foreach (var (side, j) in new[] { ("L", 0), ("R", 1) })

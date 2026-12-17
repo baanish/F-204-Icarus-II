@@ -41,7 +41,7 @@ The NOMM and plugin-only archives contain exactly `Icarus.dll`, `icarus_<version
 
 The output directory also holds `game-version.txt` and staging copies of `meta.json` and `README.md`. Do not upload these separately. The packager takes `artifact.gameVersion` in `meta.json` and the game version in the release notes from `game-version.txt`.
 
-`meta.json` identifies the mod as `baanish.icarus`, records the full source commit and the hashes of the DLL and bundle actually shipped, and declares Blueprinter `com.nikkorap.blueprinter`, minimum `2.1.1`, in `artifact.dependencies`. Blueprinter and BepInEx are separate prerequisites and are never bundled. It holds no absolute paths and no enabled state.
+`meta.json` identifies the mod as `baanish.icarus`, records the full source commit and the hashes of the DLL and bundle actually shipped, and declares Blueprinter `com.nikkorap.blueprinter`, minimum `2.2.0`, in `artifact.dependencies`. Blueprinter and BepInEx are separate prerequisites and are never bundled. It holds no absolute paths and no enabled state.
 
 Options:
 

@@ -76,7 +76,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1724804207875695}
-  m_Mesh: {fileID: 4300000, guid: 80c55e53eb3771e499832f4d1258a1c0, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 611a0af996bcb6147b62218e3310f9ca, type: 2}
 --- !u!23 &23587765826080250
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -94,10 +94,15 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fcdcc1dbb6489cd4d9e91a4ebe8f28df, type: 2}
+  - {fileID: 2100000, guid: c647510eed7f4bb48a73bff22639d15d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -115,9 +120,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!82 &82709867586078768
 AudioSource:
@@ -128,9 +135,10 @@ AudioSource:
   m_GameObject: {fileID: 1724804207875695}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300000, guid: fc3b147af693da344a65c04b8d094bcb,
+  OutputAudioMixerGroup: {fileID: 24300004, guid: 63c1554de2a8ba549b79dd601b92bef4,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 2cd7efff859d782459e49422618f2ecd, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: fb051927293fd6c4dba751c196b2b6e0, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.303
   m_Pitch: 1
@@ -248,7 +256,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attachedUnit: {fileID: 0}
-  info: {fileID: 11400000, guid: 13deb9cc6ab60a1449336830d4066392, type: 2}
+  info: {fileID: 11400000, guid: a4e6b814a361e9d4d8453d573b4492aa, type: 2}
   ammo: 0
   priority: 0
   Rearmable: 1
@@ -258,7 +266,7 @@ MonoBehaviour:
   railLength: 1.5
   railSpeed: 6
   railDelay: 0
-  deploySound: {fileID: 8300000, guid: 371550a2e35be5242aff150952185715, type: 3}
+  deploySound: {fileID: 8300000, guid: ca99d22ae824b9c41b98c1ca04c25d99, type: 3}
   deployParticles: {fileID: 0}
   deployVolume: 0.5
   doorOpenDuration: 0.5
@@ -274,7 +282,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1724804207875695}
-  m_Material: {fileID: 13400000, guid: 9de9d3256f0dac9429ccb6f53d9cdc30, type: 2}
+  m_Material: {fileID: 13400000, guid: 8bdd29601daf02b4db8fdad6ea49f6cb, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -349,10 +357,15 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2f39b761a790bde41949ec823a1d99ff, type: 2}
+  - {fileID: 2100000, guid: 58f5ea9ffcda52f48a25bfdbfbbbf09f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -370,7 +383,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}

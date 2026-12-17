@@ -1,24 +1,24 @@
 fileFormatVersion: 2
 guid: 2c544347324eb0940b2e9c84d807f091
 ModelImporter:
-  serializedVersion: 22200
+  serializedVersion: 24300
   internalIDToNameTable: []
   externalObjects:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Aircraft_wheels
-    second: {fileID: 2100000, guid: 478295d1ddffcd741870adb8316e96bd, type: 2}
+    second: {fileID: 2100000, guid: 1a144e471baead64e9e4f5e8dbeae3e4, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: CockpitWarningLight
-    second: {fileID: 2100000, guid: 9b435de6ceaaedc46855a819ed75e0a5, type: 2}
+    second: {fileID: 2100000, guid: ea1dd115d48280a49bba48079a7869d7, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Fighter1_gear
-    second: {fileID: 2100000, guid: 34b6350e54e1d3f4dbca1d7358d91d9b, type: 2}
+    second: {fileID: 2100000, guid: f8f660145473c8e45800fdd811373f21, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -53,52 +53,53 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Matte_black
-    second: {fileID: 2100000, guid: 9eb01ebd73517014fac228bfed656b62, type: 2}
+    second: {fileID: 2100000, guid: ccb71116306828b438ac13a9ff490065, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mirror
-    second: {fileID: 2100000, guid: d1916a610560cdb4c8d03ffda1027951, type: 2}
+    second: {fileID: 2100000, guid: 3b8ab472c0ea9194686769a55b362ace, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: aircraft_structure
-    second: {fileID: 2100000, guid: 4f12a375451455a4a89a1ca53ac65703, type: 2}
+    second: {fileID: 2100000, guid: b46a62bfd1565c144969772ea5bb6de0, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: fighter1_canopy
-    second: {fileID: 2100000, guid: f68282079e2a22142b2abad952ae03a9, type: 2}
+    second: {fileID: 2100000, guid: 7aaaf90996c8cfb4299445c6b7d96924, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: fighter1_canopy_int
-    second: {fileID: 2100000, guid: 31b5915f6a155774b9737cdc4cf692a5, type: 2}
+    second: {fileID: 2100000, guid: ac86f3d76ce0ed148b286466bdf78176, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: honeycomb
-    second: {fileID: 2100000, guid: e1d848e6541c3734ba73db494b39b09c, type: 2}
+    second: {fileID: 2100000, guid: 149985ebb7637c14d9feceb36ca7ed03, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: jet_mechanical
-    second: {fileID: 2100000, guid: 2f39b761a790bde41949ec823a1d99ff, type: 2}
+    second: {fileID: 2100000, guid: 58f5ea9ffcda52f48a25bfdbfbbbf09f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: light_green_off
-    second: {fileID: 2100000, guid: 406fb6739984f2b4987be74f6fc2295d, type: 2}
+    second: {fileID: 2100000, guid: e46b30b3e9387df48878992fef9365bd, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: tacScreenDisplay
-    second: {fileID: 2100000, guid: 2deff68261b7b374c881668b3d165451, type: 2}
+    second: {fileID: 2100000, guid: d5680e9eeb0861f409645368687887bf, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -106,8 +107,6 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -148,6 +147,9 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8

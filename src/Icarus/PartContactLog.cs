@@ -20,7 +20,7 @@ static class PartContactLog
             prefix: AccessTools.Method(typeof(PartContactLog), nameof(BeforeJointBreak)), diagnostic: true),
         new("part-contact-log", typeof(UnitPart), "TakeDamage",
             prefix: AccessTools.Method(typeof(PartContactLog), nameof(BeforeTakeDamage)), diagnostic: true),
-        new("part-contact-log", typeof(UnitPart), nameof(UnitPart.Detach),
+        new("part-contact-log", typeof(UnitPart), nameof(UnitPart.Break),
             prefix: AccessTools.Method(typeof(PartContactLog), nameof(BeforeDetach)), diagnostic: true),
     };
 

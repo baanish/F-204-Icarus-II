@@ -22,6 +22,9 @@ namespace Icarus.Editor
             public float PitchSense, RollSense, YawSense;
             public Vector3 Eye;
             public float GroundY; // the Revoker's ground line under its root, from its definition's spawnOffset
+            // The Revoker hull colliders' physics material (Metal). AeroPart.OnCollisionEnter skips impact damage between two
+            // colliders of one material, so the hulls wear the stores' material or a store touching the airframe damages it.
+            public PhysicsMaterial HullMaterial;
             public Material FormationLit; // the Revoker's formation strips' lit material and switching
             public int FormationState;
             // The Revoker cockpit's joint to its root (the cockpit's second PartJoint) and the mass that hangs on the
@@ -69,6 +72,8 @@ namespace Icarus.Editor
                 EditorUtility.CopySerialized(source, copy);
                 return copy;
             }
+            capture.HullMaterial = b.Find("fuselage").GetComponent<MeshCollider>().sharedMaterial
+                ?? throw new InvalidDataException("the Revoker fuselage's collider has no physics material to give the hulls");
             var cockpitJoints = Prop(new SerializedObject(b.Find("fuselage/cockpit").GetComponent(aeroType)), "joints");
             var rootPart = b.Root.GetComponent(aeroType);
             for (var i = 0; i < cockpitJoints.arraySize; i++)

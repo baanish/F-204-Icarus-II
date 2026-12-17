@@ -70,18 +70,14 @@ namespace Icarus.Editor
             }
             if (!indices.OrderBy(i => i).SequenceEqual(Enumerable.Range(0, 2 * TailHookSet))) p.Add("HardpointIndex values [" + string.Join(", ", indices) + $"], expected 0..{2 * TailHookSet - 1} once each");
             var so = new SerializedObject(parameters);
-            var lengths = new List<int>();
-            var loadouts = Prop(so, "loadouts");
-            for (var i = 0; i < loadouts.arraySize; i++)
-                lengths.Add(loadouts.GetArrayElementAtIndex(i).FindPropertyRelative("weapons").arraySize);
+            var lengths = new List<int> { GetMounts(Prop(so, "DefaultPlayerLoadout")).Length };
             var standard = Prop(so, "StandardLoadouts");
             for (var i = 0; i < standard.arraySize; i++)
             {
-                var weapons = standard.GetArrayElementAtIndex(i).FindPropertyRelative("loadout").FindPropertyRelative("weapons");
-                lengths.Add(weapons.arraySize);
-                if (GetList(weapons).Any(w => w != null && KeyOf(w).StartsWith("gun", StringComparison.Ordinal))) p.Add("a standard loadout carries a gun");
+                var weapons = GetMounts(standard.GetArrayElementAtIndex(i).FindPropertyRelative("loadout"));
+                lengths.Add(weapons.Length);
+                if (weapons.Any(w => w != null && KeyOf(w).StartsWith("gun", StringComparison.Ordinal))) p.Add("a standard loadout carries a gun");
             }
-            if (loadouts.arraySize < 2) p.Add("fewer than two ordinary loadouts (WeaponManager falls back to loadouts[1])");
             if (lengths.Any(l => l != SetNames.Length)) p.Add("loadout lengths [" + string.Join(", ", lengths) + "]");
             return $"sets [{string.Join(", ", names)}], Conformal and Centreline precluding each other alone, hardpoints 0..{2 * TailHookSet - 1} left before right, within {worst * 1000f:F1} mm of their measured positions, the tip tank hanging within {tankMiss.Position * 1000f:F2} mm and {tankMiss.Angle:F3} deg of its place on both tips (the right one half a roll over), loadout lengths [{string.Join(", ", lengths)}]";
         }

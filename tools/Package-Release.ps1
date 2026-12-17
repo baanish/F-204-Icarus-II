@@ -119,7 +119,7 @@ try {
         artifact = [ordered]@{
             fileName = 'Icarus.dll'; version = $version; category = 'preRelease'; type = 'plugin'
             gameVersion = $gameVersion; downloadUrl = ''; hash = "sha256:$(Get-Sha256 (Join-Path $build 'Icarus.dll'))"
-            dependencies = @([ordered]@{ id = 'com.nikkorap.blueprinter'; version = '2.1.1' })
+            dependencies = @([ordered]@{ id = 'com.nikkorap.blueprinter'; version = '2.2.0' })
         }
     } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $metaPath -Encoding utf8NoBOM
     $sourceUrl = "https://github.com/$repository/blob/v$version"
@@ -181,14 +181,14 @@ Copy-Item -LiteralPath (Join-Path $build "icarus_livery_kit_$version.zip") -Dest
 $releaseUrl = "https://github.com/$repository/releases/download/$tag"
 $notes = @(
     "# F-204 Icarus II $tag", '',
-    "Built against Nuclear Option $gameVersion. Requires BepInEx 5 and Blueprinter 2.1.1 or later. Blueprinter is a separate dependency and is not bundled.", '',
+    "Built against Nuclear Option $gameVersion. Requires BepInEx 5 and Blueprinter 2.2.0 or later. Blueprinter is a separate dependency and is not bundled.", '',
     'Two-PC multiplayer validation is pending. This is a prerelease.', ''
 )
 if ($changes) { $notes += @('## Changes', '', $changes.Trim(), '') }
 else { $notes += @('## Changes', '', "See the [changelog]($sourceUrl/CHANGELOG.md).", '') }
 $notes += @(
     '## Install', '',
-    'NOMM supplies the install folder for the flat NOMM archive. Confirm BepInEx 5 and Blueprinter 2.1.1+ are installed and Blueprinter is enabled.', '',
+    'NOMM supplies the install folder for the flat NOMM archive. Confirm BepInEx 5 and Blueprinter 2.2.0+ are installed and Blueprinter is enabled.', '',
     'For manual installation, close the game. If you''re upgrading, remove the old `icarus_<version>.nobp` from anywhere under `BepInEx/plugins`. Keep `BepInEx/config/baanish.icarus.cfg`.', '',
     "Extract [Icarus-$tag-plugin-only.zip]($releaseUrl/Icarus-$tag-plugin-only.zip) beside NuclearOption.exe to install ``Icarus.dll`` and ``$nobpName`` in ``BepInEx/plugins/baanish.icarus/``. Replace ``Icarus.dll`` if prompted.", '',
     "[Install instructions]($sourceUrl/README.md#install) | [Known issues]($sourceUrl/README.md#known-issues)", '',

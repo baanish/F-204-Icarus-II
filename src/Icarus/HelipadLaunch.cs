@@ -35,6 +35,7 @@ static class HelipadLaunch
         new(Feature, typeof(Spawner), nameof(Spawner.SpawnAircraft),
             prefix: AccessTools.Method(typeof(HelipadLaunch), nameof(BeforeSpawn))),
         new(Feature, typeof(Aircraft), "OnStartClient",
+            prefix: AccessTools.Method(typeof(HelipadLaunch), nameof(BeforeStartClient)),
             postfix: AccessTools.Method(typeof(HelipadLaunch), nameof(AfterStartClient))),
     };
 
@@ -77,12 +78,15 @@ static class HelipadLaunch
         startingVel = Vector3.zero;
     }
 
-    static void AfterStartClient(Aircraft __instance)
+    static void BeforeStartClient(Aircraft __instance, out (Vector3 Position, Quaternion Rotation) __state) =>
+        __state = (__instance.transform.position, __instance.transform.rotation);
+
+    static void AfterStartClient(Aircraft __instance, (Vector3 Position, Quaternion Rotation) __state)
     {
         // The host already allowed this spawn, so a peer with the setting off still draws it upright.
         if (!Patched || !IsIcarus(__instance.definition) || !IsPad(__instance.NetworkspawningHangar)) return;
-        // The stock client reconstructs a horizontal pose from the hangar, ignoring startRotation.
-        __instance.transform.SetPositionAndRotation(__instance.startPosition.ToLocalPosition(), __instance.startRotation);
+        // The stock client reconstructs a horizontal pose from the hangar, replacing the spawn pose it arrived with.
+        __instance.transform.SetPositionAndRotation(__state.Position, __state.Rotation);
         __instance.rb.position = __instance.transform.position;
         __instance.rb.rotation = __instance.transform.rotation;
         if (!__instance.LocalSim) return;
@@ -103,7 +107,7 @@ sealed class HelipadLaunchHold : MonoBehaviour
     {
         aircraft = value;
         constraints = aircraft.rb.constraints;
-        aircraft.rb.velocity = Vector3.zero;
+        aircraft.rb.linearVelocity = Vector3.zero;
         aircraft.rb.angularVelocity = Vector3.zero;
         aircraft.rb.constraints = RigidbodyConstraints.FreezeAll;
     }

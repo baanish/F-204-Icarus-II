@@ -41,7 +41,7 @@ static class BareMetalFirstPick
             (o.key.Index == PalaBareMetal || o.key.Index == BdfBareMetal));
         if (option < 0) return;
         var parameters = ___aircraft.definition.aircraftParameters;
-        __state = new AircraftCustomization(parameters.loadouts[1], parameters.DefaultFuelLevel, option);
+        __state = new AircraftCustomization(parameters.DefaultPlayerLoadout, parameters.DefaultFuelLevel, option);
         GameManager.aircraftCustomization.Add(___aircraft.definition, __state);
     }
 

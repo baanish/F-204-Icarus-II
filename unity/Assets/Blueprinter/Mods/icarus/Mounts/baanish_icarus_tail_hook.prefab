@@ -73,7 +73,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4884547391421755}
   - component: {fileID: 114099118695303065}
-  - component: {fileID: 6418501922242139758}
+  - component: {fileID: 1685465846036802629}
   m_Layer: 0
   m_Name: baanish_icarus_tail_hook
   m_TagString: Untagged
@@ -117,7 +117,7 @@ MonoBehaviour:
   mass: 100
   stowedAngle: 189.946
   deployedAngle: 151.543
---- !u!114 &6418501922242139758
+--- !u!114 &1685465846036802629
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -128,7 +128,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 1246182341, guid: 06dd3d5416bf43ea368cc39ff96e6d5a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp.dll::ColorableMount
   colorableRenderers: []
   skinnableRenderers:
   - {fileID: 23709867586078768}
@@ -191,6 +191,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -212,9 +217,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1730242686860875
 GameObject:

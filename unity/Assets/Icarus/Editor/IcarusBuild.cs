@@ -83,6 +83,11 @@ namespace Icarus.Editor
             var included = InvokeModBuilder<HashSet<string>>("GetIncludedAssetPaths", (object)assets);
             if (included == null || !PrefabHashWriter.Write(assets))
                 throw new InvalidDataException("Blueprinter could not prepare mod assets.");
+            // Unity 6 serializes an AudioSource's clip as m_Resource, which the pinned Blueprinter has no runtime name for, so
+            // every stock clip on the jet's AudioSources would fail to load and the engine, airbrake and wheels play nothing.
+            var remap = typeof(ModBuilder).GetField("RuntimeMemberPathRemap", BindingFlags.Static | BindingFlags.NonPublic)?.GetValue(null) as Dictionary<string, string>
+                ?? throw new MissingFieldException("Pinned Blueprinter member path remap is unavailable.");
+            remap["m_Resource"] = "resource";
             var manifest = InvokeModBuilder<PatchManifest>("BuildPatchManifest", displayName, version, assets, included);
             if (manifest == null)
                 throw new InvalidDataException("Blueprinter could not resolve game references.");

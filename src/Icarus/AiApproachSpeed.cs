@@ -36,7 +36,7 @@ static class AiApproachSpeed
         // The stock distance allowance keeps the slick Icarus fast well into runway final.
         // Use its weight-adjusted landing target throughout final, retaining the stock 5 m/s
         // throttle margin and any lower throttle demanded by the flare.
-        Vector3 airVelocity = ___aircraft.rb.velocity
+        Vector3 airVelocity = ___aircraft.rb.linearVelocity
             - NetworkSceneSingleton<LevelInfo>.i.GetWind(___aircraft.GlobalPosition());
         float forwardSpeed = Vector3.Dot(___aircraft.transform.forward, airVelocity);
         ___controlInputs.throttle = Mathf.Min(___controlInputs.throttle,

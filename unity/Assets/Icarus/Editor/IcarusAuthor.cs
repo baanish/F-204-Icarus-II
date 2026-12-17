@@ -416,7 +416,6 @@ namespace Icarus.Editor
                 BuildSurfaces(b);
                 SetAero(b);
                 BuildEngine(b);
-                BuildEngineAudio(b);
                 AuthorDamage(b);
                 BuildGear(b);
                 BuildCockpit(b);
@@ -738,6 +737,21 @@ namespace Icarus.Editor
 
         private static Object[] GetList(SerializedProperty list) =>
             Enumerable.Range(0, list.arraySize).Select(i => list.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
+
+        // A Loadout serializes its mounts as _mounts, one WeaponMount (and an unused cargo load) per hardpoint set.
+        private static void SetMounts(SerializedProperty loadout, IList<Object> values)
+        {
+            var mounts = loadout.FindPropertyRelative("_mounts");
+            mounts.arraySize = values.Count;
+            for (var i = 0; i < values.Count; i++)
+                mounts.GetArrayElementAtIndex(i).FindPropertyRelative("WeaponMount").objectReferenceValue = values[i];
+        }
+
+        private static Object[] GetMounts(SerializedProperty loadout)
+        {
+            var mounts = loadout.FindPropertyRelative("_mounts");
+            return Enumerable.Range(0, mounts.arraySize).Select(i => mounts.GetArrayElementAtIndex(i).FindPropertyRelative("WeaponMount").objectReferenceValue).ToArray();
+        }
 
         private static string Sha256(byte[] bytes)
         {

@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefab: {fileID: 1709254077376921, guid: fef4cdd44215f6f4087f8bc9bc4e3412, type: 3}
   jsonKey: baanish_icarus_AAM2_conformal
-  info: {fileID: 11400000, guid: 0e5fa810506d5a847970901e2c46da6c, type: 2}
+  info: {fileID: 11400000, guid: 73790056cb36e2144be4764e5156265a, type: 2}
   mountName: AAM-29 Scythe
+  description: 
   ammo: 1
   turret: 0
   missileBay: 0

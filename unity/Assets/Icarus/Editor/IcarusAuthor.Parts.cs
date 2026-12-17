@@ -321,10 +321,10 @@ namespace Icarus.Editor
         private static readonly string[] Intakes = { "intake_duct_L", "intake_duct_R" };
         private const string IntakeSlidePath = ModFolder + "/IntakeSlide.physicMaterial";
 
-        private static PhysicMaterial IntakeSlide() => SaveAsset(new PhysicMaterial("IntakeSlide")
+        private static PhysicsMaterial IntakeSlide() => SaveAsset(new PhysicsMaterial("IntakeSlide")
         {
             dynamicFriction = 0f, staticFriction = 0f, bounciness = 0f,
-            frictionCombine = PhysicMaterialCombine.Minimum, bounceCombine = PhysicMaterialCombine.Minimum,
+            frictionCombine = PhysicsMaterialCombine.Minimum, bounceCombine = PhysicsMaterialCombine.Minimum,
         }, IntakeSlidePath);
 
         // The export's convex pieces, in the part's own frame (the part sits where its mesh does).
@@ -340,6 +340,7 @@ namespace Icarus.Editor
                 var col = go.AddComponent<MeshCollider>();
                 col.sharedMesh = piece;
                 col.convex = true;
+                col.sharedMaterial = b.Donor.HullMaterial;
             }
         }
 

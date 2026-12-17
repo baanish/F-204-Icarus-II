@@ -166,14 +166,13 @@ namespace Icarus.Editor
                 if (mesh != null && (up.magnitude < 0.005f || mesh.normals.Any(v => Mathf.Abs(Vector3.Dot(v, up.normalized)) > 0.01f)))
                     p.Add(n + "'s origin isn't its foot: its mesh's middle should lie up the bar, in its plane");
             }
-            // The inner panes are the Canopy's glassRenderers on the stock inner glass alone: the plugin takes their grime off
-            // through that list (src/Icarus/InnerGlass.cs), and the game cracks them through it.
+            // The inner panes are the Canopy's glassRenderers on the stock inner glass alone: the game cracks them through that list.
             var canopy = b.Parts["canopy"].GetComponent(GameType("Canopy"));
             var cracked = canopy == null ? new Object[0] : GetList(Prop(new SerializedObject(canopy), "glassRenderers"));
             var panes = new[] { "canopy_glass_inner", "windscreen_inner" }.Select(n => (Object)Named(n)).ToArray();
             if (panes.Any(r => r == null) || !cracked.OrderBy(r => r.name).SequenceEqual(panes.OrderBy(r => r.name))
-                || panes.Cast<Renderer>().Any(r => r.sharedMaterials.Length != 1 || r.sharedMaterial != Stocked("fighter1_canopy_int")))
-                p.Add("the Canopy's glassRenderers aren't canopy_glass_inner and windscreen_inner on fighter1_canopy_int alone");
+                || panes.Cast<Renderer>().Any(r => r.sharedMaterials.Length != 1 || r.sharedMaterial != Stocked("fighter1_glass_int")))
+                p.Add("the Canopy's glassRenderers aren't canopy_glass_inner and windscreen_inner on fighter1_glass_int alone");
             var cockpitUi = b.Parts["cockpit_cell"].GetComponentsInChildren(GameType("Cockpit"), true).Single();
             var throttles = new SerializedObject(cockpitUi).FindProperty("throttles");
             var turned = throttles.arraySize == 1 ? throttles.GetArrayElementAtIndex(0).FindPropertyRelative("transform").objectReferenceValue as Transform : null;
@@ -212,7 +211,7 @@ namespace Icarus.Editor
             if (total > 35000) p.Add($"the cockpit renderers have {total} triangles, over 35,000");
             return $"{view.Length} cockpit renderers on layer 3 serialized off, {total} triangles (interior {Count(interior)}, inner frames {Count(frame)} + {Count(Named("windscreen_frame_inner"))}); " +
                 $"the throttle lever on {turned?.name}, the transform Cockpit.throttles turns; " +
-                $"inner panes the Canopy's glass on fighter1_canopy_int, tac screen on tacScreenDisplay, lamps {Count(lamps[0])} in CockpitWarningLights, proxies {Count(proxies[0].r)} + {Count(proxies[1].r)} in exteriorRenderers and LOD0, no cockpit Light";
+                $"inner panes the Canopy's glass on fighter1_glass_int, tac screen on tacScreenDisplay, lamps {Count(lamps[0])} in CockpitWarningLights, proxies {Count(proxies[0].r)} + {Count(proxies[1].r)} in exteriorRenderers and LOD0, no cockpit Light";
         }
     }
 }

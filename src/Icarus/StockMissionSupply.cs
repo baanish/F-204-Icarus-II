@@ -14,9 +14,8 @@ namespace Icarus;
 /// it saves a factory's live production type back into the mission (Building.CreateBuiltInSavedUnit).
 /// The reserve goes in from the delayed server pass after <see cref="AiSupplyRepair"/>, once FactionHQ.OnMissionLoad has
 /// reset the inventory and the Icarus is surely in Encyclopedia.Lookup. The factory is repointed in a prefix on its
-/// first SetFactory, because a second call starts another production timer instead of replacing the first; after each
-/// unit it builds, a postfix on ProduceUnit swaps its production to the other type, which the timer reads at its next
-/// call. The factory alternates instead of a second factory being added, since the Icarus at rank 2 joins the Revoker
+/// first ChangeProductionType, the one SetFactory makes at mission load; after each unit it builds, a postfix on Produce
+/// swaps its production to the other type, which the next production reads. The factory alternates instead of a second factory being added, since the Icarus at rank 2 joins the Revoker
 /// rather than replacing it (owner, 2026-10-29).
 /// </summary>
 static class StockMissionSupply
@@ -53,10 +52,11 @@ static class StockMissionSupply
     {
         new("stock-supply", typeof(Mission), nameof(Mission.OnSceneLoaded),
             prefix: AccessTools.Method(typeof(StockMissionSupply), nameof(BeforeSceneLoaded))),
-        new("stock-supply", typeof(Factory), nameof(Factory.SetFactory), new[] { typeof(string), typeof(float) },
-            prefix: AccessTools.Method(typeof(StockMissionSupply), nameof(BeforeSetFactory))),
-        new("stock-supply", typeof(Factory), "ProduceUnit",
-            postfix: AccessTools.Method(typeof(StockMissionSupply), nameof(AfterProduceUnit))),
+        new("stock-supply", typeof(Factory), nameof(Factory.ChangeProductionType), new[] { typeof(string) },
+            prefix: AccessTools.Method(typeof(StockMissionSupply), nameof(BeforeChangeProductionType))),
+        new("stock-supply", typeof(Factory), "Produce",
+            prefix: AccessTools.Method(typeof(StockMissionSupply), nameof(BeforeProduce)),
+            postfix: AccessTools.Method(typeof(StockMissionSupply), nameof(AfterProduce))),
     };
 
     static ConfigEntry<bool> enabled = null!;
@@ -114,7 +114,7 @@ static class StockMissionSupply
         }
     }
 
-    static void BeforeSetFactory(Factory __instance, ref string productionType)
+    static void BeforeChangeProductionType(Factory __instance, ref string productionType)
     {
         if (IcarusPlugin.FeaturesOff.Contains("stock-supply") || productionType != Revoker || rotatingFactory is not null)
         {
@@ -128,7 +128,7 @@ static class StockMissionSupply
         }
 
         rotatingFactory = __instance;
-        // An unknown key would leave the factory building nothing (SetFactory skips it), so it keeps the Revoker.
+        // An unknown key would leave the factory building nothing (ChangeProductionType stops it), so it keeps the Revoker.
         if (!Encyclopedia.Lookup.ContainsKey(IcarusPlugin.JsonKey))
         {
             IcarusPlugin.Log.Warning($"stock supply: {IcarusPlugin.JsonKey} is not in the encyclopedia yet, so {factoryName} in {mission!.Name} keeps building {Revoker}");
@@ -139,9 +139,13 @@ static class StockMissionSupply
         IcarusPlugin.Log.Info($"stock supply: {factoryName} in {mission!.Name} builds {IcarusPlugin.JsonKey} and {Revoker} in turn");
     }
 
-    static void AfterProduceUnit(Factory __instance)
+    static void BeforeProduce(Factory __instance, out float __state) => __state = __instance.lastProductionTime;
+
+    /// <summary>Produce runs every second and moves lastProductionTime only when it adds a unit.</summary>
+    static void AfterProduce(Factory __instance, float __state)
     {
         if (IcarusPlugin.FeaturesOff.Contains("stock-supply") || !ReferenceEquals(__instance, rotatingFactory)
+            || __instance.lastProductionTime == __state
             || __instance.attachedUnit == null || __instance.attachedUnit.NetworkHQ == null)
         {
             return;
@@ -154,7 +158,6 @@ static class StockMissionSupply
         }
 
         __instance.NetworkproductionUnit = unit;
-        __instance.attachedUnit.NetworkunitName = unit.code + " factory";
         if (IcarusPlugin.Log.StageEnabled)
             IcarusPlugin.Log.Info($"stock supply: {__instance.attachedUnit.UniqueName} built {(next == Revoker ? IcarusPlugin.JsonKey : Revoker)}, builds {next} next");
     }

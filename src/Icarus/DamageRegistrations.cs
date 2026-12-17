@@ -46,14 +46,14 @@ static class DamageRegistrations
     static void ReloadAll()
     {
         if (!IcarusPlugin.Log.StageEnabled) return;
-        Aircraft[] all = Object.FindObjectsOfType<Aircraft>();
+        Aircraft[] all = Object.FindObjectsByType<Aircraft>(FindObjectsSortMode.None);
         IcarusPlugin.Log.Info($"damage-registrations: reload requested, {all.Length} aircraft");
         foreach (Aircraft aircraft in all)
         {
             if (!aircraft.IsServer || aircraft.definition == null || aircraft.definition.jsonKey != IcarusPlugin.JsonKey ||
                 aircraft.Networkloadout == null) continue;
             IcarusPlugin.Log.Info($"damage-registrations {aircraft.UniqueName}: {aircraft.damageables.Count} before a reload");
-            aircraft.Networkloadout = new NuclearOption.SavedMission.Loadout { weapons = new(aircraft.Networkloadout.weapons) };
+            aircraft.Networkloadout = new NuclearOption.SavedMission.Loadout(new(aircraft.Networkloadout.mounts));
         }
     }
 #endif

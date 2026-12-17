@@ -156,7 +156,6 @@ namespace Icarus.Editor
             var options = set.FindPropertyRelative("weaponOptions");
             options.arraySize = 1; // "none"; the hook arrives through its OpAddWeaponToHardpoint, as every mount does
             options.GetArrayElementAtIndex(0).objectReferenceValue = null;
-            set.FindPropertyRelative("weaponMount").objectReferenceValue = null;
             var hardpoints = set.FindPropertyRelative("hardpoints");
             hardpoints.arraySize = 1;
             var hp = hardpoints.GetArrayElementAtIndex(0);
@@ -273,12 +272,12 @@ namespace Icarus.Editor
             var bare = new List<string>();
             for (var i = 0; i < std.arraySize; i++)
             {
-                var weapons = GetList(std.GetArrayElementAtIndex(i).FindPropertyRelative("loadout").FindPropertyRelative("weapons"));
+                var weapons = GetMounts(std.GetArrayElementAtIndex(i).FindPropertyRelative("loadout"));
                 if (weapons.Length != SetNames.Length || weapons[TailHookSet] != mount)
                     bare.Add(std.GetArrayElementAtIndex(i).FindPropertyRelative("Name").stringValue);
             }
-            var fallback = GetList(Prop(new SerializedObject(parameters), "loadouts").GetArrayElementAtIndex(1).FindPropertyRelative("weapons"));
-            if (fallback.Length != SetNames.Length || fallback[TailHookSet] != mount) bare.Add("loadouts[1]");
+            var fallback = GetMounts(Prop(new SerializedObject(parameters), "DefaultPlayerLoadout"));
+            if (fallback.Length != SetNames.Length || fallback[TailHookSet] != mount) bare.Add("DefaultPlayerLoadout");
             if (bare.Count > 0) p.Add("no hook on " + string.Join(", ", bare));
 
             // Hung on its hardpoint in the built jet, as Hardpoint.SpawnMount hangs it: its part, length and catch line.

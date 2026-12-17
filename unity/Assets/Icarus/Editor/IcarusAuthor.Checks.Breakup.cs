@@ -195,7 +195,7 @@ namespace Icarus.Editor
                 if (b.Donor.Impact["fuselage/intake_L"].Multiplier != 0 || b.Donor.Impact["fuselage/intake_L"].Fragments.Length != 0)
                     p.Add("the Revoker's intake takes impact damage or sheds fragments, which this design assumed it doesn't");
                 if (Prop(so, "dragArea").floatValue <= 0 || b.Part(intake).GetComponents<MeshCollider>().Any(c => c.sharedMaterial == null
-                    || c.sharedMaterial.staticFriction > 0 || c.sharedMaterial.dynamicFriction > 0 || c.sharedMaterial.frictionCombine != PhysicMaterialCombine.Minimum))
+                    || c.sharedMaterial.staticFriction > 0 || c.sharedMaterial.dynamicFriction > 0 || c.sharedMaterial.frictionCombine != PhysicsMaterialCombine.Minimum))
                     p.Add(intake + " lacks its drag or its frictionless hulls, so freed it stays on the wing (Intakes)");
             }
             var (empty, full) = Balance(b.Root);

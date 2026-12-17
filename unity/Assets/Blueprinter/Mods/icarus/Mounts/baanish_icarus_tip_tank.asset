@@ -16,6 +16,7 @@ MonoBehaviour:
   jsonKey: baanish_icarus_tip_tank
   info: {fileID: 11400000, guid: 79e97f4348a995f4783f837d3e8a6991, type: 2}
   mountName: Tip Tanks
+  description: 
   ammo: 1
   turret: 0
   missileBay: 0

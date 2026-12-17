@@ -9,7 +9,7 @@ The build has only been run on the developer's machine. If a step fails on yours
 - Windows, PowerShell 7, Git and [Git LFS](https://git-lfs.com/). The textures are stored in Git LFS, so a clone without it holds small pointer files instead of images.
 - The .NET SDK (8 or later).
 - Python 3.10 or later, available as `python`. The build and the public file check need NumPy, Pillow and SciPy. Install them with `python -m pip install numpy pillow scipy`.
-- Unity Editor **2022.3.62f2**.
+- Unity Editor **6000.3.28f1**.
 - A purchased copy of Nuclear Option with BepInEx 5 installed in it. The build reads the game's assemblies and BepInEx's from there and records the game's version in `build/game-version.txt`. The build finds the game in your Steam libraries. If it can't, pass `-GameDir <folder>` to `tools/Build-Icarus.ps1` or `tools/Package-Release.ps1`, or set `NUCLEAR_OPTION_DIR` to the game folder.
 - An export of your game install from **AssetRipper 2.0.0** (Script Content Level **Level 1**, Script Export Format **Decompilation**). The repository holds no game assets; the build clones the FS-12 Revoker and other stock settings from your local import.
 
@@ -69,7 +69,7 @@ pwsh -NoProfile -File tools/Build-Icarus.ps1
 
 Pass `-Dev` to include the diagnostics and tuning settings. Release packages are built without `-Dev`, and the test scenarios under `tests/scenarios` require a dev build.
 
-It checks every export against `art/export-manifest.json`, paints the faction roundels onto the liveries and checks that each carries them, builds the plugin, copies it and BepInEx's assemblies into the Unity project, authors the aircraft from the pinned exports on the Revoker, checks the result against the authoring checklist (A1 to A21: the donor strip, stations, gear, cockpit, audio, structure and icons, one `[Icarus] check` line each in the Unity log), and builds the bundle. The last line is the verdict, `B0 PASS: build/icarus_<version>.nobp ...` or `B0 FAIL: <why>`. Unity's logs stay in `build/logs`. Pass `-UnityPath <Unity.exe>` if it can't find Unity 2022.3.62f2.
+It checks every export against `art/export-manifest.json`, paints the faction roundels onto the liveries and checks that each carries them, builds the plugin, copies it and BepInEx's assemblies into the Unity project, authors the aircraft from the pinned exports on the Revoker, checks the result against the authoring checklist (A1 to A21: the donor strip, stations, gear, cockpit, audio, structure and icons, one `[Icarus] check` line each in the Unity log), and builds the bundle. The last line is the verdict, `B0 PASS: build/icarus_<version>.nobp ...` or `B0 FAIL: <why>`. Unity's logs stay in `build/logs`. Pass `-UnityPath <Unity.exe>` if it can't find Unity 6000.3.28f1.
 
 The build rewrites the authored assets under `unity/Assets/Blueprinter/Mods/icarus`; Unity regenerates their object IDs.
 
@@ -79,7 +79,7 @@ To package your build as reproducible release archives, or to publish it, see [R
 
 Close the game. If you're upgrading, remove the old `icarus_<version>.nobp` from anywhere under `BepInEx/plugins`. Keep `BepInEx/config/baanish.icarus.cfg`.
 
-Copy `build/Icarus.dll` and `build/icarus_<version>.nobp` into `BepInEx/plugins/baanish.icarus/` in the game folder. Replace `Icarus.dll` if prompted. Blueprinter 2.1.1 or later must be installed and enabled; 2.1.1 is the version the current build is tested with. `BepInEx/LogOutput.log` names the version on load: `F-204 Icarus II <version> (baanish.icarus)`.
+Copy `build/Icarus.dll` and `build/icarus_<version>.nobp` into `BepInEx/plugins/baanish.icarus/` in the game folder. Replace `Icarus.dll` if prompted. Blueprinter 2.2.0 or later must be installed and enabled; 2.2.0 is the version the current build is tested with. `BepInEx/LogOutput.log` names the version on load: `F-204 Icarus II <version> (baanish.icarus)`.
 
 In a dev build, the flight-model knobs live in `BepInEx/config/baanish.icarus.cfg` under `[Tuning.*]`. A value below 0 is the shipped value; saving the file applies the rest to every Icarus in flight. While another player is connected, every knob reads its shipped value.
 

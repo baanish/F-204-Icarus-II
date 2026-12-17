@@ -23,7 +23,11 @@ MonoBehaviour:
     antiAir: 0
     antiMissile: 0
     antiRadar: 0
+  leadershipPriority: 0
+  positionOrder: 0
   jsonKey: baanish_icarus_tip_tank_round
+  WorkshopTag: 
+  RichPresenceOverride: 
   unitName: Tip Tank
   bogeyName: 
   description: F-104-style wingtip fuel tanks, 170 US gal (500 kg of fuel) each.
@@ -33,9 +37,9 @@ MonoBehaviour:
   visibleRange: 2500
   iconRange: 0
   radarSize: 0.1
-  friendlyIcon: {fileID: 21300000, guid: d855f1fb014a459419b2a825e784f9e0, type: 2}
-  hostileIcon: {fileID: 21300000, guid: d855f1fb014a459419b2a825e784f9e0, type: 2}
-  mapIcon: {fileID: 21300000, guid: 8795293119d120f4b9f339517324babf, type: 2}
+  friendlyIcon: {fileID: 21300000, guid: c7c7c17d6fca867478186f0a827a65d5, type: 2}
+  hostileIcon: {fileID: 21300000, guid: c7c7c17d6fca867478186f0a827a65d5, type: 2}
+  mapIcon: {fileID: 21300000, guid: 6abc03fb25151b0468d0214b1b45b7e5, type: 2}
   mapOrient: 1
   IsObstacle: 1
   iconSize: 0.5
@@ -51,11 +55,14 @@ MonoBehaviour:
   manpower: 0
   armorTier: 1
   damageTolerance: 1
+  impactTolerance: 50
   CanSlingLoad: 0
   unitPrefab: {fileID: 1709254077376921, guid: d7f9997b7bc17c044bd4313042577924, type: 3}
   spawnOffset: {x: 0, y: 0.145, z: 0}
+  IgnoreSubmergeDamage: 0
   disabled: 0
   isEventContent: 0
   dontAutomaticallyAddToEncyclopedia: 0
+  ShowInEncyclopedia: 1
   minEditorHeight: 0
   maxEditorHeight: 10000
