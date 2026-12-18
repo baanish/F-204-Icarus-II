@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- Cockpit displays no longer stay blank on Nuclear Option 0.35.
+
 ## 0.6.0
 
 - Runs on Nuclear Option 0.35, and needs Blueprinter 2.2.0 or later.
