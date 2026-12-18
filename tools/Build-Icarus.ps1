@@ -84,12 +84,16 @@ $gameDir = Find-GameDir
 if (-not $gameDir) { Fail 'Nuclear Option not found in any Steam library; pass -GameDir or set NUCLEAR_OPTION_DIR to its folder' }
 if (-not (Test-Path -LiteralPath $gameDir -PathType Container)) { Fail "no Nuclear Option folder at $gameDir" }
 $gameDir = (Resolve-Path -LiteralPath $gameDir).Path
-$settings = Join-Path $gameDir 'NuclearOption_Data/globalgamemanagers'
-if (-not (Test-Path -LiteralPath $settings) -or
-    [IO.File]::ReadAllText($settings, [Text.Encoding]::Latin1) -cnotmatch '(?s)Shockfront\x00.{0,64}?NuclearOption\x00.{0,2048}?\x00(0\.\d+(?:\.\d+)?)\x00') {
-    Fail "cannot read the Nuclear Option version from $settings"
+# The build records the version the main menu shows ("Early Access Version 0.35.1", text in a level scene file). The
+# player settings version can lag it: 0.35.1 still reads 0.35 there.
+$data = Join-Path $gameDir 'NuclearOption_Data'
+$menuVersions = @(Get-ChildItem -LiteralPath $data -File -ErrorAction SilentlyContinue | Where-Object Name -Match '^level\d+$' |
+    ForEach-Object { [regex]::Matches([IO.File]::ReadAllText($_.FullName, [Text.Encoding]::Latin1), 'Early Access Version (0\.\d+(?:\.\d+)?)(?![\d.])') } |
+    ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+if ($menuVersions.Count -ne 1) {
+    Fail "expected one main menu version in $data/level*, found $(if ($menuVersions) { $menuVersions -join ', ' } else { 'none' })"
 }
-$gameVersion = $Matches[1]
+$gameVersion = $menuVersions[0]
 $env:GameDir = $gameDir
 $dotnetOut = Join-Path $repo '.cache/build-staging/dotnet'
 # --no-incremental: an up-to-date skip would leave a DLL older than this run.
