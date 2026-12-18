@@ -108,11 +108,12 @@ namespace Icarus.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var handler = screen.GetComponentsInChildren(GameType("BootHandler"), true).Single();
-            Set(handler, "bootSequence", SaveAsset(sequence, BootSequencePath));
+            var saved = SaveAsset(sequence, BootSequencePath);
+            Set(handler, "bootSequence", saved);
             Set(handler, "bootSequenceTime", BootSequenceSeconds);
             Set(handler, "bootVideoTime", BootVideoSeconds);
             Set(screen.GetComponentsInChildren<VideoPlayer>(true).Single(), "m_VideoClip", ImportBootVideo());
-            b.Report.Add($"boot: {sequence.name}, {BootSteps.Length} steps over {BootSequenceSeconds} s, {Path.GetFileName(BootVideoPath)} over {BootVideoSeconds} s");
+            b.Report.Add($"boot: {saved.name}, {BootSteps.Length} steps over {BootSequenceSeconds} s, {Path.GetFileName(BootVideoPath)} over {BootVideoSeconds} s");
         }
 
         // Kept as the VP8 WebM tools/boot_video.py writes: transcoding would make it H.264, which the Linux player can't decode.
