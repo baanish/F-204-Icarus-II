@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -10,7 +11,29 @@ namespace Icarus.Editor
 {
     public static partial class IcarusAuthor
     {
+        // The owner's engine (audio research round 7, take A): round 6's steady turbine A, round 7's clean dark F110 dry
+        // roar A and round 6's moderately violent reheat, public-domain derived (Audio/CREDITS.md). Each replaces the
+        // Revoker clip of the engine layer it stands for, outside and in the cockpit, so the game's own layer laws drive
+        // them; the airflow and distant layers keep the Revoker's clips. The spool pitch keeps the law the mix was made
+        // for: Turbojet.Animate's base + (rpm ratio - 0.3) / 0.7 x range, at 0.45 and 1.05, is 1.5 x rpm ratio, which puts
+        // the fan line at 1,220 Hz at full RPM; 0.4 is the turbine's gain.
         private const string AudioFolder = ModFolder + "/Audio";
+        private const string TurbineClipPath = AudioFolder + "/turbine_a_f110_r6.wav";
+        private const string DryClipPath = AudioFolder + "/dry_a_f110_r7.wav";
+        private const string ReheatClipPath = AudioFolder + "/afterburner_m_f110_r6.wav";
+        private const float TurbineVolume = 0.4f, TurbineBasePitch = 0.45f, TurbinePitchRange = 1.05f;
+        private const string Reheat = "afterburners.Array.data[0].";
+        private static readonly (string type, string field, string clip)[] EngineClips =
+        {
+            ("Turbojet", "exteriorSpoolSound", TurbineClipPath), ("Turbojet", "interiorSpoolSound", TurbineClipPath),
+            ("Turbojet", "turbineSpoolAudio", TurbineClipPath), ("Turbojet", "turbineIntakeAudio", TurbineClipPath),
+            ("Aircraft", "turbineAirExteriorSound", DryClipPath), ("Aircraft", "turbineAirInteriorSound", DryClipPath),
+            ("Aircraft", "turbineAirAudio", DryClipPath), ("Aircraft", "exhaustAirMinAudio", DryClipPath), ("Aircraft", "exhaustAirMaxAudio", DryClipPath),
+            ("JetNozzle", Reheat + "exteriorSound", ReheatClipPath), ("JetNozzle", Reheat + "interiorSound", ReheatClipPath), ("JetNozzle", Reheat + "source", ReheatClipPath),
+        };
+        // ReheatGain (src/Icarus) scales this GameObject's samples, so the reheat source lives alone on it: the
+        // afterburner's distant source stays on thrust_vector at file level.
+        private const string ReheatAudioName = "afterburner_audio";
 
         private const string GearTravelClipPath = AudioFolder + "/gear_fold_icarus.wav";
         private const string GearLockClipPath = AudioFolder + "/gear_latch_icarus.wav";
@@ -30,6 +53,36 @@ namespace Icarus.Editor
             ("LandingGear", "tireNoiseSound", "wheelRollingRoad"), ("LandingGear", "tireSkidSound", "wheelSlidingRoad"),
             ("Airbrake", "airbrakeSound", "airbrake"), ("Canopy", "ejectSound", "canopyJettison"), ("FlareEjector", "ejectionSound", "flare1"),
         };
+
+        private static void BuildEngineAudio(Build b)
+        {
+            var jet = b.Root.GetComponentsInChildren(GameType("JetNozzle"), true).Single();
+            var so = new SerializedObject(jet);
+            var source = Prop(so, Reheat + "source");
+            var donorReheat = (AudioSource)source.objectReferenceValue;
+            var holder = new GameObject(ReheatAudioName) { layer = jet.gameObject.layer };
+            holder.transform.SetParent(jet.transform, false);
+            var reheat = holder.AddComponent<AudioSource>();
+            if (!ComponentUtility.CopyComponent(donorReheat) || !ComponentUtility.PasteComponentValues(reheat))
+                throw new InvalidOperationException("A17: couldn't copy the Revoker's afterburner AudioSource");
+            source.objectReferenceValue = reheat;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            Object.DestroyImmediate(donorReheat);
+            b.Placed.Add(holder.transform);
+
+            foreach (var (type, field, path) in EngineClips)
+            {
+                var clip = ImportEngineClip(path);
+                var c = b.Root.GetComponentsInChildren(GameType(type), true).Single();
+                if (GetRef(c, field) is AudioSource s) s.clip = clip;
+                else Set(c, field, clip);
+            }
+            var engine = b.Root.GetComponent(GameType("Turbojet"));
+            Set(engine, "turbineAudioVolume", TurbineVolume);
+            Set(engine, "turbineAudioBasePitch", TurbineBasePitch);
+            Set(engine, "turbineAudioPitchRange", TurbinePitchRange);
+            b.Report.Add($"engine audio: {Path.GetFileName(TurbineClipPath)}, {Path.GetFileName(DryClipPath)}, {Path.GetFileName(ReheatClipPath)} on {EngineClips.Length} slots, reheat on {jet.name}/{ReheatAudioName}");
+        }
 
         private static void BuildAircraftSounds(Build b)
         {
@@ -65,6 +118,30 @@ namespace Icarus.Editor
                 importer.SaveAndReimport();
             }
             return Load<AudioClip>(path);
+        }
+
+        private static string CheckEngineAudio(Build b, List<string> p)
+        {
+            foreach (var (type, field, path) in EngineClips)
+            {
+                var r = GetRef(b.Root.GetComponentsInChildren(GameType(type), true).Single(), field);
+                var clip = r is AudioSource source ? source.clip : r;
+                if (AssetDatabase.GetAssetPath(clip) != path) p.Add($"{type}.{field} plays {(clip == null ? "nothing" : clip.name)}, not {Path.GetFileName(path)}");
+            }
+            var engine = b.Root.GetComponent(GameType("Turbojet"));
+            if (GetFloat(engine, "turbineAudioVolume") != TurbineVolume || GetFloat(engine, "turbineAudioBasePitch") != TurbineBasePitch
+                || GetFloat(engine, "turbineAudioPitchRange") != TurbinePitchRange)
+                p.Add("turbine pitch law off the researched 1.5 x RPM ratio at gain 0.4");
+            var jet = b.Root.GetComponentsInChildren(GameType("JetNozzle"), true).Single();
+            var reheat = GetRef(jet, Reheat + "source") as AudioSource;
+            if (reheat == null || reheat.name != ReheatAudioName || reheat.GetComponents<AudioSource>().Length != 1)
+                p.Add($"the reheat source isn't alone on {ReheatAudioName}, so ReheatGain would raise more than the reheat");
+            foreach (var path in new[] { TurbineClipPath, DryClipPath, ReheatClipPath })
+            {
+                var s = ((AudioImporter)AssetImporter.GetAtPath(path)).defaultSampleSettings;
+                if (s.compressionFormat != AudioCompressionFormat.PCM || s.loadType != AudioClipLoadType.DecompressOnLoad) p.Add(Path.GetFileName(path) + " isn't PCM decompressed on load");
+            }
+            return $"turbine, dry roar and reheat play the round 7 take A loops on {EngineClips.Length} engine slots, spool at 1.5 x RPM ratio and gain 0.4, reheat alone on {ReheatAudioName}";
         }
 
         private static string CheckAircraftSounds(Build b, List<string> p)

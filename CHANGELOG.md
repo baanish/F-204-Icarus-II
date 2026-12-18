@@ -2,6 +2,7 @@
 
 ## 0.6.2
 
+- The Icarus has its own F110 engine sound again, outside and in the cockpit, in place of the FS-12 Revoker's.
 - The cockpit screens play the Icarus's own boot sequence and wireframe video.
 - Liveries built with the livery kit show in the Icarus's livery list again on Nuclear Option 0.35.1. To fix a livery built with an older kit, change the Aircraft line in its meta.json to "Aircraft": "F-204 Icarus II".
 
