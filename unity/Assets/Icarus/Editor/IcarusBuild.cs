@@ -91,7 +91,6 @@ namespace Icarus.Editor
             var manifest = InvokeModBuilder<PatchManifest>("BuildPatchManifest", displayName, version, assets, included);
             if (manifest == null)
                 throw new InvalidDataException("Blueprinter could not resolve game references.");
-            IcarusAuthor.AddTacScreenBootReferences(manifest);
 
             const string manifestPath = BlueprinterSettings.GeneratedFolder + "/patch_manifest.json";
             BlueprinterAssets.EnsureFolder(BlueprinterSettings.GeneratedFolder);
