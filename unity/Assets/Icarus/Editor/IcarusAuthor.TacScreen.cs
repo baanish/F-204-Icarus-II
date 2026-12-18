@@ -1,8 +1,10 @@
 using System;
 using System.IO;
 using System.Linq;
+using Blueprinter;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Video;
 using Object = UnityEngine.Object;
 
 namespace Icarus.Editor
@@ -65,6 +67,42 @@ namespace Icarus.Editor
             {
                 Object.DestroyImmediate(screen);
             }
+        }
+
+        // Nuclear Option 0.35 boots each tac screen (BootHandler) from a sequence and a video under Resources/TacScreen/Boot,
+        // which Blueprinter's importer leaves out of _donotship, so the screen's references to them build empty, its boot
+        // throws and no display comes on. They are restored by name at load, as Blueprinter restores every imported stock
+        // reference, to the sequence and video the Revoker's screen uses.
+        internal static void AddTacScreenBootReferences(PatchManifest manifest)
+        {
+            var screen = Load<GameObject>(TacScreenPath);
+            AddStockReference(manifest, screen.GetComponentsInChildren(GameType("BootHandler"), true).Single(), "bootSequence",
+                "Default", GameType("BootSequence"));
+            AddStockReference(manifest, screen.GetComponentsInChildren<VideoPlayer>(true).Single(), "clip", "Fighter1_Bootvideo",
+                typeof(VideoClip));
+        }
+
+        private static void AddStockReference(PatchManifest manifest, Component target, string member, string name, Type type)
+        {
+            var root = target.transform.root;
+            var path = AnimationUtility.CalculateTransformPath(target.transform, root);
+            var typeName = BlueprinterAssets.GetRuntimeTypeName(type);
+            manifest.Patches.Add(new AssetPatch
+            {
+                GameAsset = new LocationRef
+                {
+                    id = name + "|" + typeName, asset = new AssetRef { locator = name, name = name, type = typeName },
+                    hierarchyPath = "", componentType = "", memberPath = "",
+                },
+                PatchLocations =
+                {
+                    new LocationRef
+                    {
+                        id = $"{root.name}/{path}/{target.GetType().Name}#0", asset = BlueprinterAssets.CreateAssetRef(root.gameObject),
+                        hierarchyPath = path, componentType = BlueprinterAssets.GetRuntimeTypeName(target.GetType()), memberPath = member,
+                    },
+                },
+            });
         }
 
         // The stores page (WeaponPanel): the front profile over one row of six station boxes, right wingtip to left as the
