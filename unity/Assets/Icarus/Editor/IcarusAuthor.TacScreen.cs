@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using Blueprinter;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Video;
@@ -60,6 +59,7 @@ namespace Icarus.Editor
                 // The front profile becomes the Icarus's with every marker on its station, the Revoker's bay and gun dots on
                 // the conformal stations (its +x is the aircraft's left).
                 DressFrontProfile(screen);
+                BuildBoot(b, screen);
                 Set(cockpit, "tacScreenUIPrefab", SavePrefab(screen, TacScreenPath));
                 b.Report.Add($"tac screen: owned copy with engine telemetry on {PrefabName} and {map.Length} pylon sets on the Revoker markers [{string.Join(", ", map)}], the Icarus front profile with every marker on its station over a row of six station boxes, {string.Join(" ", StationBoxes.Select(s => s.Title))}");
             }
@@ -69,40 +69,69 @@ namespace Icarus.Editor
             }
         }
 
-        // Nuclear Option 0.35 boots each tac screen (BootHandler) from a sequence and a video under Resources/TacScreen/Boot,
-        // which Blueprinter's importer leaves out of _donotship, so the screen's references to them build empty, its boot
-        // throws and no display comes on. They are restored by name at load, as Blueprinter restores every imported stock
-        // reference, to the sequence and video the Revoker's screen uses.
-        internal static void AddTacScreenBootReferences(PatchManifest manifest)
+        // Nuclear Option 0.35 boots each tac screen (BootHandler) when the jet starts on the ground in cockpit view: the title
+        // and the text below type out over bootSequenceTime, durations being weights, while the clip plays once stretched to
+        // bootVideoTime, then the displays pulse on. The Icarus boots with its own text and the turntable of its own
+        // wireframe (tools/boot_video.py), and keeps the stock boot sounds. The game rewrites every "OK" in the text as its
+        // green OK.
+        private const string BootSequencePath = ModFolder + "/Icarus_BootSequence.asset";
+        private const string BootVideoPath = ModFolder + "/Boot/Icarus_BootVideo.webm";
+        private const float BootSequenceSeconds = 6f, BootVideoSeconds = 5f;
+        private const string BootTitle = "ICR-2 MISSION COMPUTER / BOOT <b>{platform_name}</b>";
+        private static readonly (bool LineByLine, float Weight, string Text)[] BootSteps =
         {
-            var screen = Load<GameObject>(TacScreenPath);
-            AddStockReference(manifest, screen.GetComponentsInChildren(GameType("BootHandler"), true).Single(), "bootSequence",
-                "Default", GameType("BootSequence"));
-            AddStockReference(manifest, screen.GetComponentsInChildren<VideoPlayer>(true).Single(), "clip", "Fighter1_Bootvideo",
-                typeof(VideoClip));
+            (false, 1f, "> ICR-2 cold start\n{new_line}"),
+            (true, 2f, "  INERTIAL PLATFORM    ALIGNED\n  AIR DATA             OK\n  TURBOJET             OK\n  IRIS NOZZLE          OK"),
+            (true, 2f, "  STATIONS (7)         {hardpoint_status}\n  RADAR                {radar_status}\n  IFF                  OK\n  FUEL                 OK"),
+            (false, 1.5f, "{hud_start}\n> Joining {faction} network\n{new_line}"),
+            (true, 1f, "  THEATRE              {map_name}\n  DATALINK             OK"),
+            (false, 1.5f, "\n> Icarus ready. Clear to roll."),
+        };
+
+        private static void BuildBoot(Build b, GameObject screen)
+        {
+            var sequence = ScriptableObject.CreateInstance(GameType("BootSequence"));
+            sequence.name = Path.GetFileNameWithoutExtension(BootSequencePath);
+            var so = new SerializedObject(sequence);
+            Prop(so, "bootTitleText").stringValue = BootTitle;
+            var steps = Prop(so, "sequence");
+            steps.arraySize = BootSteps.Length;
+            for (var i = 0; i < BootSteps.Length; i++)
+            {
+                var step = steps.GetArrayElementAtIndex(i);
+                step.FindPropertyRelative("type").intValue = BootSteps[i].LineByLine ? 1 : 0;
+                step.FindPropertyRelative("duration").floatValue = BootSteps[i].Weight;
+                step.FindPropertyRelative("text").stringValue = BootSteps[i].Text;
+            }
+            Prop(so, "bootSequenceAudio").objectReferenceValue = Load<AudioClip>(Stock + "AudioClip/boot_start_PLACEHOLDER.ogg");
+            Prop(so, "bootEndAudio").objectReferenceValue = Load<AudioClip>(Stock + "AudioClip/beep_positive_echo_PLACEHOLDER.ogg");
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            var handler = screen.GetComponentsInChildren(GameType("BootHandler"), true).Single();
+            var saved = SaveAsset(sequence, BootSequencePath);
+            Set(handler, "bootSequence", saved);
+            Set(handler, "bootSequenceTime", BootSequenceSeconds);
+            Set(handler, "bootVideoTime", BootVideoSeconds);
+            Set(screen.GetComponentsInChildren<VideoPlayer>(true).Single(), "m_VideoClip", ImportBootVideo());
+            b.Report.Add($"boot: {saved.name}, {BootSteps.Length} steps over {BootSequenceSeconds} s, {Path.GetFileName(BootVideoPath)} over {BootVideoSeconds} s");
         }
 
-        private static void AddStockReference(PatchManifest manifest, Component target, string member, string name, Type type)
+        // Kept as the VP8 WebM tools/boot_video.py writes: transcoding would make it H.264, which the Linux player can't decode.
+        private static VideoClip ImportBootVideo()
         {
-            var root = target.transform.root;
-            var path = AnimationUtility.CalculateTransformPath(target.transform, root);
-            var typeName = BlueprinterAssets.GetRuntimeTypeName(type);
-            manifest.Patches.Add(new AssetPatch
+            if (!(AssetImporter.GetAtPath(BootVideoPath) is VideoClipImporter importer))
             {
-                GameAsset = new LocationRef
-                {
-                    id = name + "|" + typeName, asset = new AssetRef { locator = name, name = name, type = typeName },
-                    hierarchyPath = "", componentType = "", memberPath = "",
-                },
-                PatchLocations =
-                {
-                    new LocationRef
-                    {
-                        id = $"{root.name}/{path}/{target.GetType().Name}#0", asset = BlueprinterAssets.CreateAssetRef(root.gameObject),
-                        hierarchyPath = path, componentType = BlueprinterAssets.GetRuntimeTypeName(target.GetType()), memberPath = member,
-                    },
-                },
-            });
+                AssetDatabase.ImportAsset(BootVideoPath, ImportAssetOptions.ForceSynchronousImport);
+                importer = AssetImporter.GetAtPath(BootVideoPath) as VideoClipImporter ?? throw new FileNotFoundException("Run tools/boot_video.py first.", BootVideoPath);
+            }
+            var settings = importer.defaultTargetSettings;
+            if (settings.enableTranscoding)
+            {
+                settings.enableTranscoding = false;
+                importer.defaultTargetSettings = settings;
+                importer.SaveAndReimport();
+            }
+            return Load<VideoClip>(BootVideoPath);
         }
 
         // The stores page (WeaponPanel): the front profile over one row of six station boxes, right wingtip to left as the
