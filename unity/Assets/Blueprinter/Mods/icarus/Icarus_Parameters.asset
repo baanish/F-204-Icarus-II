@@ -851,7 +851,7 @@ MonoBehaviour:
     - WeaponMount: {fileID: 11400000, guid: 74cb9ee272ed6824e9ee531ac5a45054, type: 2}
       CargoLoad:
         Units: []
-    - WeaponMount: {fileID: 11400000, guid: 1d30d88e489c6c54c9571f123d965e70, type: 2}
+    - WeaponMount: {fileID: 11400000, guid: 934c9f6d82d782d4a8adef7c4ae32afd, type: 2}
       CargoLoad:
         Units: []
     - WeaponMount: {fileID: 11400000, guid: ad6967c25dcad2448b195f72a3bd4204, type: 2}
@@ -871,7 +871,7 @@ MonoBehaviour:
       - WeaponMount: {fileID: 11400000, guid: 74cb9ee272ed6824e9ee531ac5a45054, type: 2}
         CargoLoad:
           Units: []
-      - WeaponMount: {fileID: 11400000, guid: 1d30d88e489c6c54c9571f123d965e70, type: 2}
+      - WeaponMount: {fileID: 11400000, guid: 934c9f6d82d782d4a8adef7c4ae32afd, type: 2}
         CargoLoad:
           Units: []
       - WeaponMount: {fileID: 11400000, guid: ad6967c25dcad2448b195f72a3bd4204, type: 2}
@@ -888,10 +888,10 @@ MonoBehaviour:
     Name: Air Superiority
     loadout:
       _mounts:
-      - WeaponMount: {fileID: 11400000, guid: cdeaf7a39631ac14b81e86ad03f569d6, type: 2}
+      - WeaponMount: {fileID: 11400000, guid: 08c7b44afed3965438328a9b410fcc36, type: 2}
         CargoLoad:
           Units: []
-      - WeaponMount: {fileID: 11400000, guid: 03485cc067b72f349bec3ec3b92b69c5, type: 2}
+      - WeaponMount: {fileID: 11400000, guid: 2fd6972fb5c2ec54db9076239fcece15, type: 2}
         CargoLoad:
           Units: []
       - WeaponMount: {fileID: 11400000, guid: ad6967c25dcad2448b195f72a3bd4204, type: 2}
@@ -908,10 +908,10 @@ MonoBehaviour:
     Name: Strike
     loadout:
       _mounts:
-      - WeaponMount: {fileID: 11400000, guid: cdeaf7a39631ac14b81e86ad03f569d6, type: 2}
+      - WeaponMount: {fileID: 11400000, guid: 08c7b44afed3965438328a9b410fcc36, type: 2}
         CargoLoad:
           Units: []
-      - WeaponMount: {fileID: 11400000, guid: 98e30ea764d84b94bb0b6ba5863e0389, type: 2}
+      - WeaponMount: {fileID: 11400000, guid: 052a6d2bfe5cbb443ab21e9690a7fda2, type: 2}
         CargoLoad:
           Units: []
       - WeaponMount: {fileID: 11400000, guid: ad6967c25dcad2448b195f72a3bd4204, type: 2}
@@ -928,10 +928,10 @@ MonoBehaviour:
     Name: Close Support
     loadout:
       _mounts:
-      - WeaponMount: {fileID: 11400000, guid: cdeaf7a39631ac14b81e86ad03f569d6, type: 2}
+      - WeaponMount: {fileID: 11400000, guid: 08c7b44afed3965438328a9b410fcc36, type: 2}
         CargoLoad:
           Units: []
-      - WeaponMount: {fileID: 11400000, guid: 23a16232e3020e74ba1ca44957f470c2, type: 2}
+      - WeaponMount: {fileID: 11400000, guid: 976cfe577cebb954899413abe97fac1e, type: 2}
         CargoLoad:
           Units: []
       - WeaponMount: {fileID: 11400000, guid: ad6967c25dcad2448b195f72a3bd4204, type: 2}
@@ -947,7 +947,7 @@ MonoBehaviour:
   DefaultFuelLevel: 1
   liveries:
   - name: PALA Navy
-    faction: {fileID: 11400000, guid: 10312b6c2c8e8134bb735266e65c959e, type: 2}
+    faction: {fileID: 11400000, guid: f413d5646cfc5da4aa5fc784ebaad5aa, type: 2}
     assetReference:
       m_AssetGUID: 04579d5c93b31c94c8900321846bfd97
       m_SubObjectName: 
@@ -955,7 +955,7 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
   - name: PALA Black
-    faction: {fileID: 11400000, guid: 10312b6c2c8e8134bb735266e65c959e, type: 2}
+    faction: {fileID: 11400000, guid: f413d5646cfc5da4aa5fc784ebaad5aa, type: 2}
     assetReference:
       m_AssetGUID: 0b5f5597e860d3444a7353bf5a76ee70
       m_SubObjectName: 
@@ -963,7 +963,7 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
   - name: PALA Desert
-    faction: {fileID: 11400000, guid: 10312b6c2c8e8134bb735266e65c959e, type: 2}
+    faction: {fileID: 11400000, guid: f413d5646cfc5da4aa5fc784ebaad5aa, type: 2}
     assetReference:
       m_AssetGUID: dafb0e2cce82eeb4c8d1e51b09c9ce0e
       m_SubObjectName: 
@@ -971,7 +971,7 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
   - name: PALA Bare Metal
-    faction: {fileID: 11400000, guid: 10312b6c2c8e8134bb735266e65c959e, type: 2}
+    faction: {fileID: 11400000, guid: f413d5646cfc5da4aa5fc784ebaad5aa, type: 2}
     assetReference:
       m_AssetGUID: a84af4be014743c42bdebc317dd2bff9
       m_SubObjectName: 
@@ -979,7 +979,7 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
   - name: BDF Matte Gray
-    faction: {fileID: 11400000, guid: c26f52405f18b214f939cc9953ab01b2, type: 2}
+    faction: {fileID: 11400000, guid: 7fe624325e47b4d4bb0aa431ba87570d, type: 2}
     assetReference:
       m_AssetGUID: 0970d604f0b5e494abd23da98d114e6e
       m_SubObjectName: 
@@ -987,7 +987,7 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
   - name: BDF Gray Camo
-    faction: {fileID: 11400000, guid: c26f52405f18b214f939cc9953ab01b2, type: 2}
+    faction: {fileID: 11400000, guid: 7fe624325e47b4d4bb0aa431ba87570d, type: 2}
     assetReference:
       m_AssetGUID: 334f868dcbd47764e9f5ed891dd8ad6d
       m_SubObjectName: 
@@ -995,7 +995,7 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
   - name: BDF Bare Metal
-    faction: {fileID: 11400000, guid: c26f52405f18b214f939cc9953ab01b2, type: 2}
+    faction: {fileID: 11400000, guid: 7fe624325e47b4d4bb0aa431ba87570d, type: 2}
     assetReference:
       m_AssetGUID: 19976a221e36f0e459170c348caa73a2
       m_SubObjectName: 
@@ -1006,11 +1006,11 @@ MonoBehaviour:
     type: 3}
   HUDExtras: {fileID: 1103936501734876095, guid: c1692063c85d6ab4dae549122c43f019,
     type: 3}
-  physicalHUDExtras: {fileID: 1709254077376921, guid: 2893233cfe3f7944e84b3a6cea6d55bb,
+  physicalHUDExtras: {fileID: 1709254077376921, guid: 96eabaa71f46ebf4fbc72751712e0c7a,
     type: 3}
   takeoffMusic: {fileID: 0}
   AoAEffects:
-    AudioClip: {fileID: 8300000, guid: fe938edee1b5d2c4b82bf97a3060d1dc, type: 3}
+    AudioClip: {fileID: 8300000, guid: fa28bc15bbee77f4cb56de31d9ab71e1, type: 3}
     OnsetSpeed: 30
     FullVolumeSpeed: 200
     OnsetAlpha: 5
