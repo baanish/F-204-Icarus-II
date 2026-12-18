@@ -2,8 +2,8 @@
 // Put this file in that project's Assets/Scripts/Editor folder. It adds two things:
 // - Nuclear Option > Create Icarus Livery Builder: a builder that works like the project's own, except that the
 //   livery it builds is for the Icarus. The project's own builder can only name the game's own aircraft, so its
-//   meta.json never matches the Icarus; this one writes AircraftKey "baanish_icarus", which the game matches against
-//   the aircraft's key (LiveryMetaData.CheckAircraft).
+//   meta.json never matches the Icarus; this one writes Aircraft "F-204 Icarus II", the Icarus's Workshop tag and
+//   name, which the game matches against (LiveryMetaData.CheckAircraft).
 // - IcarusLiveryBuilder.BuildFromCommandLine, the same build without opening the editor:
 //   Unity.exe -batchmode -quit -projectPath <project> -executeMethod IcarusLiveryBuilder.BuildFromCommandLine
 //     -icarusTexture <png> -icarusBundle <folder name> -icarusName <name in the game's list> [-icarusFaction Primeva|Boscali]
@@ -16,18 +16,13 @@ using UnityEngine;
 
 public class IcarusLiveryBuilder : LiveryBuilder
 {
-    public const string IcarusKey = "baanish_icarus";
+    public const string IcarusName = "F-204 Icarus II";
     // The Icarus atlas is 4096 square; Unity's default import would halve it.
     public const int AtlasSize = 4096;
 
     public override LiveryMetaData CreateMeta()
     {
-        // The base looks Aircraft up in a dictionary, which throws on null: a builder made in code has no serialized "".
-        Aircraft ??= "";
-        var meta = base.CreateMeta();
-        meta.Aircraft = "";
-        meta.AircraftKey = IcarusKey;
-        return meta;
+        return new LiveryMetaData { DisplayName = DisplayName, Faction = Faction, Aircraft = IcarusName };
     }
 
     public override void AddToBuilder(BundleBuilder builder)

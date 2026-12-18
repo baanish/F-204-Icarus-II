@@ -46,7 +46,7 @@ from liveries import specifications  # noqa: E402
 from rasterize import EXPORT, GUTTER_PX, OUT as BAKE, SIZE, dilate  # noqa: E402
 from scrub_fbx import read_tree  # noqa: E402
 
-JSON_KEY = 'baanish_icarus'
+AIRCRAFT_NAME = 'F-204 Icarus II'
 DOCS = ROOT / 'docs/livery-kit'
 SHARED_MAPS = ('Icarus_skin_n.png', 'Icarus_skin_m.png', 'Icarus_skin_ao.png')
 FONT = ROOT / 'art/textures/fonts/BarlowCondensed-SemiBold.ttf'
@@ -302,8 +302,7 @@ def logo_scores(path, record, faction):
 # --- the kit -------------------------------------------------------------------------------------------------------
 
 def meta_example():
-    return json.dumps({'DisplayName': 'My Icarus livery', 'Faction': '', 'Aircraft': '', 'AircraftKey': JSON_KEY},
-                      indent=2) + '\n'
+    return json.dumps({'DisplayName': 'My Icarus livery', 'Faction': '', 'Aircraft': AIRCRAFT_NAME}, indent=2) + '\n'
 
 
 def stage_kit(stage, bake, model, uv):
@@ -467,8 +466,8 @@ def check_zip(path, top, specs):
             metadata = json.loads(archive.read(meta))
         except ValueError as error:
             require(False, f'{meta} is not valid JSON: {error}')
-        require(isinstance(metadata, dict) and metadata.get('AircraftKey') == JSON_KEY,
-                f'{meta} must set AircraftKey to {JSON_KEY}')
+        require(isinstance(metadata, dict) and metadata.get('Aircraft') == AIRCRAFT_NAME,
+                f'{meta} must set Aircraft to {AIRCRAFT_NAME}')
         problems = model_texture_problems(archive, top, set(expected_files(specs)))
         require(not problems, '; '.join(problems))
 

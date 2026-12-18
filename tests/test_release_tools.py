@@ -85,7 +85,7 @@ class ReleaseToolsTests(unittest.TestCase):
         Image.new("RGB", (1, 1)).save(png, format="PNG")
         kit_payload = {f"maps/{name}": (kit.EXPORT / name).read_bytes() for name in kit.SHARED_MAPS}
         kit_payload["install/IcarusLiveryBuilder.cs"] = (kit.DOCS / "IcarusLiveryBuilder.cs").read_bytes()
-        kit_payload["install/meta.json"] = json.dumps({"AircraftKey": kit.JSON_KEY}).encode()
+        kit_payload["install/meta.json"] = json.dumps({"Aircraft": kit.AIRCRAFT_NAME}).encode()
         # model files that store one texture path each, beside model/ (livery_kit.model_texture_problems)
         texture = b"..\\examples\\Icarus_livery_1.png"
         node = b"RelativeFilename" + b"S" + struct.pack("<I", len(texture)) + texture

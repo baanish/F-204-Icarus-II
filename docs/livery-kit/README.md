@@ -116,6 +116,20 @@ To give your livery to a friend, zip the folder from step 6. They unzip it into 
 
 In multiplayer, other players see your livery only if they have the same folder installed, or the same Workshop livery subscribed. Everyone else sees your side's first livery on your jet: PALA Navy for Primeva, BDF Matte Gray for Boscali. **To be proven** in game.
 
+## Fix a livery made with an older kit
+
+From Nuclear Option 0.35.1, a livery built with the builder from an Icarus livery kit of version 0.6.1 or earlier no longer shows in the Icarus's livery list, and the game's log says `Aircraft did not match meta data` for it. Those builders named the Icarus in an `AircraftKey` line, which the game no longer reads, and left `Aircraft` empty.
+
+To fix it, open `meta.json` in the livery's folder in `Skins` and change its `Aircraft` line to:
+
+```json
+"Aircraft": "F-204 Icarus II",
+```
+
+Then restart the game. The `AircraftKey` line can stay; the game ignores it. Building the livery again with this kit's builder fixes it too.
+
+For a livery you shared on the Workshop, make the same change in your own `Skins` folder, then upload it again from the Workshop upload page, so subscribers get the fixed file. **To be proven** in game.
+
 ## Share it on the Steam Workshop
 
 From version 0.4.0 the Icarus mod gives the jet a Workshop tag, `F-204 Icarus II`, which the game's Workshop uploader needs before it accepts a livery for it. The tag is set in the game: the mod's log shows it at load. The steps below follow the game's code and have not yet been tried: **to be proven** in game.
@@ -133,8 +147,8 @@ A player without the Icarus mod still sees the livery in the game's Workshop bro
 ## For modders: how the game finds a livery
 
 - On the aircraft menu, the game lists the aircraft's own liveries, then every folder in `Skins` and every subscribed Workshop livery whose `meta.json` matches the aircraft (`LoadoutSelector.GetLiveryOptions`).
-- `meta.json` matches when its `AircraftKey` equals the aircraft's key, `baanish_icarus` for the Icarus. Without an `AircraftKey`, `Aircraft` must equal the aircraft's Workshop tag or its name (`LiveryMetaData.CheckAircraft`). A non-empty `Faction` limits the livery to that side.
-- The Workshop uploader takes the tag of the aircraft that `meta.json` matches and sends it to Steam with `Aircraft Livery` and the faction (`AircraftLiveryMod.TryGetItem`). The Icarus plugin sets the Icarus's tag once the jet is loaded (`LiveryWorkshopTag`). Matching a subscribed livery uses `meta.json`, never the tag.
+- `meta.json` matches when its `Aircraft` equals the aircraft's Workshop tag or its name (`LiveryMetaData.CheckAircraft`). For the Icarus both are `F-204 Icarus II`. A non-empty `Faction` limits the livery to that side.
+- The Workshop uploader takes the tag of the aircraft that `meta.json` matches and sends it to Steam with `Aircraft Livery` and the faction (`AircraftLiveryMod.TryGetItem`). The Icarus plugin sets the Icarus's tag once the jet is loaded (`LiveryWorkshopTag`).
 - The folder's `catalog_1.json` is an Addressables catalog whose `LiveryData` entry carries the label `Skin`. Its bundle path starts with `{NuclearOption.AddressablePaths.AppDataSkinPath}`, which the game fills in with its `Skins` folder (`ModLoader.GetAddressableKeyFullLoad`, `AppDataSkins`).
 - A `LiveryData` holds the colour picture, a glossiness and up to five main colours. The game puts the picture and glossiness on every skin material of the aircraft (`UnitPart.SetLivery`).
 - The aircraft's chosen livery travels to other players as a key naming the folder. A player without that folder gets the aircraft's first livery for its side (`LiveryBehaviour.Load`, `AircraftParameters.GetFirstLiveryForFaction`); the Icarus lists its liveries by number, so that is PALA Navy for Primeva and BDF Matte Gray for Boscali.

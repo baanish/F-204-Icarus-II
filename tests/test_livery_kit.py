@@ -198,6 +198,15 @@ class LiveryWorkshopTagTests(unittest.TestCase):
         self.assertLessEqual(len(tag), 32)
         self.assertTrue(tag.isascii() and tag.isprintable())
 
+    def test_liveries_name_the_aircraft_by_its_tag(self):
+        import re
+        tag = re.search(r'const string Tag = "([^"]+)"',
+                        (REPO / "src/Icarus/LiveryWorkshopTag.cs").read_text(encoding="utf-8")).group(1)
+        builder = re.search(r'const string IcarusName = "([^"]+)"',
+                            (kit.DOCS / "IcarusLiveryBuilder.cs").read_text(encoding="utf-8")).group(1)
+        self.assertEqual(builder, tag)
+        self.assertEqual(kit.AIRCRAFT_NAME, tag)
+
 
 @unittest.skipUnless(BUILT.is_file(), f"build/{TOP}.zip not built (tools/Build-LiveryKit.ps1)")
 class BuiltLiveryKitTests(unittest.TestCase):
@@ -226,7 +235,7 @@ class BuiltLiveryKitTests(unittest.TestCase):
         for name in ("README.md", "LICENSE.txt", "install/meta.json", "template/Icarus_parts.csv"):
             text = self.read(name).decode("utf-8")
             self.assertNotRegex(text, "[\u2013\u2014]", name)
-        self.assertIn('"AircraftKey": "baanish_icarus"', self.read("install/meta.json").decode())
+        self.assertIn('"Aircraft": "F-204 Icarus II"', self.read("install/meta.json").decode())
 
     @unittest.skipUnless(roundels_available(), "no local asset export: the roundels cannot be read")
     def test_examples_carry_roundels_and_base_maps_do_not(self):
