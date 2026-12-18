@@ -42,6 +42,6 @@ MonoBehaviour:
     text: '
 
       > Icarus ready. Clear to roll.'
-  bootSequenceAudio: {fileID: 8300000, guid: 4ef1e6068f6f82a42b3a55a0ee461f15, type: 3}
-  bootEndAudio: {fileID: 8300000, guid: 930ea50bb4506904f95c2d6ed40afc8d, type: 3}
+  bootSequenceAudio: {fileID: 8300000, guid: bbb192e042b616f45a086e25dd26bde3, type: 3}
+  bootEndAudio: {fileID: 8300000, guid: d5f88a553addb2341a1a8b005f4f38cb, type: 3}
   screenAnimationType: 0
