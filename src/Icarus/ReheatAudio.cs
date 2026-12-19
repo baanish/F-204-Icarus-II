@@ -14,7 +14,7 @@ namespace Icarus;
 sealed class ReheatAudio : MonoBehaviour
 {
     const float Gain = 2.5f;
-    const float RiseFrom = 0.2f, RiseSeconds = 0.4f;
+    const float RiseFrom = 0.2f, RiseSeconds = 0.6f;
     const float LightVolume = 1f, CockpitLightVolume = 0.8f;
 
     static readonly System.Reflection.FieldInfo Afterburners = AccessTools.Field(typeof(JetNozzle), "afterburners");

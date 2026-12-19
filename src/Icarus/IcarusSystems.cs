@@ -79,10 +79,21 @@ static class IcarusSystems
             exhaustHigh.gameObject.AddComponent<SourceGain>().Gain = SourceGain.ExhaustHigh;
         }
 
+        var exhaustLow = (AudioSource)ExhaustAirMin.GetValue(__instance);
+        if (exhaustLow.name != "exhaust_low_audio" || nozzle == null)
+        {
+            IcarusPlugin.Log.Error("engine audio: the low exhaust isn't alone on exhaust_low_audio or has no nozzle; idle plays without its body");
+        }
+        else if (!exhaustLow.TryGetComponent<ExhaustLowGain>(out _))
+        {
+            exhaustLow.gameObject.AddComponent<ExhaustLowGain>().Bind(nozzle);
+        }
+
         Tuning.Track(__instance);
     }
 
     static readonly System.Reflection.FieldInfo ExhaustAirMax = AccessTools.Field(typeof(Aircraft), "exhaustAirMaxAudio");
+    static readonly System.Reflection.FieldInfo ExhaustAirMin = AccessTools.Field(typeof(Aircraft), "exhaustAirMinAudio");
 
     // Complex physics (the local player's and the host's AI aircraft) unparents every part but the root when SetLocalSim
     // runs (Aircraft.SetComplexPhysics, AeroPart.CreateRB), so the root's descendants no longer hold the airframe:

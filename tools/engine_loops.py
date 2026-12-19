@@ -56,6 +56,18 @@ def remove_tones(x, keep_db=0.0):
     return y[:len(x)]
 
 
+def steady(x, seconds=1.5):
+    """Hold every frequency's level steady over seconds: each STFT bin is divided by its slow envelope
+    and set to its mean, so lines that beat or swell over a loop hold still while the roar keeps its
+    fast grain."""
+    _, _, Z = stft(x, SR, nperseg=4096, noverlap=3072)
+    mag = np.abs(Z)
+    slow = uniform_filter1d(mag, size=max(1, int(seconds * SR / 1024)), axis=1, mode="nearest")
+    scale = np.clip(mag.mean(axis=1, keepdims=True) / np.maximum(slow, 1e-12), 0.25, 4.0)
+    _, y = istft(Z * scale, SR, nperseg=4096, noverlap=3072)
+    return y[:len(x)]
+
+
 def seamless(x, length_s):
     """A loop of about length_s: the tail past the loop point is crossfaded into the head.
 
@@ -110,11 +122,13 @@ REHEAT_COCKPIT = [(30, -18), (60, -6), (120, 3), (250, 4), (600, 3), (1500, -6),
 def clips(x):
     """Each clip, from its section of the recording: 71-80 s and 225-234 s hold the steadiest dry
     power (the fan line at 1,793 Hz moves under 0.7 dB), 285-303 s the steady reheat."""
-    spool = resample_poly(band(section(x, 71.5, 80.5), lo=450), *SPOOL_SLOW)
-    turbine = seamless(spool, 25.0)
-    turbine_cockpit = seamless(eq(spool, [(100, 0), (600, 0), (1200, -3), (2500, -8), (6000, -16)]), 25.0)
+    spool = resample_poly(steady(band(section(x, 71.5, 80.5), lo=450), 0.4), *SPOOL_SLOW)
+    turbine = seamless(eq(spool, [(500, 0), (900, 2), (2500, 2), (5000, 0)]), 25.0)
+    turbine_cockpit = seamless(eq(spool, [(100, 0), (600, 0), (1200, 0), (2500, -5), (6000, -13)]), 25.0)
 
-    dry = remove_tones(section(x, 225.0, 234.7))
+    dry = steady(remove_tones(section(x, 225.0, 234.7)))
+    # two low lines the tone removal leaves at 135 and 176 Hz still swell at idle, so they sit 3 dB lower
+    dry = eq(dry, [(20, 0), (125, 0), (135, -3), (145, 0), (166, 0), (176, -3), (186, 0), (20000, 0)])
     exhaust_low = seamless(eq(band(dry, lo=25), [(40, 6), (80, 10), (160, 10), (400, 3), (1000, 0), (2500, -2), (8000, -9), (16000, -14)]), 9.0)
 
     exhaust_high = seamless(eq(section(x, 285.0, 291.6), ROAR), 6.0)
@@ -136,7 +150,7 @@ def clips(x):
         "engine_exhaust_low_f110.wav": level(exhaust_low, -12),
         "engine_exhaust_high_f110.wav": level(exhaust_high, -12),
         "engine_reheat_f110.wav": level(reheat, -10),
-        "engine_reheat_cockpit_f110.wav": level(reheat_cockpit, -16),
+        "engine_reheat_cockpit_f110.wav": level(reheat_cockpit, -18),
         "engine_reheat_light_f110.wav": level(eq(light, REHEAT), -10),
     }
 

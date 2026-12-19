@@ -41,10 +41,10 @@ namespace Icarus.Editor
             ("Aircraft", "turbineAirExteriorSound", "Jet_Beef1_Turbine_Air"), ("Aircraft", "turbineAirInteriorSound", "Jet_Beef1_Turbine_Air_Cockpit"),
             ("Aircraft", "intakeAirAudio", "Jet_Beef1_Front"),
         };
-        // SpoolGain, ReheatAudio and SourceGain (src/Icarus) scale their GameObject's samples, so the spool, reheat, high
+        // SpoolGain, ReheatAudio and SourceGain (src/Icarus) scale their GameObject's samples, so the spool, reheat, both
         // exhaust and light-up sources each live alone on one.
         private const string SpoolAudioName = "turbine_spool_audio", ReheatAudioName = "afterburner_audio", ReheatLightName = "afterburner_light";
-        private const string ExhaustHighAudioName = "exhaust_high_audio";
+        private const string ExhaustHighAudioName = "exhaust_high_audio", ExhaustLowAudioName = "exhaust_low_audio";
 
         private const string GearTravelClipPath = AudioFolder + "/gear_fold_icarus.wav";
         private const string GearLockClipPath = AudioFolder + "/gear_latch_icarus.wav";
@@ -72,8 +72,8 @@ namespace Icarus.Editor
             MoveSource(b, engine, "turbineSpoolAudio", engine.transform, SpoolAudioName);
             var reheat = MoveSource(b, jet, Reheat + "source", jet.transform, ReheatAudioName);
             var aircraft = b.Root.GetComponent(GameType("Aircraft"));
-            var exhaustHigh = (AudioSource)GetRef(aircraft, "exhaustAirMaxAudio");
-            MoveSource(b, aircraft, "exhaustAirMaxAudio", exhaustHigh.transform, ExhaustHighAudioName);
+            MoveSource(b, aircraft, "exhaustAirMaxAudio", ((AudioSource)GetRef(aircraft, "exhaustAirMaxAudio")).transform, ExhaustHighAudioName);
+            MoveSource(b, aircraft, "exhaustAirMinAudio", ((AudioSource)GetRef(aircraft, "exhaustAirMinAudio")).transform, ExhaustLowAudioName);
 
             foreach (var (type, field, path) in EngineClips)
             {
@@ -177,8 +177,9 @@ namespace Icarus.Editor
             var jet = b.Root.GetComponentsInChildren(GameType("JetNozzle"), true).Single();
             Alone(GetRef(engine, "turbineSpoolAudio") as AudioSource, SpoolAudioName, engine.transform);
             Alone(GetRef(jet, Reheat + "source") as AudioSource, ReheatAudioName, jet.transform);
-            var exhaustHigh = GetRef(b.Root.GetComponent(GameType("Aircraft")), "exhaustAirMaxAudio") as AudioSource;
-            if (exhaustHigh != null) Alone(exhaustHigh, ExhaustHighAudioName, exhaustHigh.transform.parent);
+            var aircraft = b.Root.GetComponent(GameType("Aircraft"));
+            foreach (var (field, name) in new[] { ("exhaustAirMaxAudio", ExhaustHighAudioName), ("exhaustAirMinAudio", ExhaustLowAudioName) })
+                if (GetRef(aircraft, field) is AudioSource exhaust) Alone(exhaust, name, exhaust.transform.parent);
             var light = jet.transform.Find(ReheatLightName);
             var lightSource = light == null ? null : light.GetComponent<AudioSource>();
             Alone(lightSource, ReheatLightName, jet.transform);
@@ -189,7 +190,7 @@ namespace Icarus.Editor
                 var s = ((AudioImporter)AssetImporter.GetAtPath(path)).defaultSampleSettings;
                 if (s.compressionFormat != AudioCompressionFormat.PCM || s.loadType != AudioClipLoadType.DecompressOnLoad) p.Add(Path.GetFileName(path) + " isn't PCM decompressed on load");
             }
-            return $"{EngineClips.Length} F110 engine slots and {StockEngineClips.Length} kept stock, spool, reheat, high exhaust and light-up each alone on their source";
+            return $"{EngineClips.Length} F110 engine slots and {StockEngineClips.Length} kept stock, spool, reheat, both exhausts and light-up each alone on their source";
         }
 
         private static string CheckAircraftSounds(Build b, List<string> p)
