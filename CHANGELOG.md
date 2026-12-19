@@ -2,6 +2,7 @@
 
 ## 0.6.2
 
+- The Icarus has its own engine sound again, outside and in the cockpit, in place of the FS-12 Revoker's: a turbojet's exhaust roar cut from an F110 recording, a turbine whine that holds its level as it rises with rpm, and an afterburner that lights with a thump before its roar builds.
 - The cockpit screens play the Icarus's own boot sequence and wireframe video.
 - Liveries built with the livery kit show in the Icarus's livery list again on Nuclear Option 0.35.1. To fix a livery built with an older kit, change the Aircraft line in its meta.json to "Aircraft": "F-204 Icarus II".
 

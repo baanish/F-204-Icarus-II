@@ -53,7 +53,7 @@ namespace Icarus.Editor
             Item("A14", "mounted store colliders", p => CheckStoreColliders(b, p));
             Item("A15", "cockpit renderers", p => CheckCockpitRenderers(b, p));
             Item("A16", "stock-mission supply keys", p => CheckStockSupply(definition, p));
-            Item("A17", "aircraft audio", p => CheckAircraftSounds(b, p));
+            Item("A17", "engine and aircraft audio", p => CheckEngineAudio(b, p) + "; " + CheckAircraftSounds(b, p));
             Item("A18", "tail and wing crank stiffness under flight loads", p => CheckTailStiffness(b, p));
             Item("A19", "bullet collider ownership", p => CheckBulletColliders(b, p));
             Item("A21", "map and HUD icons", p => CheckIcons(definition, p));

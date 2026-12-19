@@ -44,8 +44,56 @@ static class IcarusSystems
             instruments.enabled = true;
         }
 
+        Turbojet? engine = Engine(__instance);
+        JetNozzle? nozzle = engine == null ? null : Nozzle(engine);
+        Transform? spool = engine == null ? null : engine.transform.Find("turbine_spool_audio");
+        Transform? reheat = nozzle == null ? null : nozzle.transform.Find("afterburner_audio");
+        Transform? light = nozzle == null ? null : nozzle.transform.Find("afterburner_light");
+        if (spool == null || reheat == null || light == null)
+        {
+            IcarusPlugin.Log.Error("engine audio: no turbine_spool_audio, afterburner_audio or afterburner_light; the whine fades and reheat plays without its trim or light-up");
+        }
+        else
+        {
+            if (!spool.TryGetComponent<SpoolGain>(out _))
+            {
+                spool.gameObject.AddComponent<SpoolGain>().Bind(engine!);
+            }
+
+            if (!reheat.TryGetComponent<ReheatAudio>(out _))
+            {
+                var lightSource = light.GetComponent<AudioSource>();
+                __instance.RegisterDopplerSound(lightSource);
+                light.gameObject.AddComponent<SourceGain>().Gain = SourceGain.LightUp;
+                reheat.gameObject.AddComponent<ReheatAudio>().Bind(nozzle!, lightSource);
+            }
+        }
+
+        var exhaustHigh = (AudioSource)ExhaustAirMax.GetValue(__instance);
+        if (exhaustHigh.name != "exhaust_high_audio")
+        {
+            IcarusPlugin.Log.Error("engine audio: the high exhaust isn't alone on exhaust_high_audio; it plays 5 dB light");
+        }
+        else if (!exhaustHigh.TryGetComponent<SourceGain>(out _))
+        {
+            exhaustHigh.gameObject.AddComponent<SourceGain>().Gain = SourceGain.ExhaustHigh;
+        }
+
+        var exhaustLow = (AudioSource)ExhaustAirMin.GetValue(__instance);
+        if (exhaustLow.name != "exhaust_low_audio" || nozzle == null)
+        {
+            IcarusPlugin.Log.Error("engine audio: the low exhaust isn't alone on exhaust_low_audio or has no nozzle; idle plays without its body");
+        }
+        else if (!exhaustLow.TryGetComponent<ExhaustLowGain>(out _))
+        {
+            exhaustLow.gameObject.AddComponent<ExhaustLowGain>().Bind(nozzle);
+        }
+
         Tuning.Track(__instance);
     }
+
+    static readonly System.Reflection.FieldInfo ExhaustAirMax = AccessTools.Field(typeof(Aircraft), "exhaustAirMaxAudio");
+    static readonly System.Reflection.FieldInfo ExhaustAirMin = AccessTools.Field(typeof(Aircraft), "exhaustAirMinAudio");
 
     // Complex physics (the local player's and the host's AI aircraft) unparents every part but the root when SetLocalSim
     // runs (Aircraft.SetComplexPhysics, AeroPart.CreateRB), so the root's descendants no longer hold the airframe:
