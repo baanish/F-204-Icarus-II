@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Icarus.Editor
 {
@@ -12,6 +13,20 @@ namespace Icarus.Editor
         // split wing and fuselage skins, the intakes' own hulls and the mid panels cut round them measure
         // (art/blender/hulls.py LOD1_TOTAL).
         private const int Lod1PerHull = 56, Lod1Total = 858;
+
+        // The renderers whose shadow falls inside another part's: the nozzle's seals, links and rams, within its petals and
+        // shroud, and the internals the skin covers. Each one casting would be drawn again for every shadow cascade. fin_spar
+        // and radar_tray cast: the fin's skin and the radome can break off and leave them in the open.
+        private static readonly string[] Shadowless = { "nozzle_seal_", "nozzle_link_", "nozzle_ram_", "cockpit_cell", "avionics_tray" };
+
+        // Before AddLods, whose hulls all cast.
+        private static void TurnOffHiddenShadows(Build b)
+        {
+            var renderers = b.Root.GetComponentsInChildren<MeshRenderer>(true).Where(r => Shadowless.Any(n => r.name.StartsWith(n, StringComparison.Ordinal))).ToArray();
+            foreach (var renderer in renderers)
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+            b.Report.Add($"shadows: off on {renderers.Length} small or hidden renderers, {renderers.Sum(r => r.sharedMaterials.Length)} material slots");
+        }
 
         // Each LOD1 hull on the part or visual it belongs to, at identity (the export puts it in that mesh's space).
         private static void AddLods(Build b)

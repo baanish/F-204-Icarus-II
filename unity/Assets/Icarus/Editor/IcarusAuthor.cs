@@ -427,6 +427,7 @@ namespace Icarus.Editor
                 BuildTacScreen(b);
                 SetRestPose(b, definition);
                 JoinPartMeshes(b); // after everything that measures a piece by its own mesh
+                TurnOffHiddenShadows(b);
                 AddLods(b);
                 ListLiveryRenderers(b);
                 FinishRoot(b);
