@@ -6,7 +6,7 @@ Releases come from [baanish/F-204-Icarus-II](https://github.com/baanish/F-204-Ic
 
 Set the same numeric version in `src/Icarus/IcarusPlugin.cs`, `src/Icarus/Icarus.csproj`, `unity/Assets/Blueprinter/Mods/icarus/modinfo.json` and the first entry of `CHANGELOG.md`. Commit the release source, including the pinned exports. Close the Unity editor for this checkout.
 
-To package from a worktree, first run `pwsh -NoProfile -File tools/Link-WorktreeAssets.ps1` and provide the ignored `tools/local-paths.json` described in BUILD.md. Each checkout writes its own `build/` and `.cache/release/`.
+To package from a worktree, first run `pwsh -NoProfile -File tools/Link-WorktreeAssets.ps1`, which links the game import `ICARUS_GAME_IMPORT` names, and provide the ignored `tools/local-paths.json` described in BUILD.md. Each checkout writes its own `build/` and `.cache/release/`.
 
 Package the release from the checkout that built its skin. That checkout has the texture sources the packager checks and the skin bake the livery kit needs. The kit reads `.cache/review/wave2/p9b/02/skin.blend` from the bake that matches the release's pinned exports and maps.
 

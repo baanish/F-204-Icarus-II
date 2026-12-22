@@ -95,6 +95,16 @@ if ($menuVersions.Count -ne 1) {
 }
 $gameVersion = $menuVersions[0]
 $env:GameDir = $gameDir
+# A shared import keeps the build-hash.txt of the game it was imported from beside its unity folder.
+$stock = Get-Item -LiteralPath (Join-Path $project 'Assets/Blueprinter/_donotship') -Force -ErrorAction SilentlyContinue
+if (-not $stock) { Fail 'no game import in unity; run tools/Link-WorktreeAssets.ps1, or import the game as BUILD.md describes' }
+$import = [IO.Path]::GetFullPath((Join-Path ($stock.ResolveLinkTarget($true) ?? $stock).FullName '../../../..'))
+$importHash, $gameHash = foreach ($folder in $import, $gameDir) { "$(Get-Content -Raw -LiteralPath (Join-Path $folder 'build-hash.txt') -ErrorAction SilentlyContinue)".Trim() }
+if (-not $importHash -or -not $gameHash) {
+    Write-Output "import: game version not checked, no build-hash.txt in $($importHash ? $gameDir : $import)"
+} elseif ($importHash -ne $gameHash) {
+    Fail "the game import $import is from game build $importHash, but the game in $gameDir is build $gameHash; make a new import from this game version, or build against the game the import came from"
+} else { Write-Output "import: $import matches the game, build $gameHash" }
 $dotnetOut = Join-Path $repo '.cache/build-staging/dotnet'
 # --no-incremental: an up-to-date skip would leave a DLL older than this run.
 $devProperty = if ($Dev) { 'true' } else { 'false' }
@@ -114,6 +124,7 @@ foreach ($name in 'BepInEx.dll', '0Harmony.dll', 'Mono.Cecil.dll', 'MonoMod.Util
     $source = Join-Path $gameDir "BepInEx/core/$name"
     $target = Join-Path $references $name
     if (-not (Test-Path -LiteralPath $target) -or (Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath $target).Hash) {
+        if ((Get-Item -LiteralPath $references).LinkType) { Fail "the linked import's BepInEx/$name is not the game's; update it in the import" }
         Copy-Item -LiteralPath $source -Destination $target -Force
     }
 }
