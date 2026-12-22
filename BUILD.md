@@ -38,6 +38,8 @@ When the game version changes, repeat steps 2 through 4 with a fresh asset expor
 5. Import **TMP Essentials** when Unity asks.
 6. Close Unity. The build runs it in batch mode and refuses while an editor has the project open.
 
+Worktrees share one import instead of repeating these steps. Set the user environment variable `ICARUS_GAME_IMPORT` to the folder that holds the imported `unity` folder, then run `pwsh -NoProfile -File tools/Link-WorktreeAssets.ps1` in each worktree. Pass `-Main <checkout>` to link to another checkout's import, and run it with `-Unlink` before you remove the worktree. Copy the game's `build-hash.txt` beside that `unity` folder when you import: the build stops if it differs from the installed game's, and says the version was not checked if there is none.
+
 Imported game assets, assemblies and Unity caches stay local and are ignored by git. Never commit them; the pre-commit hook (`tools/Check-Public.ps1`) rejects them.
 
 Enable the hooks in each fresh clone, then check every tracked working-tree file before publication:
