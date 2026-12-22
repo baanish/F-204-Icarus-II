@@ -95,7 +95,7 @@ The `[Tuning.*]` sections of a dev build's `BepInEx/config/baanish.icarus.cfg` h
 
 ## Credits
 
-- The texture source records are in [`art/textures/generated/`](art/textures/generated/). The source images and arrays are in `Icarus-v<version>-texture-sources.zip`.
+- The texture source records are in [`art/textures/generated/`](art/textures/generated/). The source images and arrays are in [`Icarus-v0.6.2-texture-sources.zip`](https://github.com/baanish/F-204-Icarus-II/releases/download/v0.6.2/Icarus-v0.6.2-texture-sources.zip).
 - The engine sound comes from a public-domain DVIDS hush-house recording of an F110 engine. The gear sounds are resynthesized from CC0 recordings on Freesound, using [Earshot](https://github.com/Leonxlnx/earshot). [`Audio/CREDITS.md`](unity/Assets/Blueprinter/Mods/icarus/Audio/CREDITS.md) lists every source.
 - The cockpit lettering uses the [Barlow](https://github.com/jpt/barlow) font.
 - The aircraft is authored onto the game's FS-12 Revoker and loads through Blueprinter.
