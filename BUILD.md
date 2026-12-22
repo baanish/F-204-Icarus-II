@@ -96,7 +96,7 @@ Before rebuilding, copy `tools/local-paths.example.json` to `tools/local-paths.j
 
 ## Rebuild the skin
 
-The skin maps are composed from generated images and arrays that are not in git. Each release ships them as `Icarus-v<version>-texture-sources.zip`. Fetch the ZIP for this checkout's version before rebuilding the skin:
+The skin maps are composed from generated images and arrays that are not in git. The release named in `tools/texture-sources-release.txt` has them as `Icarus-v<version>-texture-sources.zip`. Fetch that ZIP before rebuilding the skin:
 
 ```powershell
 pwsh -NoProfile -File tools/Fetch-TextureSources.ps1
@@ -104,4 +104,4 @@ pwsh -NoProfile -File tools/Fetch-TextureSources.ps1
 
 It checks every file against its SHA-256 in `art/textures/texture-sources.json` and unpacks it into `art/textures/generated/`, where git ignores it. `-Version <x.y.z>` fetches another release's ZIP, `-Url <https URL>` a mirror and `-Zip <file>` a local copy. Without the sources, `tools/Rebuild-Skin.ps1` and the texture tools stop and name this command. The prompts and generation records stay in git beside where each image unpacks. The rebuild itself is described in [art/textures/README.md](art/textures/README.md).
 
-After adding or removing source images or arrays, `pwsh -NoProfile -File tools/Build-TextureSources.ps1 -WriteManifest` pins them, and `tools/Build-TextureSources.ps1` builds the ZIP under `.cache/texture-sources/`. `tools/Package-Release.ps1` builds it into each release. Before pinning new files, `python tools/compact_texture_sources.py --include-signed` (needs `pip install pyoxipng`) recompresses them losslessly, checks that every file decodes to the same pixels or arrays, and carries the new hashes through the records. It never rewrites a prompt or context pack, and a re-encoded image loses its C2PA content credentials. Then run `tools/Rebuild-Skin.ps1 -Part python` to refresh the gate.
+After adding or removing source images or arrays, `pwsh -NoProfile -File tools/Build-TextureSources.ps1 -WriteManifest` pins them, and `tools/Build-TextureSources.ps1` builds the ZIP under `.cache/texture-sources/`. A release attaches it only when the sources changed (see [docs/RELEASE.md](docs/RELEASE.md#texture-sources)). Before pinning new files, `python tools/compact_texture_sources.py --include-signed` (needs `pip install pyoxipng`) recompresses them losslessly, checks that every file decodes to the same pixels or arrays, and carries the new hashes through the records. It never rewrites a prompt or context pack, and a re-encoded image loses its C2PA content credentials. Then run `tools/Rebuild-Skin.ps1 -Part python` to refresh the gate.

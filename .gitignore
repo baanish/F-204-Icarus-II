@@ -37,7 +37,7 @@ unity/.vscode/
 # Two-sided skin meshes the Unity author writes on every build (IcarusAuthor.SkinFirst).
 unity/Assets/Blueprinter/Mods/icarus/Meshes/*_twosided.asset
 unity/Assets/Blueprinter/Mods/icarus/Meshes/*_twosided.asset.meta
-# Texture source images and arrays ship in the release's texture-sources ZIP (tools/Fetch-TextureSources.ps1);
+# Texture source images and arrays ship in a release's texture-sources ZIP (tools/Fetch-TextureSources.ps1);
 # art/textures/texture-sources.json pins them and their prompts and records stay tracked.
 art/textures/generated/**/*.png
 art/textures/generated/**/*.npz

@@ -69,15 +69,15 @@ class ReleaseToolsTests(unittest.TestCase):
                         data = b"different plugin"
                     entry = zipfile.ZipInfo(prefix + path, date_time=(2026, 1, 1, 0, 0, 0))
                     archive.writestr(entry, data)
-        source_files = {"art/textures/generated/full/part.png": b"base", "art/textures/generated/old.npz": b"bake"}
-        manifest = {path: sha256(data) for path, data in source_files.items()}
-        entries = dict(source_files, **{"texture-sources.json": json.dumps({"files": manifest}).encode()})
         if sources:
+            source_files = {"art/textures/generated/full/part.png": b"base", "art/textures/generated/old.npz": b"bake"}
+            manifest = {path: sha256(data) for path, data in source_files.items()}
+            entries = dict(source_files, **{"texture-sources.json": json.dumps({"files": manifest}).encode()})
             sources(entries)
-        names.append(f"Icarus-{TAG}{suffix}-texture-sources.zip")
-        with zipfile.ZipFile(self.root / names[-1], "w") as archive:
-            for path, data in sorted(entries.items()):
-                archive.writestr(zipfile.ZipInfo(path, date_time=(2026, 1, 1, 0, 0, 0)), data)
+            names.append(f"Icarus-{TAG}{suffix}-texture-sources.zip")
+            with zipfile.ZipFile(self.root / names[-1], "w") as archive:
+                for path, data in sorted(entries.items()):
+                    archive.writestr(zipfile.ZipInfo(path, date_time=(2026, 1, 1, 0, 0, 0)), data)
         self.kit_name = f"icarus_livery_kit_{TAG[1:]}{suffix}.zip"
         names.append(self.kit_name)
         top = kit_root or kit.kit_name(TAG[1:])
@@ -100,7 +100,7 @@ class ReleaseToolsTests(unittest.TestCase):
                 data = kit_payload.get(path, png.getvalue() if path.endswith(".png") else b"kit fixture")
                 archive.writestr(zipfile.ZipInfo(f"{top}/{path}", date_time=kit.FIXED_TIME), data)
         (self.root / "RELEASE-NOTES.md").write_text(f"Built against Nuclear Option {game_version}. Requires Blueprinter.")
-        self.assets = names + ["RELEASE-NOTES.md", "SHA256SUMS.txt"]
+        self.assets = names + ["SHA256SUMS.txt"]
         self.checksums()
 
     def checksums(self):
@@ -130,7 +130,7 @@ class ReleaseToolsTests(unittest.TestCase):
         self.assertIn("Release notes must match", self.verify().stderr)
 
     def test_verification_requires_roundel_references(self):
-        self.package()
+        self.package(sources=lambda entries: None)
         Path(self.env["ICARUS_FACTION_MARKS_HASHES"]).unlink()
         self.env["ICARUS_SKIP_ROUNDEL_EXPORT"] = "1"
         result = self.verify()
@@ -277,7 +277,17 @@ class ReleaseToolsTests(unittest.TestCase):
         self.assertIn("-SkipBuild requires -AllowDirty", result.stdout)
 
     def test_published_order_prerelease_and_digests(self):
-        self.package()
+        nomm, manual, sources = (f"Icarus-v0.0.1-{name}.zip" for name in ("nomm", "plugin-only", "texture-sources"))
+        others = ["icarus_livery_kit_0.0.1.zip", "SHA256SUMS.txt"]
+        for uploads, change in (([nomm, manual, *others], None), ([nomm, manual, sources, *others], lambda entries: None)):
+            with self.subTest(uploads=uploads):
+                for old in self.root.glob("*.zip"):
+                    old.unlink()
+                self.package(sources=change)
+                self.assertEqual(self.assets, uploads)
+                self.check_published_release()
+
+    def check_published_release(self):
         base = "https://github.com/baanish/F-204-Icarus-II/releases"
         release = {"tag_name": TAG, "draft": False, "prerelease": True,
                    "body": (self.root / "RELEASE-NOTES.md").read_text(),
@@ -304,6 +314,10 @@ class ReleaseToolsTests(unittest.TestCase):
         kit_asset = next(asset for asset in release["assets"] if asset["name"] == self.kit_name)
         kit_asset["digest"] = "sha256:" + "0" * 64
         self.assertIn("GitHub asset mismatch", verify_release().stderr)
+
+    def test_readme_links_the_release_that_has_the_texture_sources(self):
+        version = (REPO / "tools/texture-sources-release.txt").read_text().strip()
+        self.assertIn(f"/releases/download/v{version}/Icarus-v{version}-texture-sources.zip)", (REPO / "README.md").read_text())
 
 
 if __name__ == "__main__":

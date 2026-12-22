@@ -1,7 +1,7 @@
-# Restores the generated images and arrays the skin rebuild reads from the release's texture-sources ZIP, checking
+# Restores the generated images and arrays the skin rebuild reads from a release's texture-sources ZIP, checking
 # every file against art/textures/texture-sources.json. Building the mod (tools/Build-Icarus.ps1) does not need them.
 #
-#   pwsh -NoProfile -File tools/Fetch-TextureSources.ps1                  # gh release download of this version's ZIP
+#   pwsh -NoProfile -File tools/Fetch-TextureSources.ps1                  # from the release in tools/texture-sources-release.txt
 #   pwsh -NoProfile -File tools/Fetch-TextureSources.ps1 -Version 0.1.0
 #   pwsh -NoProfile -File tools/Fetch-TextureSources.ps1 -Url <https URL of the ZIP>
 #   pwsh -NoProfile -File tools/Fetch-TextureSources.ps1 -Zip <local ZIP>
@@ -20,7 +20,7 @@ function Fail([string]$why) { Write-Output "TEXTURE SOURCES FAIL: $why"; exit 1 
 function Get-Sha256Bytes([byte[]]$bytes) { [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant() }
 
 if (-not $Version) {
-    $Version = [regex]::Match((Get-Content -LiteralPath (Join-Path $repo 'src/Icarus/IcarusPlugin.cs') -Raw), 'const string Version = "([^"]+)"').Groups[1].Value
+    $Version = (Get-Content -LiteralPath (Join-Path $repo 'tools/texture-sources-release.txt') -Raw).Trim()
 }
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { Fail "expected a version like 0.1.0, got '$Version'" }
 $name = "Icarus-v$Version-texture-sources.zip"

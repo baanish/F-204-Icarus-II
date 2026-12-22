@@ -19,7 +19,10 @@ $nommName = "Icarus-$Tag$suffix-nomm.zip"
 $manualName = "Icarus-$Tag$suffix-plugin-only.zip"
 $sourcesName = "Icarus-$Tag$suffix-texture-sources.zip"
 $kitName = "icarus_livery_kit_$version$suffix.zip"
-$assetNames = @($nommName, $manualName, $sourcesName, $kitName, 'RELEASE-NOTES.md')
+$assetNames = @($nommName, $manualName, $kitName)
+# Only a release that changed the texture sources carries their ZIP.
+$hasSources = Test-Path -LiteralPath (Join-Path $Directory $sourcesName) -PathType Leaf
+if ($hasSources) { $assetNames += $sourcesName }
 $releaseAssetNames = [string[]]($assetNames + 'SHA256SUMS.txt')
 [Array]::Sort($releaseAssetNames, [StringComparer]::OrdinalIgnoreCase)
 if ($releaseAssetNames[0] -cne $nommName) { throw 'Release asset names must sort with the NOMM archive first' }
@@ -41,51 +44,53 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $Directory 'SHA256SUMS.txt
     $sums[$name] = $Matches[1]
     if ((Get-Sha256 (Join-Path $Directory $name)) -cne $sums[$name]) { throw "Checksum mismatch: $name" }
 }
-if ($sums.Count -ne $assetNames.Count) { throw 'SHA256SUMS.txt must cover every archive and the release notes' }
+if ($sums.Count -ne $assetNames.Count) { throw 'SHA256SUMS.txt must cover every archive' }
 Confirm-GameVersion (Get-Content -LiteralPath (Join-Path $Directory 'RELEASE-NOTES.md') -Raw)
 & python (Join-Path $PSScriptRoot 'livery_kit.py') --check (Join-Path $Directory $kitName) --version $version
 if ($LASTEXITCODE -ne 0) { throw "Invalid livery kit: $kitName" }
 # The texture-sources archive holds only pinned generated sources, each matching its own manifest entry.
-$archive = [IO.Compression.ZipFile]::OpenRead((Join-Path $Directory $sourcesName))
-try {
-    $manifestEntry = $archive.GetEntry('texture-sources.json')
-    if (-not $manifestEntry) { throw "$sourcesName is missing texture-sources.json" }
-    $reader = [IO.StreamReader]::new($manifestEntry.Open())
-    try { $pinned = ($reader.ReadToEnd() | ConvertFrom-Json -AsHashtable).files } finally { $reader.Dispose() }
-    $previous = ''
-    $count = 0
-    foreach ($entry in $archive.Entries) {
-        if ([StringComparer]::Ordinal.Compare($previous, $entry.FullName) -ge 0 -or
-            $entry.LastWriteTime.DateTime -ne [DateTime]::new(2026, 1, 1)) { throw 'Archives require sorted entries and fixed timestamps' }
-        $previous = $entry.FullName
-        if ($entry.FullName -ceq 'texture-sources.json') { continue }
-        if ($entry.FullName -cnotmatch '^art/textures/generated/[A-Za-z0-9._/-]+\.(?:png|npz)$' -or $entry.FullName -match '(^|/)\.\.?/' -or
-            -not $pinned.ContainsKey($entry.FullName)) { throw "Unexpected entry in ${sourcesName}: $($entry.FullName)" }
-        $stream = $entry.Open()
-        try { $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)).ToLowerInvariant() }
-        finally { $stream.Dispose() }
-        if ($hash -cne $pinned[$entry.FullName]) { throw "Texture source differs from its manifest: $($entry.FullName)" }
-        $count++
-    }
-    if ($count -ne $pinned.Count) { throw "$sourcesName lacks pinned texture sources" }
-    # The pack is public: no entry may be the game's roundel art or a livery painted with it.
-    $scan = Join-Path ([IO.Path]::GetTempPath()) ('icarus-verify-' + [guid]::NewGuid().ToString('N'))
-    $null = New-Item -ItemType Directory -Path $scan
+if ($hasSources) {
+    $archive = [IO.Compression.ZipFile]::OpenRead((Join-Path $Directory $sourcesName))
     try {
-        $index = 0
-        foreach ($entry in $archive.Entries | Where-Object { $_.FullName -match '\.png$' }) {
-            [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $scan "$index`__$($entry.Name)"))
-            $index++
+        $manifestEntry = $archive.GetEntry('texture-sources.json')
+        if (-not $manifestEntry) { throw "$sourcesName is missing texture-sources.json" }
+        $reader = [IO.StreamReader]::new($manifestEntry.Open())
+        try { $pinned = ($reader.ReadToEnd() | ConvertFrom-Json -AsHashtable).files } finally { $reader.Dispose() }
+        $previous = ''
+        $count = 0
+        foreach ($entry in $archive.Entries) {
+            if ([StringComparer]::Ordinal.Compare($previous, $entry.FullName) -ge 0 -or
+                $entry.LastWriteTime.DateTime -ne [DateTime]::new(2026, 1, 1)) { throw 'Archives require sorted entries and fixed timestamps' }
+            $previous = $entry.FullName
+            if ($entry.FullName -ceq 'texture-sources.json') { continue }
+            if ($entry.FullName -cnotmatch '^art/textures/generated/[A-Za-z0-9._/-]+\.(?:png|npz)$' -or $entry.FullName -match '(^|/)\.\.?/' -or
+                -not $pinned.ContainsKey($entry.FullName)) { throw "Unexpected entry in ${sourcesName}: $($entry.FullName)" }
+            $stream = $entry.Open()
+            try { $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)).ToLowerInvariant() }
+            finally { $stream.Dispose() }
+            if ($hash -cne $pinned[$entry.FullName]) { throw "Texture source differs from its manifest: $($entry.FullName)" }
+            $count++
         }
-        # In batches: every path in one command line passes Windows' length limit, and python then fails to start.
-        $extracted = @(Get-ChildItem -LiteralPath $scan -File | ForEach-Object FullName)
-        for ($first = 0; $first -lt $extracted.Count; $first += 100) {
-            $batch = @($extracted[$first..([Math]::Min($first + 99, $extracted.Count - 1))])
-            $clean = @(& python (Join-Path $PSScriptRoot '../art/textures/faction_marks.py') check-clean --require-references @batch 2>&1)
-            if ($LASTEXITCODE -ne 0) { throw "Game art in $sourcesName could not be ruled out: $($clean | Select-Object -First 1)" }
-        }
-    } finally { Remove-Item -LiteralPath $scan -Recurse -Force }
-} finally { $archive.Dispose() }
+        if ($count -ne $pinned.Count) { throw "$sourcesName lacks pinned texture sources" }
+        # The pack is public: no entry may be the game's roundel art or a livery painted with it.
+        $scan = Join-Path ([IO.Path]::GetTempPath()) ('icarus-verify-' + [guid]::NewGuid().ToString('N'))
+        $null = New-Item -ItemType Directory -Path $scan
+        try {
+            $index = 0
+            foreach ($entry in $archive.Entries | Where-Object { $_.FullName -match '\.png$' }) {
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $scan "$index`__$($entry.Name)"))
+                $index++
+            }
+            # In batches: every path in one command line passes Windows' length limit, and python then fails to start.
+            $extracted = @(Get-ChildItem -LiteralPath $scan -File | ForEach-Object FullName)
+            for ($first = 0; $first -lt $extracted.Count; $first += 100) {
+                $batch = @($extracted[$first..([Math]::Min($first + 99, $extracted.Count - 1))])
+                $clean = @(& python (Join-Path $PSScriptRoot '../art/textures/faction_marks.py') check-clean --require-references @batch 2>&1)
+                if ($LASTEXITCODE -ne 0) { throw "Game art in $sourcesName could not be ruled out: $($clean | Select-Object -First 1)" }
+            }
+        } finally { Remove-Item -LiteralPath $scan -Recurse -Force }
+    } finally { $archive.Dispose() }
+}
 $payloadHashes = @{}
 foreach ($name in @($nommName, $manualName)) {
     $archive = [IO.Compression.ZipFile]::OpenRead((Join-Path $Directory $name))
@@ -149,4 +154,4 @@ if ($ReleaseJson) {
             $asset.size -ne (Get-Item -LiteralPath $path).Length -or $asset.digest -cne "sha256:$(Get-Sha256 $path)") { throw "GitHub asset mismatch: $($asset.name)" }
     }
 }
-Write-Output "RELEASE VERIFY PASS: $Tag$suffix checksums, dependencies, commit, release plugin, paired archives, texture sources, livery kit and sorted asset names"
+Write-Output "RELEASE VERIFY PASS: $Tag$suffix checksums, dependencies, commit, release plugin, paired archives, livery kit and sorted asset names: $($releaseAssetNames -join ', ')"
