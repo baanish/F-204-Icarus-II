@@ -16,9 +16,9 @@ namespace Icarus.Editor
         private const string DonorTacScreen = Stock + "GameObject/tacScreen_fighter1_PLACEHOLDER.prefab";
         private const string TacScreenPath = ModFolder + "/Icarus_TacScreen.prefab";
 
-        // The Revoker's sets by its HardpointIndex: wingtips 0 and 5, wing pylons 1 and 4, bays 2, cannon 3. Each Icarus
-        // station takes the Revoker marker standing nearest its place on the Revoker's silhouette: the conformal stations
-        // take the bay and cannon markers, moved and retitled.
+        // The Revoker's sets by its HardpointIndex: right wingtip 0, right pylon 1, bays 2, cannon 3, left pylon 4, left
+        // wingtip 5. Each Icarus station takes the Revoker marker standing nearest its place on the Revoker's silhouette:
+        // the conformal stations take the bay (left) and cannon (right) markers, moved and retitled.
         private static void BuildTacScreen(Build b)
         {
             var cockpit = b.Parts["cockpit_cell"].GetComponentsInChildren(GameType("Cockpit"), true).Single();
@@ -42,11 +42,7 @@ namespace Icarus.Editor
                 var revoker = Enumerable.Range(0, elements.arraySize).Select(i => elements.GetArrayElementAtIndex(i)).Select(e =>
                     (Images: GetList(e.FindPropertyRelative("pylonImages")), Texts: GetList(e.FindPropertyRelative("pylonTexts")))).ToArray();
                 var gunWeapon = LayOutStores(screen);
-                float X(int set) => revoker[set].Images.Concat(revoker[set].Texts).OfType<Component>().Average(c => c.transform.position.x);
-                (int Left, int Right) Sides(int a, int c) => X(a) <= X(c) ? (a, c) : (c, a);
-                var (tipL, tipR) = Sides(0, 5);
-                var (pylonL, pylonR) = Sides(1, 4);
-                var map = new[] { tipL, tipR, pylonL, pylonR, 2, 3 };
+                var map = new[] { 5, 0, 4, 1, 2, 3 }; // the Revoker's set for each Icarus HardpointIndex, left before right
                 elements.arraySize = map.Length;
                 for (var i = 0; i < map.Length; i++)
                 {
