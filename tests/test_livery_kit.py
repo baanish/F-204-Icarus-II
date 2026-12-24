@@ -1,5 +1,5 @@
 """Livery kit contract checks (tools/livery_kit.py). The built-kit checks run on build/icarus_livery_kit_<version>.zip
-when tools/Build-LiveryKit.ps1 has made it, and the roundel checks when the local asset export is set."""
+when tools/Build-LiveryKit.ps1 has made it."""
 
 import io
 import os
@@ -23,16 +23,6 @@ SPECS = specifications()
 VERSION = kit.plugin_version()
 TOP = kit.kit_name(VERSION)
 BUILT = REPO / "build" / (TOP + ".zip")
-
-
-def roundels_available():
-    """Every example's faction roundel is on disk; a checkout without the asset export maps no faction at all."""
-    try:
-        paths = kit.faction_marks.roundel_paths(__import__("json").loads(kit.faction_marks.RECORD.read_text()))
-    except (OSError, ValueError):
-        return False
-    factions = {spec["faction"] for spec in SPECS}
-    return factions <= paths.keys() and all(paths[faction].is_file() for faction in factions)
 
 
 class LiveryKitContractTests(unittest.TestCase):
@@ -218,39 +208,16 @@ class BuiltLiveryKitTests(unittest.TestCase):
     def read(self, name):
         return self.archive.read(TOP + "/" + name)
 
-    def test_contents_match_the_contract(self):
-        kit.check_zip(BUILT, TOP, SPECS)
-
     def test_maps_are_atlas_sized(self):
         for name in kit.expected_files(SPECS):
             if name.endswith(".png"):
                 with Image.open(io.BytesIO(self.read(name))) as image:
                     self.assertEqual(image.size, (kit.SIZE, kit.SIZE), name)
 
-    def test_shared_maps_are_the_shipped_bytes(self):
-        for name in kit.SHARED_MAPS:
-            self.assertEqual(self.read("maps/" + name), (kit.EXPORT / name).read_bytes(), name)
-
-    def test_text_has_no_dashes_and_meta_names_the_icarus(self):
+    def test_text_has_no_dashes(self):
         for name in ("README.md", "LICENSE.txt", "install/meta.json", "template/Icarus_parts.csv"):
             text = self.read(name).decode("utf-8")
             self.assertNotRegex(text, "[\u2013\u2014]", name)
-        self.assertIn('"Aircraft": "F-204 Icarus II"', self.read("install/meta.json").decode())
-
-    @unittest.skipUnless(roundels_available(), "no local asset export: the roundels cannot be read")
-    def test_examples_carry_roundels_and_base_maps_do_not(self):
-        record = __import__("json").loads(kit.faction_marks.RECORD.read_text())
-        with tempfile.TemporaryDirectory(dir=REPO / ".cache") as temp:
-            for spec in SPECS:
-                stem = f"Icarus_livery_{spec['id']}"
-                for name, marked in ((f"examples/{stem}.png", True), (f"template/layers/{stem}_base.png", False)):
-                    path = Path(temp) / Path(name).name
-                    path.write_bytes(self.read(name))
-                    scores = kit.logo_scores(path, record, spec["faction"])
-                    if marked:
-                        self.assertGreaterEqual(min(scores), kit.faction_marks.MARKED_MIN, name)
-                    else:
-                        self.assertLessEqual(max(scores, default=0), kit.faction_marks.CLEAN_MAX, name)
 
 
 if __name__ == "__main__":

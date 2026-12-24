@@ -13,7 +13,7 @@ from full_skin_checks import (MAPS, current_coverage_checks, mapping_geometry_ch
 from source_atlas_mapping import FIELDS
 
 
-def test_directory(test):
+def scratch_directory(test):
     workspace = Path(__file__).resolve().parents[2]
     directory = (workspace / '.cache/full-skin-check-tests' / uuid.uuid4().hex).resolve()
     if not directory.is_relative_to(workspace):
@@ -25,7 +25,7 @@ def test_directory(test):
 
 class CurrentCoverageTests(unittest.TestCase):
     def setUp(self):
-        self.full = test_directory(self)
+        self.full = scratch_directory(self)
         self.native = self.full / 'native'
         self.native.mkdir()
         self.names = ['oldB', 'oldA', 'gear_door_N2_L_visible']
@@ -164,7 +164,7 @@ class CurrentCoverageTests(unittest.TestCase):
 
 class MappingGeometryTests(unittest.TestCase):
     def setUp(self):
-        self.full = test_directory(self)
+        self.full = scratch_directory(self)
         self.current = self.full / 'current.npz'
         self.source = self.full / 'source.npz'
         self.positions = np.array([[[1., 0, 0], [1.01, 0, 0], [1.1, 0, 0]]])
@@ -226,7 +226,7 @@ class MappingGeometryTests(unittest.TestCase):
 
 class OverviewSheetTests(unittest.TestCase):
     def setUp(self):
-        self.full = test_directory(self)
+        self.full = scratch_directory(self)
         maps = self.full / 'art/export/textures'
         maps.mkdir(parents=True)
         for name in MAPS:

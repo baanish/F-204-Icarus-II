@@ -21,6 +21,7 @@
       "label": "the Icarus airborne at 10 km" },
     { "fly": { "mode": "hold", "alt_msl_m": 10000, "hdg_deg": 90, "throttle": 0.8 } },
     { "wait": { "path": "own.pitch_rate_dps", "between": [-1, 1] }, "hold": 5, "timeout": 30, "label": "settled" },
+    { "check": { "path": "own.engines.0.thrust_n", "gt": 10000 }, "label": "the engine running" },
     { "camera": { "mode": "orbit", "target": "own", "distance_m": 25, "hdg_deg": 60, "pitch_deg": 10 } },
     { "mark": { "label": "hit" } },
     { "act": { "damage": "intake_duct_L", "amount": 1.0 } },

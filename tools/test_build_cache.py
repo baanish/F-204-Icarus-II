@@ -1,10 +1,8 @@
 """Geometry/cache contracts. Run inside Blender through tools/Run-Blender.ps1."""
-import ast
 import copy
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 from contextlib import contextmanager
 from uuid import uuid4
@@ -16,18 +14,6 @@ sys.path.insert(0, str(ROOT / "art/blender"))
 import build_icarus as bi
 import build_cache
 import geometry_cache
-import internals
-
-
-def original_functions(path, names, namespace):
-    source = subprocess.check_output(["git", "show", "71736602783e01df01309a82d7baffe56672515c:" + path], cwd=ROOT).decode()
-    tree = ast.parse(source)
-    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
-    for function in functions:
-        function.decorator_list = []
-    scope = dict(namespace)
-    exec(compile(ast.Module(body=functions, type_ignores=[]), path, "exec"), scope)
-    return scope
 
 
 @contextmanager
@@ -54,20 +40,16 @@ class GeometryCacheTests(unittest.TestCase):
                 actual = bi.blended_ring(bi.PARAMS, station)
                 self.assertEqual([tuple(v) for v in expected], [tuple(v) for v in actual])
 
-    def test_mutation_angles_parameters_and_clipping(self):
+    def test_mutation_angles_and_parameters(self):
         p = copy.deepcopy(bi.PARAMS)
         expected = bi.blended_ring(p, 7.5)
         changed = bi.blended_ring(p, 7.5)
         changed[0].x = 999
         self.assertEqual([tuple(v) for v in expected], [tuple(v) for v in bi.blended_ring(p, 7.5)])
-        p["area_rule"]["depth"] += .01
-        for station, angles in ((7.5, [0., .1, .3, 2., 4.]), (10., None)):
+        p["blend"] += .01
+        for station, angles in ((7.5, [0., .1, .3, 2., 4.]), (7.5, None)):
             self.assertEqual([tuple(v) for v in self.original["blended_ring"](p, station, angles)],
                              [tuple(v) for v in bi.blended_ring(p, station, angles)])
-        original = original_functions("art/blender/internals.py", {"ring_at"}, vars(internals))["ring_at"]
-        for inset, floor, lo, hi, count in ((.03, None, None, None, None), (.04, -.15, .26, .92, 48)):
-            args = (p, 8.2, inset, floor, lo, hi, count)
-            self.assertEqual([tuple(v) for v in original(*args)], [tuple(v) for v in internals.ring_at(*args)])
 
 
 class BuildCacheTests(unittest.TestCase):

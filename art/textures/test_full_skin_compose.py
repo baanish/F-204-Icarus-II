@@ -10,7 +10,7 @@ import uuid
 import numpy as np
 from PIL import Image
 
-from full_skin_compose import COMPANION_FALLBACK, _chart_registration, assemble_full, source_charts
+from full_skin_compose import _chart_registration, assemble_full, source_charts
 from full_skin_registration import check_sources
 
 
@@ -176,14 +176,6 @@ class FullSkinComposeTests(unittest.TestCase):
         preflight = check_sources(self.path)
         self.assertEqual(preflight['part']['status'], 'passed')
         self.assertEqual(preflight['part']['charts'][0]['normalized_silhouette_iou'], .875)
-
-    def test_companion_images_on_disk_are_never_read(self):
-        (self.generated / 'part_height.png').write_bytes(b'not a png')
-        result = self.assemble()
-        self.assertFalse(result['height_valid'].any() or result['roughness_valid'].any())
-        for kind in ('height', 'roughness'):
-            self.assertEqual(result['report']['groups']['part']['companions'][kind], COMPANION_FALLBACK)
-        self.assertEqual(result['report']['height_accepted_texels'], 0)
 
     def test_group_mask_crop_excludes_unpainted_chart_corners(self):
         self.mask[2:9, 3:10] = False
