@@ -2,7 +2,6 @@
 
 Run from any directory: python tests/scenarios/playtest_damage_missions.py
 After no-agentic lint --save-mission: rerun with --verify-saved.
-Based on NO-Moonshot/tests/agentic/playtest_damage_missions.py.
 """
 import argparse
 import copy
