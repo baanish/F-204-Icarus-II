@@ -251,6 +251,8 @@ static class Tuning
     {
         try
         {
+            // The game logs an error each time i is read before its network manager has loaded.
+            if (!NetworkManagerNuclearOption.IsLoaded) return false;
             NetworkManagerNuclearOption manager = NetworkManagerNuclearOption.i;
             if (manager == null) return false;
             if (manager.Server != null && manager.Server.Active)
