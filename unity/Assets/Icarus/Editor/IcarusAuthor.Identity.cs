@@ -296,7 +296,7 @@ namespace Icarus.Editor
             Prop(so, "jsonKey").stringValue = JsonKey;
             Prop(so, "unitName").stringValue = "F-204 Icarus II";
             Prop(so, "code").stringValue = "F-204";
-            Prop(so, "description").stringValue = "A modernized Starfighter: a single-turbojet interceptor on a cranked-arrow wing with leading-edge flaps and a vectoring iris nozzle. Fast and quick to climb, it bleeds energy in a turn. Six stations carry missiles and light strike stores.";
+            Prop(so, "description").stringValue = "A modernized Starfighter: a single-turbojet interceptor on a cranked-arrow wing with leading-edge flaps and a vectoring iris nozzle. Fast and quick to climb, it bleeds energy in a turn. Seven stations carry missiles and light strike stores.";
             Num(so, "roleIdentity.antiAir", 1f);
             Num(so, "roleIdentity.antiSurface", 0.3f);
             Num(so, "roleIdentity.antiRadar", 0.3f);
