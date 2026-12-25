@@ -83,6 +83,11 @@ class IntakeChunk(unittest.TestCase):
             at = bpy.data.objects[name].matrix_world.translation
             self.assertLessEqual(min(hulls.outside_hull(c, at) for c in colliders_of(name)), hulls.AIM_SLACK)
 
+    def test_six_parts_carry_fuel_including_the_forward_section(self):
+        tanks = [o.name for o in bpy.data.collections["Icarus"].all_objects if o.get("fuel_kg", 0) > 0]
+        self.assertEqual(len(tanks), 6)
+        self.assertIn("fuselage_forward", tanks)
+
     def test_a_single_hull_part_without_its_hull_fails(self):
         cols = [c for c in bpy.data.collections["Colliders"].objects if part_of(c) is None or part_of(c).name != "intake_duct_L"]
         with self.assertRaisesRegex(ValueError, "intake_duct_L has 0 hulls, one by design"):
