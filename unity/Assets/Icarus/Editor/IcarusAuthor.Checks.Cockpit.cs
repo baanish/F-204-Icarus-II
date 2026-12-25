@@ -42,6 +42,21 @@ namespace Icarus.Editor
                 var pylons = Prop(new SerializedObject(screen.GetComponentsInChildren(GameType("PylonIndicator"), true).Single()), "pylonElementSets");
                 pylonSets = pylons.arraySize;
                 if (pylonSets <= stations.Max()) p.Add($"the tac screen has {pylonSets} pylon sets for HardpointIndex up to {stations.Max()}");
+                else
+                    foreach (var (set, station) in new[] { (0, "TIP"), (1, "PYLON"), (ConformalSet, "CONF") })
+                    {
+                        var hardpoints = stationSets.GetArrayElementAtIndex(set).FindPropertyRelative("hardpoints");
+                        for (var j = 0; j < hardpoints.arraySize; j++)
+                        {
+                            var hardpoint = hardpoints.GetArrayElementAtIndex(j);
+                            var point = (Transform)hardpoint.FindPropertyRelative("transform").objectReferenceValue;
+                            var index = hardpoint.FindPropertyRelative("HardpointIndex").intValue;
+                            var expected = (point.position.x < 0 ? "L." : "R.") + station;
+                            var title = GetList(pylons.GetArrayElementAtIndex(index).FindPropertyRelative("pylonTexts")).Single(t => t.name == "Title");
+                            var shown = Prop(new SerializedObject(title), "m_text").stringValue;
+                            if (shown != expected) p.Add($"{point.name} (HardpointIndex {index}) lights the stores page's {shown} box, not {expected}");
+                        }
+                    }
                 foreach (var telemetry in screen.GetComponentsInChildren(GameType("EngineTelemetry"), true))
                 {
                     var engineName = Prop(new SerializedObject(telemetry), "engineName").stringValue;
