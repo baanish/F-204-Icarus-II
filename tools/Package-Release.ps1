@@ -23,6 +23,7 @@ if ($SkipBuild -and -not $AllowDirty) { Fail '-SkipBuild requires -AllowDirty; r
 $status = @(Invoke-Git status --porcelain)
 if ($status.Count -and -not $AllowDirty) { Fail 'the tree is dirty; commit the release source first (-AllowDirty is for local checks)' }
 $commit = Invoke-Git rev-parse HEAD
+$commitTime = [DateTimeOffset]::FromUnixTimeSeconds([long](Invoke-Git log -1 --format=%ct $commit))
 $version = [regex]::Match((Get-Content -LiteralPath (Join-Path $repo 'src/Icarus/IcarusPlugin.cs') -Raw), 'const string Version = "([^"]+)"').Groups[1].Value
 $projectVersion = ([xml](Get-Content -LiteralPath (Join-Path $repo 'src/Icarus/Icarus.csproj') -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
 $bundleVersion = (Get-Content -LiteralPath (Join-Path $repo 'unity/Assets/Blueprinter/Mods/icarus/modinfo.json') -Raw | ConvertFrom-Json).version
@@ -148,7 +149,8 @@ try {
     }
     foreach ($name in $credits.Keys) { $files[$name] = Join-Path $repo $credits[$name] }
 
-    # Ported from Centurion: sorted entries and a fixed timestamp make identical inputs byte-identical.
+    # Sorted entries and the commit's UTC time make identical inputs byte-identical. BepInEx keeps its saved version for a
+    # DLL whose date hasn't changed, so a date shared by every release would hide an update unzipped by hand.
     function Write-ReleaseArchive([string]$name, [string]$prefix) {
         $path = Join-Path $out $name
         $archive = [IO.Compression.ZipFile]::Open($path, [IO.Compression.ZipArchiveMode]::Create)
@@ -157,7 +159,7 @@ try {
             [Array]::Sort($names, [StringComparer]::Ordinal)
             foreach ($file in $names) {
                 $entry = $archive.CreateEntry($prefix + $file, [IO.Compression.CompressionLevel]::Optimal)
-                $entry.LastWriteTime = [DateTimeOffset]::new(2026, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+                $entry.LastWriteTime = $commitTime
                 $source = [IO.File]::OpenRead($files[$file])
                 try {
                     $target = $entry.Open()

@@ -47,7 +47,7 @@ The final line must say `RELEASE PASS`. Outputs are under `.cache/release/v<vers
 | `icarus_livery_kit_<version>.zip` | The paint model, templates, example liveries and builder described in the [livery kit guide](livery-kit/README.md). |
 | `SHA256SUMS.txt` | SHA-256 hashes of the ZIPs above. |
 
-The NOMM and plugin-only archives contain exactly `Icarus.dll`, `icarus_<version>.nobp`, `meta.json`, `README.md`, `LICENSE`, `audio/CREDITS.md` and `fonts/OFL.txt`. The DLL and bundle stay together when NOMM enables or disables the mod. Entries are sorted and carry fixed timestamps, so identical payloads produce byte-identical archives. The texture-sources archive holds every file `art/textures/texture-sources.json` pins, at its repository path, plus a copy of that manifest; `tools/Fetch-TextureSources.ps1` unpacks it.
+The NOMM and plugin-only archives contain exactly `Icarus.dll`, `icarus_<version>.nobp`, `meta.json`, `README.md`, `LICENSE`, `audio/CREDITS.md` and `fonts/OFL.txt`. The DLL and bundle stay together when NOMM enables or disables the mod. Entries are sorted and carry the release commit's date in UTC, so identical payloads from one commit produce byte-identical archives, and a mod updated by hand gets a DLL with a new date. The texture-sources archive holds every file `art/textures/texture-sources.json` pins, at its repository path, plus a copy of that manifest; `tools/Fetch-TextureSources.ps1` unpacks it.
 
 The output directory also holds `RELEASE-NOTES.md` (the text of the GitHub release page), `game-version.txt` and staging copies of `meta.json` and `README.md`. Do not upload these separately. The packager takes `artifact.gameVersion` in `meta.json` and the game version in the release notes from `game-version.txt`.
 
@@ -65,7 +65,7 @@ Options:
 
 Packaging the same built artifacts twice produces byte-identical ZIPs. To check this, build once, then run `pwsh -NoProfile -File tools/Package-Release.ps1 -AllowDirty -SkipBuild` twice and compare the ZIP hashes printed by both runs.
 
-Full Unity rebuilds are not byte-reproducible: authoring regenerates prefab object identifiers, which changes the `.nobp` bytes. A release records its source commit and the hashes of the binaries it actually ships. The sorted entries and fixed ZIP timestamps guarantee reproducible packaging of those binaries, not reproducible Unity authoring.
+Full Unity rebuilds are not byte-reproducible: authoring regenerates prefab object identifiers, which changes the `.nobp` bytes. A release records its source commit and the hashes of the binaries it actually ships. The sorted entries and commit timestamps guarantee reproducible packaging of those binaries, not reproducible Unity authoring.
 
 ## Verify a package
 
@@ -75,7 +75,7 @@ Verify a release without Unity. The roundel scan needs stock roundels from the l
 pwsh -NoProfile -File tools/Verify-Release.ps1 -Directory <package-directory> -Tag v0.4.0
 ```
 
-For `-LOCAL` outputs, add `-AllowLocal` and keep the numeric tag. Verification checks checksums, exact paths, fixed timestamps, entry order, paired payloads, credits, dependency metadata and the embedded commit. It checks the game version in `meta.json` and the release notes against `game-version.txt`. It checks any attached texture sources against their manifest and checks the livery kit's versioned folder, file list and timestamps. Packages of v0.6.2 and earlier also list `RELEASE-NOTES.md` in `SHA256SUMS.txt` and fail here as an unexpected checksum; verify them with the scripts at their own tag.
+For `-LOCAL` outputs, add `-AllowLocal` and keep the numeric tag. Verification checks checksums, exact paths, that the mod files carry the source commit's date (so the checkout needs that commit), entry order, paired payloads, credits, dependency metadata and the embedded commit. It checks the game version in `meta.json` and the release notes against `game-version.txt`. It checks any attached texture sources against their manifest and checks the livery kit's versioned folder, file list and timestamps. Packages of v0.6.2 and earlier also list `RELEASE-NOTES.md` in `SHA256SUMS.txt` and fail here as an unexpected checksum; verify them with the scripts at their own tag.
 
 ## Publish after owner approval
 

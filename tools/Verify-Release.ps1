@@ -91,6 +91,11 @@ if ($hasSources) {
         } finally { Remove-Item -LiteralPath $scan -Recurse -Force }
     } finally { $archive.Dispose() }
 }
+# The mod archives carry the source commit's UTC time, which ZIP stores to 2 seconds.
+$commit = (Get-Content -LiteralPath (Join-Path $Directory 'meta.json') -Raw | ConvertFrom-Json).sourceCommit
+$commitSeconds = [long](& git -C $PSScriptRoot log -1 --format=%ct $commit)
+if ($LASTEXITCODE -ne 0) { throw "Cannot read the date of source commit $commit; fetch it into this checkout" }
+$commitTime = [DateTimeOffset]::FromUnixTimeSeconds($commitSeconds - $commitSeconds % 2).UtcDateTime
 $payloadHashes = @{}
 foreach ($name in @($nommName, $manualName)) {
     $archive = [IO.Compression.ZipFile]::OpenRead((Join-Path $Directory $name))
@@ -104,7 +109,7 @@ foreach ($name in @($nommName, $manualName)) {
             $relative = $entry.FullName.Substring($prefix.Length)
             if ($relative -cnotin $required -or -not $seen.Add($relative)) { throw "Unexpected or duplicate entry in ${name}: $relative" }
             if ([StringComparer]::Ordinal.Compare($previous, $entry.FullName) -ge 0 -or
-                $entry.LastWriteTime.DateTime -ne [DateTime]::new(2026, 1, 1)) { throw 'Archives require sorted entries and fixed timestamps' }
+                $entry.LastWriteTime.DateTime -ne $commitTime) { throw "Archives require sorted entries dated $($commitTime.ToString('s'))Z, the source commit's time" }
             $previous = $entry.FullName
             $stream = $entry.Open()
             try { $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)).ToLowerInvariant() }

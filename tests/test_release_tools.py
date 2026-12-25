@@ -9,6 +9,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import warnings
 import zipfile
@@ -22,6 +23,9 @@ sys.path.insert(0, str(REPO / "tools"))
 import livery_kit as kit  # noqa: E402
 
 TAG = "v0.0.1"
+COMMIT, COMMIT_SECONDS = subprocess.run(["git", "-C", str(REPO), "log", "-1", "--format=%H %ct"],
+                                        capture_output=True, text=True, check=True).stdout.split()
+COMMIT_TIME = time.gmtime(int(COMMIT_SECONDS))[:6]
 
 
 def sha256(data):
@@ -40,7 +44,7 @@ class ReleaseToolsTests(unittest.TestCase):
                 invalid_kit_png=None, invalid_kit_data=b"placeholder text", plugin=b"plugin", game_version="0.34.6"):
         (self.root / "game-version.txt").write_text(game_version)
         meta = {
-            "id": "baanish.icarus", "sourceCommit": "a" * 40, "local": local,
+            "id": "baanish.icarus", "sourceCommit": COMMIT, "local": local,
             "bundle": {"fileName": "icarus_0.0.1.nobp", "hash": "sha256:" + sha256(b"bundle")},
             "artifact": {
                 "fileName": "Icarus.dll", "version": "0.0.1", "category": "preRelease",
@@ -67,7 +71,7 @@ class ReleaseToolsTests(unittest.TestCase):
                 for path, data in sorted(payload.items()):
                     if mismatch and index and path == "Icarus.dll":
                         data = b"different plugin"
-                    entry = zipfile.ZipInfo(prefix + path, date_time=(2026, 1, 1, 0, 0, 0))
+                    entry = zipfile.ZipInfo(prefix + path, date_time=COMMIT_TIME)
                     archive.writestr(entry, data)
         if sources:
             source_files = {"art/textures/generated/full/part.png": b"base", "art/textures/generated/old.npz": b"bake"}
