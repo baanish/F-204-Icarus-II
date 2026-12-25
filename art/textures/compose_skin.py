@@ -15,7 +15,7 @@ from scipy.ndimage import distance_transform_edt, median_filter
 from rasterize import (ROOT, OUT, SOURCE, EXPORT, SIZE, PAINT_SIZE, PX_PER_M, GUTTER_PX, extend_geometry, read_source,
                        save_map, sample, smoothstep, triplanar, upsample)
 from liveries import PAINT_GRAIN, SOURCE_BLUR_PX, specifications, paint, paint_grain, soften
-from insignia import FACTION_ROUNDELS, mark_footprints, sources, place_decals
+from insignia import DARK_PAINT, FACTION_ROUNDELS, mark_footprints, sources, place_decals
 from panels import (BARE_AFT_JOINT_S, EDGE_FEATHER, FUSELAGE, bare_aft, intact_relief, layout_fields, surface_height,
                     tangent_normal)
 from damage import compose_damage
@@ -187,7 +187,11 @@ def compose(part_manifest=None):
             report[metal_key] = metal_report
             report[metal_key]['analytic_reflection_scope'] = 'world scheme before atlas sheet tones; current UV seam samples check the finished atlas'
         colour = np.clip(baseline * (1 + residual[..., None]), 0, 1)
-        colour *= 1 + fields['tint'][..., None]
+        detail = fields['tint'] != 0
+        base = colour[detail]
+        tone = fields['tint'][detail, None]
+        dark = not metal and base.mean(axis=1, keepdims=True) < DARK_PAINT
+        colour[detail] = np.where(dark, base - .43 * tone, base * (1 + tone))
         if not metal:
             colour *= (1 + tint[..., None])
         temper_colour(colour, pos, bare, structure)

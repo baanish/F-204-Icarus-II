@@ -27,6 +27,8 @@ NO_STEP_WIDTH = .168
 # Placements named here turn a quarter to read for someone outboard facing the fuselage: aft on the left wing, forward
 # on the right, tops inboard.
 FACING_FUSELAGE = ('no_step_wing_root',)
+SERVICE_LABELS = ('fuel', 'hyd', 'hot', 'release', 'lube', 'vent')
+DARK_PAINT = .24
 # label, source, parts, centre y,z (side) or positive x,y (upper, lower), width, height in world metres, face, sides
 # (+1 left, -1 right). decal_checks.py holds each one clear of the canopy, physical edges, panel seams and light fittings.
 # Forward: each inside one skin panel between the butt joints at s 2.2 and 3.4 (y -5.8, -4.6), the modex in the
@@ -35,6 +37,8 @@ FACING_FUSELAGE = ('no_step_wing_root',)
 LETTERING = (
     ('nose_modex', 'modex', FORWARD, -5.2, .14, 1.05, .43, 'side', BOTH),
     ('rescue', 'rescue', FORWARD, -3.95, .37, .52, .10, 'side', BOTH),
+    ('avionics_vent', 'vent', FORWARD, -3.13, .365, .098, .035, 'side', BOTH),
+    ('aft_cell', 'fuel', ('skin_mid_L', 'skin_mid_R'), .68, .43, .095, .035, 'side', BOTH),
     ('no_step_wing_root', 'no_step', WINGS, 1.35, 1.60, NO_STEP_WIDTH, NO_STEP_HEIGHT, 'top', BOTH),
     ('tank_filler', 'fuel', WINGS, 2.45, 2.81, .095, .035, 'top', BOTH),
     ('aileron_actuator', 'hyd', WINGS, 2.25, 2.81, .077, .035, 'top', BOTH),
@@ -157,10 +161,10 @@ def sources(roundels=False):
     for name, (a, b) in {'pala': (0, .37), 'rescue': (.37, .67), 'no_step': (.67, 1)}.items():
         decals[name] = flat_print(sheet[int(a * h):int(b * h)], 1)
     font_path = ROOT / 'art/textures/fonts/BarlowCondensed-SemiBold.ttf'
-    for label in ('fuel', 'hyd', 'hot', 'release', 'lube'):
+    for label in SERVICE_LABELS:
         plate = Image.new('RGB', (720, 180), 'white')
         ImageDraw.Draw(plate).text((360, 90), label.upper(), font=ImageFont.truetype(str(font_path), 180),
-                                   fill='#495460', anchor='mm')
+                                   fill='#202020', anchor='mm')
         decals[label] = flat_print(np.asarray(plate), 1)
     canvas = Image.new('RGB', (1600, 330 * ((len(decals) + 1) // 2)), '#e6e8e7')
     draw = ImageDraw.Draw(canvas)
@@ -250,7 +254,13 @@ def place_decals(colour, position, normal, part, names, decals, spec, paint_cove
         ink /= SUBSAMPLES ** 2
         alpha = ink[:, 3:4]
         rgb = ink[:, :3] / np.maximum(alpha, 1e-6)
-        if spec['light_markings'] and name not in FACTION_ROUNDELS:
+        if name in SERVICE_LABELS:
+            if paint_coverage is not None:
+                rgb = np.full_like(rgb, .035)
+                alpha = np.clip(1.4 * alpha - .035, 0, 1)
+            elif np.median(colour[selected]) < DARK_PAINT:
+                rgb = np.full_like(rgb, .47)
+        elif spec['light_markings'] and name not in FACTION_ROUNDELS:
             rgb = np.full_like(rgb, .68)
         if name == 'modex' and 'number_colour' in spec:
             # Stock BDF numbers are printed near-black (CAS1 BDF Matte Gray's 7277 measures 8,8,8).

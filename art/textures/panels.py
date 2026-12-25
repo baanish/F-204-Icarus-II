@@ -246,7 +246,8 @@ def fuselage(layout, where, pos, normal, part_names, structure, breaks, report):
     layout.add_row(where[lap], across[lap], s[lap], (-ROW_OFFSET, ROW_OFFSET), 'rivet', 'lap_joint_rivets')
     lap_cell = (lower > 0).astype(np.int64) + (upper > 0)
     layout.cell[where] = np.where(panel_cell > 0, panel_cell, joint_cell * 4 + lap_cell)
-    for name, cy, cz, count in (('skin_mid', 2.25, .44, 4), ('skin_aft', 5.88, .49, 6)):
+    for name, cy, cz, count in (('skin_forward', -3.13, .23, 3), ('skin_mid', 2.25, .44, 4),
+                                ('skin_aft', 5.88, .49, 6)):
         flank = np.isin(part_names, (name + '_L', name + '_R')) & (abs(normal[:, 0]) > .5)
         u, v = y[flank] - cy, z[flank] - cz
         across = u + .27 * v
@@ -255,6 +256,12 @@ def fuselage(layout, where, pos, normal, part_names, structure, breaks, report):
         layout.slot(where[flank], distance, .011)
         layout.tint[where[flank]] -= .06 * patch(across, v, count * .034 + .06, .159)
         layout.tint[where[flank]] += .04 * patch(across - .035, v + .093, count * .034, .026)
+    door = np.isin(part_names, ('skin_forward_L', 'skin_forward_R')) & (abs(normal[:, 0]) > .5)
+    u, v = y[door] + 3.82, z[door] - .15
+    layout.tint[where[door]] += .075 * patch(u, v, .111, .059)
+    layout.slot(where[door], np.hypot(np.maximum(abs(u) - .032, 0), v), .009)
+    cell = np.isin(part_names, ('skin_mid_L', 'skin_mid_R')) & (abs(normal[:, 0]) > .5)
+    layout.tint[where[cell]] += service_outline(y[cell] - .68, z[cell] - .43, .218, .112)
     aft = np.isin(part_names, ('skin_aft_L', 'skin_aft_R')) & (abs(normal[:, 0]) > .5)
     layout.tint[where[aft]] += service_outline(y[aft] - 5.30, z[aft] - .48, .38, .16)
     layout.tint[where[aft]] -= .047 * patch(y[aft] - 4.35, z[aft] - .13, .48, .08)
