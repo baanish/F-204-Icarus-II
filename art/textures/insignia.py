@@ -38,6 +38,9 @@ LETTERING = (
     ('no_step_wing_root', 'no_step', WINGS, 1.35, 1.60, NO_STEP_WIDTH, NO_STEP_HEIGHT, 'top', BOTH),
     ('tank_filler', 'fuel', WINGS, 2.45, 2.81, .095, .035, 'top', BOTH),
     ('aileron_actuator', 'hyd', WINGS, 2.25, 2.81, .077, .035, 'top', BOTH),
+    ('exhaust_vent', 'hot', ('skin_aft_L', 'skin_aft_R'), 5.88, .626, .085, .036, 'side', BOTH),
+    ('speed_brake_release', 'release', ('skin_aft_L', 'skin_aft_R'), 5.30, .48, .18, .035, 'side', BOTH),
+    ('rudder_pivot', 'lube', ('fin_skin',), 6.57, 1.12, .104, .038, 'side', BOTH),
     ('no_step_flap', 'no_step', ('flap_L_visible', 'flap_R_visible'), 1.55, 3.70, NO_STEP_WIDTH, NO_STEP_HEIGHT, 'top', BOTH),
     ('no_step_aileron', 'no_step', ('aileron_L_visible', 'aileron_R_visible'), 2.65, 3.65, NO_STEP_WIDTH, NO_STEP_HEIGHT,
      'top', BOTH),
@@ -154,12 +157,12 @@ def sources(roundels=False):
     for name, (a, b) in {'pala': (0, .37), 'rescue': (.37, .67), 'no_step': (.67, 1)}.items():
         decals[name] = flat_print(sheet[int(a * h):int(b * h)], 1)
     font_path = ROOT / 'art/textures/fonts/BarlowCondensed-SemiBold.ttf'
-    for label in ('fuel', 'hyd'):
-        plate = Image.new('RGB', (480, 180), 'white')
-        ImageDraw.Draw(plate).text((240, 90), label.upper(), font=ImageFont.truetype(str(font_path), 180),
+    for label in ('fuel', 'hyd', 'hot', 'release', 'lube'):
+        plate = Image.new('RGB', (720, 180), 'white')
+        ImageDraw.Draw(plate).text((360, 90), label.upper(), font=ImageFont.truetype(str(font_path), 180),
                                    fill='#495460', anchor='mm')
         decals[label] = flat_print(np.asarray(plate), 1)
-    canvas = Image.new('RGB', (1600, 1000), '#e6e8e7')
+    canvas = Image.new('RGB', (1600, 330 * ((len(decals) + 1) // 2)), '#e6e8e7')
     draw = ImageDraw.Draw(canvas)
     font = ImageFont.truetype(str(font_path), 24)
     for i, (name, rgba) in enumerate(decals.items()):

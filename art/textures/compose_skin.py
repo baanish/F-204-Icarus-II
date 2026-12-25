@@ -187,6 +187,7 @@ def compose(part_manifest=None):
             report[metal_key] = metal_report
             report[metal_key]['analytic_reflection_scope'] = 'world scheme before atlas sheet tones; current UV seam samples check the finished atlas'
         colour = np.clip(baseline * (1 + residual[..., None]), 0, 1)
+        colour *= 1 + fields['tint'][..., None]
         if not metal:
             colour *= (1 + tint[..., None])
         temper_colour(colour, pos, bare, structure)

@@ -95,7 +95,7 @@ class Layout:
     def __init__(self, count):
         self.seam = np.full(count, np.inf)
         self.cover = np.full(count, np.inf, np.float32)
-        self.latch = np.zeros(count, np.float32)
+        self.tint = np.zeros(count, np.float32)
         self.head = np.zeros(count, np.float32)
         self.ink = np.zeros(count, np.float32)
         self.cut = np.zeros(count, np.float32)
@@ -111,6 +111,11 @@ class Layout:
         ink = .84 * bump(t, 1.) + .16 * bump(t, 2.6)
         self.ink[where] = np.maximum(self.ink[where], weight * ink)
         self.cut[where] = np.maximum(self.cut[where], weight * (1 - 2 * t))
+
+    def slot(self, where, distance, radius):
+        profile = bump(distance, radius)
+        self.ink[where] = np.maximum(self.ink[where], profile)
+        self.cut[where] = np.maximum(self.cut[where], profile)
 
     def add_seam(self, where, distance, name, piece=None, *, weight=1.):
         self.joint(where, distance, weight)
@@ -241,6 +246,18 @@ def fuselage(layout, where, pos, normal, part_names, structure, breaks, report):
     layout.add_row(where[lap], across[lap], s[lap], (-ROW_OFFSET, ROW_OFFSET), 'rivet', 'lap_joint_rivets')
     lap_cell = (lower > 0).astype(np.int64) + (upper > 0)
     layout.cell[where] = np.where(panel_cell > 0, panel_cell, joint_cell * 4 + lap_cell)
+    for name, cy, cz, count in (('skin_mid', 2.25, .44, 4), ('skin_aft', 5.88, .49, 6)):
+        flank = np.isin(part_names, (name + '_L', name + '_R')) & (abs(normal[:, 0]) > .5)
+        u, v = y[flank] - cy, z[flank] - cz
+        across = u + .27 * v
+        slots = (np.arange(count) - (count - 1) / 2) * .034
+        distance = np.hypot(offset_to_line(across, slots)[0], np.maximum(abs(v) - .048, 0))
+        layout.slot(where[flank], distance, .011)
+        layout.tint[where[flank]] -= .06 * patch(across, v, count * .034 + .06, .159)
+        layout.tint[where[flank]] += .04 * patch(across - .035, v + .093, count * .034, .026)
+    aft = np.isin(part_names, ('skin_aft_L', 'skin_aft_R')) & (abs(normal[:, 0]) > .5)
+    layout.tint[where[aft]] += service_outline(y[aft] - 5.30, z[aft] - .48, .38, .16)
+    layout.tint[where[aft]] -= .047 * patch(y[aft] - 4.35, z[aft] - .13, .48, .08)
     report['fuselage'] = {'frames': len(lines['frames']), 'butt_joints_s': [round(j, 3) for j in joints],
                           'riveted_frames_s': [round(f, 3) for f in plain],
                           'section_breaks_s': [round(float(b), 3) for b in breaks],
@@ -261,13 +278,12 @@ def wing(layout, where, pos, normal, structure, report):
     chord_k = np.interp(knots_x, profile[:, 1], profile[:, 3])
     spars = structure['spars']
     plan = []  # signed distance in plan, positive aft, to each spar's straight pieces
-    along, slopes = [], []
+    along = []
     for f in (spars['front_f'], spars['rear_f']):
         line = polyline(x, knots_x, le_k + f * chord_k)
         slope = np.where(x < rib_x, (le_k[1] - le_k[0] + f * (chord_k[1] - chord_k[0])) / (knots_x[1] - knots_x[0]),
                          (le_k[2] - le_k[1] + f * (chord_k[2] - chord_k[1])) / (knots_x[2] - knots_x[1]))
         plan.append((y - line) / np.hypot(1, slope))
-        slopes.append(slope)
         along.append((x - rib_x + slope * (y - le_k[1] - f * chord_k[1])) / np.hypot(1, slope))
     outboard = (x > rib_x).astype(np.int64)
     side = (pos[:, 0] < 0).astype(np.int64)
@@ -296,17 +312,13 @@ def wing(layout, where, pos, normal, structure, report):
     upper = cap & (abs(ring) < .03)
     layout.add_seam(where[upper], ring[upper], 'fuel_filler_seam')
     slot = np.hypot(np.maximum(abs(x[cap] - centre[0]) - .024, 0), y[cap] - centre[1])
-    layout.latch[where[cap]] = bump(slot, .009)
+    layout.slot(where[cap], slot, .009)
     angle = np.arctan2(y[upper] - centre[1], x[upper] - centre[0])
     layout.add_row(where[upper], ring[upper], angle * (FUEL_FILLER['radius'] + .014), (.014,), 'screw',
                    'fuel_filler_screws', head_along=angle * 10 * FASTENERS['screw']['pitch'] / (2 * np.pi))
     tank_access(layout, where, x, y, normal)
-    for spar, span, offset, width, depth in ((0, 1.72, .16, .32, .15), (1, 1.30, -.19, .29, .17),
-                                            (1, 2.25, -.20, .19, .27)):
-        slope = slopes[spar][top]
-        v = plan[spar][top] - offset
-        u = (x[top] - span) * np.hypot(1, slope) + slope * v
-        cover_plate(layout, where[top], u, v, width, depth)
+    filler_rib = ribs[np.argmin(abs(ribs - FUEL_FILLER['x']))]
+    cover_plate(layout, where[top], x[top] - filler_rib + .184, plan[1][top] + .145, .27, .195)
     cell = (plan[0] > 0).astype(np.int64) + (plan[1] > 0)
     layout.cell[where] = cell + 3 * outboard + 6 * ((cell > 0) & (normal[:, 2] < 0))
     report['wing'] = {'spar_fractions': [spars['front_f'], spars['rear_f']], 'spar_knots_x': knots_x,
@@ -321,7 +333,7 @@ def tank_access(layout, where, x, y, normal):
     edge = np.hypot(dx, dy) - radius
     lid = (normal[:, 2] > .5) & (edge < EDGE_FEATHER)
     layout.cover[where[lid]] = edge[lid]
-    layout.joint(where[lid], edge[lid])
+    layout.joint(where[lid], edge[lid], .62)
     step = 2 * np.pi / TANK_ACCESS['screws']
     angle = np.round(np.arctan2(dy[lid], dx[lid]) / step) * step
     r = radius - ROW_OFFSET
@@ -335,10 +347,23 @@ def cover_plate(layout, where, u, v, width, depth):
     edge = np.hypot(np.maximum(x, 0), np.maximum(y, 0)) + np.minimum(np.maximum(x, y), 0) - .024
     near = edge < EDGE_FEATHER
     layout.cover[where[near]] = edge[near]
-    layout.joint(where[near], edge[near])
+    layout.joint(where[near], edge[near], .54)
     inside = edge < .005
     distance = np.hypot(x[inside], y[inside])
     layout.head[where[inside]] = bump(distance, FASTENERS['screw']['radius']) * DEPTH_MM['screw']
+
+
+def patch(u, v, width, height):
+    edge = np.maximum(abs(u) - width / 2, abs(v) - height / 2)
+    return np.clip(.5 - edge / .006, 0, 1)
+
+
+def service_outline(u, v, width, height):
+    """Broken paint around a servicing point, not another groove in the skin."""
+    x, y = abs(u) - width / 2, abs(v) - height / 2
+    along = np.where(x > y, v, u)
+    dash = np.clip((.018 - abs((along + .027) % .054 - .027)) / .004, 0, 1)
+    return .052 * patch(u, v, width, height) - .32 * dash * bump(abs(np.maximum(x, y)), .009)
 
 
 def lifting(layout, where, pos, normal, name, report):
@@ -346,6 +371,14 @@ def lifting(layout, where, pos, normal, name, report):
     span = abs(pos[:, 0]) if axis == 'x' else pos[:, 2]
     y = pos[:, 1]
     fraction, chord = chord_fraction(span, y)
+    if name == 'fin_skin':
+        layout.tint[where] += service_outline(y - 6.57, span - 1.12, .38, .16)
+    if name == 'rudder_visible':
+        hinge = fraction * chord
+        layout.tint[where] -= .044 * patch(hinge - .072, span - 1.85, .135, 1.33)
+        for height in (1.32, 2.28):
+            layout.tint[where] += .078 * patch(hinge - .14, span - height, .27, .11)
+            layout.tint[where] -= .14 * patch(hinge - .074, span - height, .061, .026)
     _, cell = offset_to_line(fraction, sorted(joints + rows))
     if joints:
         across, index = nearest_line(fraction, joints)
@@ -366,8 +399,9 @@ def lifting(layout, where, pos, normal, name, report):
             if name in ('flap_L_visible', 'aileron_L_visible'):
                 top = normal[:, 2] > .5
                 hinge = (fraction * chord)[top]
-                for station in (ribs[0], ribs[-1]):
-                    cover_plate(layout, where[top], span[top] - station, hinge - .105, .106, .136)
+                flap = name == 'flap_L_visible'
+                station = ribs[-1] if flap else ribs[0]
+                cover_plate(layout, where[top], span[top] - station, hinge - .077, .16 if flap else .11, .084)
     layout.cell[where] = cell
     report[name] = {'span_axis': axis, 'joint_fractions': list(joints), 'row_fractions': list(rows),
                     'rib_pitch_m': rib_pitch, 'edges': 'straight leading and trailing edges fitted to the texels'}
@@ -417,7 +451,7 @@ def layout_fields(position, normal, part, names, domain, structure):
     panel[where] = np.where(family, 0, ids.astype(np.int64)) * 4096 + layout.cell
     fields['panel'] = panel.reshape(part.shape)
     for key, values, empty in (('seam_distance', layout.seam, np.inf), ('seam_id', layout.seam_id, -1),
-                               ('cover', layout.cover, np.inf), ('latch', layout.latch, 0), ('head', layout.head, 0),
+                               ('cover', layout.cover, np.inf), ('tint', layout.tint, 0), ('head', layout.head, 0),
                                ('ink', layout.ink, 0), ('cut', layout.cut, 0)):
         full = np.full(part.size, empty, values.dtype)
         full[where] = values
@@ -452,10 +486,9 @@ def surface_height(fields, px_per_m):
 def intact_relief(fields, density):
     """Keep the structural core for tear boundaries. The intact finish has a wider shadow than its V cut."""
     depth = GROOVE_DEPTH_M * density
-    cut = np.maximum(fields['cut'], fields['latch'])
     head = np.sqrt(fields['head'] / DEPTH_MM['screw'])
-    height = -depth * cut / NORMAL_STRENGTH - fields['head'] * (density / 1000)
-    return np.maximum(fields['ink'], fields['latch']), head, height
+    height = -depth * fields['cut'] / NORMAL_STRENGTH - fields['head'] * (density / 1000)
+    return fields['ink'], head, height
 
 
 def tangent_normal(height, used, strength=NORMAL_STRENGTH):
