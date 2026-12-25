@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Icarus_bare_metal
-  m_Shader: {fileID: 4800000, guid: 723e35b0ccc0efa41942c2bf45afaf3f, type: 3}
+  m_Shader: {fileID: 4800000, guid: a7649dbafab1ab449b863912eb574251, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

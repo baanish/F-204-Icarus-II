@@ -8,17 +8,17 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Aircraft_wheels
-    second: {fileID: 2100000, guid: 78d446e0158352a4b8ecbf43660219a1, type: 2}
+    second: {fileID: 2100000, guid: 478295d1ddffcd741870adb8316e96bd, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: CockpitWarningLight
-    second: {fileID: 2100000, guid: a20288deb4b933141a000c2457c4b11f, type: 2}
+    second: {fileID: 2100000, guid: 9b435de6ceaaedc46855a819ed75e0a5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Fighter1_gear
-    second: {fileID: 2100000, guid: 641a0fa62eb888a44b5fdc8dd333f2f7, type: 2}
+    second: {fileID: 2100000, guid: 34b6350e54e1d3f4dbca1d7358d91d9b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -63,47 +63,47 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Matte_black
-    second: {fileID: 2100000, guid: 194e65e996853a041aad3baa9aa2a193, type: 2}
+    second: {fileID: 2100000, guid: 9eb01ebd73517014fac228bfed656b62, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mirror
-    second: {fileID: 2100000, guid: f10aefd3945ccaf4a8dc0a3a54aa8ef4, type: 2}
+    second: {fileID: 2100000, guid: d1916a610560cdb4c8d03ffda1027951, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: aircraft_structure
-    second: {fileID: 2100000, guid: 209b4bafab021654cb78e70453629a34, type: 2}
+    second: {fileID: 2100000, guid: 4f12a375451455a4a89a1ca53ac65703, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: fighter1_canopy
-    second: {fileID: 2100000, guid: 829849d89cb38734cb08f257c9a4631e, type: 2}
+    second: {fileID: 2100000, guid: f68282079e2a22142b2abad952ae03a9, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: fighter1_canopy_int
-    second: {fileID: 2100000, guid: 86f55060876e98947a534d475c248e5c, type: 2}
+    second: {fileID: 2100000, guid: ac86f3d76ce0ed148b286466bdf78176, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: honeycomb
-    second: {fileID: 2100000, guid: 0a8eed3f7579b2b4fb4ed6fd15bc3ad4, type: 2}
+    second: {fileID: 2100000, guid: e1d848e6541c3734ba73db494b39b09c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: jet_mechanical
-    second: {fileID: 2100000, guid: e7d0af31412e3a24d876c312995a325f, type: 2}
+    second: {fileID: 2100000, guid: 2f39b761a790bde41949ec823a1d99ff, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: light_green_off
-    second: {fileID: 2100000, guid: e01bcb0ca65667e45a6a7c8d16a9620a, type: 2}
+    second: {fileID: 2100000, guid: 406fb6739984f2b4987be74f6fc2295d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: tacScreenDisplay
-    second: {fileID: 2100000, guid: cf9173bc9ec5e524ea50481332e34c8f, type: 2}
+    second: {fileID: 2100000, guid: 2deff68261b7b374c881668b3d165451, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefab: {fileID: 1709254077376921, guid: fc0c8876f539ba34692f6ed35863ad55, type: 3}
   jsonKey: baanish_icarus_AAM3_conformal
-  info: {fileID: 11400000, guid: 085f3cac1cec94f4f98a1a87d0107deb, type: 2}
+  info: {fileID: 11400000, guid: 7af470d7e3ccd74448bbc8be5db44041, type: 2}
   mountName: IRM-S2
   description: 
   ammo: 1

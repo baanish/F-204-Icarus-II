@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefab: {fileID: 1709254077376921, guid: c85f8353d98e01c4baa436e97da21d62, type: 3}
   jsonKey: baanish_icarus_gunpod_25mm
-  info: {fileID: 11400000, guid: 4d63cd21863640a40af6a3d93e0530bd, type: 2}
+  info: {fileID: 11400000, guid: 9feb716339b05334a8580b475225d992, type: 2}
   mountName: 25mm Rotary Cannon (460 rounds)
   description: 
   ammo: 460
