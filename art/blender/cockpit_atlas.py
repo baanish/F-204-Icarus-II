@@ -351,7 +351,9 @@ def _dial(layer, ticks, needle_deg, numerals=None, start=0.0, step=30.0, name=No
     for a in ticks:
         d = (ang - a + 180) % 360 - 180
         layer.fill((np.abs(d) < 1.6) & (r > 0.38 * layer.w) & (r < 0.46 * layer.w), "white")
-    for a in np.arange(ticks[0], ticks[-1], (ticks[1] - ticks[0]) / 5):
+    spacing = ticks[1] - ticks[0]
+    stop = ticks[0] + 360 if math.isclose(ticks[-1] + spacing, ticks[0] + 360) else ticks[-1]
+    for a in np.arange(ticks[0], stop, spacing / 5):
         d = (ang - a + 180) % 360 - 180
         layer.fill((np.abs(d) < 0.9) & (r > 0.42 * layer.w) & (r < 0.46 * layer.w), "white")
     if numerals:
