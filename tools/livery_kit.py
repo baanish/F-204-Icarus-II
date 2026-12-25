@@ -122,14 +122,7 @@ def check_inputs(bake, model):
 def shade_fields(bake):
     """Seam and fastener strength per texel, as compose shaded the albedo (compose_skin.py SEAM_SHADE)."""
     with np.load(bake / 'surface_fields.npz') as fields:
-        seam = fields['groove'].astype(np.float64)
-        relief = fields['relief'].astype(np.float64)
-        cavity = fields['cavity'].astype(np.float64)
-    # relief is max(seam, fastener) and cavity 1 - .4 seam - .22 fastener (clipped at .55): together they give the
-    # fastener field compose used, exactly except on the few texels where cavity clipped.
-    above = relief > seam + 1e-6
-    fastener = np.where(above, relief, np.clip((1 - .4 * seam - cavity) / .22, 0, seam))
-    return seam, fastener
+        return fields['seam'].astype(np.float64), fields['fastener'].astype(np.float64)
 
 
 def shade(seam, fastener, finish):

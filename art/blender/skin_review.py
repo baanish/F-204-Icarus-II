@@ -245,7 +245,9 @@ def preview_material(livery, clay=False, damage=False):
     normal_map = nodes.new('ShaderNodeNormalMap')
     links.new(normal.outputs['Color'], normal_map.inputs['Color'])
     links.new(normal_map.outputs[0], bsdf.inputs['Normal'])
-    metal = texture('Icarus_livery_4_m.png' if livery == 4 else 'Icarus_skin_m.png', True)
+    spec = next((ROOT / 'art/textures/liveries').glob(f'{livery}_*.json'))
+    finish = json.loads(spec.read_text())
+    metal = texture(f'Icarus_livery_{livery}_m.png' if finish['pattern'] == 'bands' else 'Icarus_skin_m.png', True)
     separate = nodes.new('ShaderNodeSeparateColor')
     links.new(metal.outputs['Color'], separate.inputs[0])
     if not clay:
@@ -255,8 +257,7 @@ def preview_material(livery, clay=False, damage=False):
         roughness.inputs[0].default_value = 1
         gloss = nodes.new('ShaderNodeMath')
         gloss.operation = 'MAXIMUM'
-        spec = next((ROOT / 'art/textures/liveries').glob(f'{livery}_*.json'))
-        gloss.inputs[1].default_value = json.loads(spec.read_text())['glossiness']
+        gloss.inputs[1].default_value = finish['glossiness']
         links.new(metal.outputs['Alpha'], gloss.inputs[0])
         links.new(gloss.outputs[0], roughness.inputs[1])
         floor = nodes.new('ShaderNodeMath')

@@ -640,7 +640,7 @@
       "native_reuse_texels": 15299,
       "unmatched_surface_texels": 9915,
       "max_distance_m": 0.044836703687906265,
-      "p95_distance_m": 0.01951928250491619,
+      "p95_distance_m": 0.01951928436756134,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -666,7 +666,7 @@
       "native_reuse_texels": 15255,
       "unmatched_surface_texels": 9884,
       "max_distance_m": 0.04457274451851845,
-      "p95_distance_m": 0.019388070330023766,
+      "p95_distance_m": 0.019388074055314064,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -691,8 +691,8 @@
       "geometric_matches": 20548,
       "native_reuse_texels": 20548,
       "unmatched_surface_texels": 1957,
-      "max_distance_m": 0.02484382875263691,
-      "p95_distance_m": 0.007818243466317654,
+      "max_distance_m": 0.024843817576766014,
+      "p95_distance_m": 0.007818246260285378,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -718,7 +718,7 @@
       "native_reuse_texels": 98635,
       "unmatched_surface_texels": 400,
       "max_distance_m": 0.0485750176012516,
-      "p95_distance_m": 0.004089054185897112,
+      "p95_distance_m": 0.004089054651558399,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -771,7 +771,7 @@
       "native_reuse_texels": 24102,
       "unmatched_surface_texels": 7972,
       "max_distance_m": 0.09710749238729477,
-      "p95_distance_m": 0.05563048645853996,
+      "p95_distance_m": 0.05563049763441086,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -797,7 +797,7 @@
       "native_reuse_texels": 24145,
       "unmatched_surface_texels": 7774,
       "max_distance_m": 0.09691286832094193,
-      "p95_distance_m": 0.05604446679353714,
+      "p95_distance_m": 0.05604447424411774,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -849,7 +849,7 @@
       "native_reuse_texels": 0,
       "unmatched_surface_texels": 673,
       "max_distance_m": 0.07379548996686935,
-      "p95_distance_m": 0.07284461706876755,
+      "p95_distance_m": 0.07284462451934814,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1031,7 +1031,7 @@
       "native_reuse_texels": 8075,
       "unmatched_surface_texels": 77052,
       "max_distance_m": 2.2604591846466064,
-      "p95_distance_m": 2.0473127365112305,
+      "p95_distance_m": 2.0473129749298096,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1057,7 +1057,7 @@
       "native_reuse_texels": 13110,
       "unmatched_surface_texels": 4974,
       "max_distance_m": 0.03338569775223732,
-      "p95_distance_m": 0.016184374690055847,
+      "p95_distance_m": 0.016184380277991295,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1109,7 +1109,7 @@
       "native_reuse_texels": 1706,
       "unmatched_surface_texels": 66,
       "max_distance_m": 0.005702067632228136,
-      "p95_distance_m": 0.004111441317945719,
+      "p95_distance_m": 0.004111441783607006,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1161,7 +1161,7 @@
       "native_reuse_texels": 1933,
       "unmatched_surface_texels": 0,
       "max_distance_m": 0.009205934591591358,
-      "p95_distance_m": 0.0049766236916184425,
+      "p95_distance_m": 0.004976623225957155,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1213,7 +1213,7 @@
       "native_reuse_texels": 1852,
       "unmatched_surface_texels": 0,
       "max_distance_m": 0.012892804108560085,
-      "p95_distance_m": 0.004321463871747255,
+      "p95_distance_m": 0.004321464337408543,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1239,7 +1239,7 @@
       "native_reuse_texels": 1792,
       "unmatched_surface_texels": 0,
       "max_distance_m": 0.008157343603670597,
-      "p95_distance_m": 0.004460594151169062,
+      "p95_distance_m": 0.004460599739104509,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1291,7 +1291,7 @@
       "native_reuse_texels": 1722,
       "unmatched_surface_texels": 132,
       "max_distance_m": 0.008946722373366356,
-      "p95_distance_m": 0.005115946289151907,
+      "p95_distance_m": 0.005115946754813194,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1446,8 +1446,8 @@
       "geometric_matches": 1842,
       "native_reuse_texels": 1842,
       "unmatched_surface_texels": 0,
-      "max_distance_m": 0.011499701999127865,
-      "p95_distance_m": 0.004749909043312073,
+      "max_distance_m": 0.01149970293045044,
+      "p95_distance_m": 0.004749910440295935,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1499,7 +1499,7 @@
       "native_reuse_texels": 1726,
       "unmatched_surface_texels": 66,
       "max_distance_m": 0.006731054745614529,
-      "p95_distance_m": 0.004210210870951414,
+      "p95_distance_m": 0.004210211336612701,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1551,7 +1551,7 @@
       "native_reuse_texels": 1268,
       "unmatched_surface_texels": 132,
       "max_distance_m": 0.0116150863468647,
-      "p95_distance_m": 0.0057804468087852,
+      "p95_distance_m": 0.005780447274446487,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1577,7 +1577,7 @@
       "native_reuse_texels": 1447,
       "unmatched_surface_texels": 0,
       "max_distance_m": 0.00684566143900156,
-      "p95_distance_m": 0.004477415233850479,
+      "p95_distance_m": 0.0044774156995117664,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1732,7 +1732,7 @@
       "geometric_matches": 1395,
       "native_reuse_texels": 1395,
       "unmatched_surface_texels": 66,
-      "max_distance_m": 0.007067587226629257,
+      "max_distance_m": 0.0070679401978850365,
       "p95_distance_m": 0.004352836403995752,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
@@ -1785,7 +1785,7 @@
       "native_reuse_texels": 1182,
       "unmatched_surface_texels": 198,
       "max_distance_m": 0.00896154809743166,
-      "p95_distance_m": 0.005022210534662008,
+      "p95_distance_m": 0.005022212862968445,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1811,7 +1811,7 @@
       "native_reuse_texels": 1325,
       "unmatched_surface_texels": 132,
       "max_distance_m": 0.008267521858215332,
-      "p95_distance_m": 0.00543174846097827,
+      "p95_distance_m": 0.005431749392300844,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1862,8 +1862,8 @@
       "geometric_matches": 1337,
       "native_reuse_texels": 1337,
       "unmatched_surface_texels": 132,
-      "max_distance_m": 0.009086973033845425,
-      "p95_distance_m": 0.004658594261854887,
+      "max_distance_m": 0.009086974896490574,
+      "p95_distance_m": 0.004658590070903301,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1889,7 +1889,7 @@
       "native_reuse_texels": 1324,
       "unmatched_surface_texels": 66,
       "max_distance_m": 0.006560442037880421,
-      "p95_distance_m": 0.004221243783831596,
+      "p95_distance_m": 0.004221244715154171,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1915,7 +1915,7 @@
       "native_reuse_texels": 1469,
       "unmatched_surface_texels": 0,
       "max_distance_m": 0.012759248726069927,
-      "p95_distance_m": 0.005602813791483641,
+      "p95_distance_m": 0.005602814722806215,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1941,7 +1941,7 @@
       "native_reuse_texels": 16944,
       "unmatched_surface_texels": 0,
       "max_distance_m": 0.006839147303253412,
-      "p95_distance_m": 0.003996869083493948,
+      "p95_distance_m": 0.003996869549155235,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -1967,7 +1967,7 @@
       "native_reuse_texels": 10408,
       "unmatched_surface_texels": 0,
       "max_distance_m": 0.00943577941507101,
-      "p95_distance_m": 0.004283930640667677,
+      "p95_distance_m": 0.0042839315719902515,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -2019,7 +2019,7 @@
       "native_reuse_texels": 13327,
       "unmatched_surface_texels": 30233,
       "max_distance_m": 0.20469383895397186,
-      "p95_distance_m": 0.16138076782226562,
+      "p95_distance_m": 0.16138075292110443,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -2045,7 +2045,7 @@
       "native_reuse_texels": 144835,
       "unmatched_surface_texels": 2528,
       "max_distance_m": 0.1587195098400116,
-      "p95_distance_m": 0.004153809975832701,
+      "p95_distance_m": 0.004153812304139137,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -2101,7 +2101,7 @@
       "native_reuse_texels": 111260,
       "unmatched_surface_texels": 14479,
       "max_distance_m": 0.1881197988986969,
-      "p95_distance_m": 0.02094249613583088,
+      "p95_distance_m": 0.020942486822605133,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -2155,7 +2155,7 @@
       "native_reuse_texels": 191531,
       "unmatched_surface_texels": 6524,
       "max_distance_m": 0.2230556160211563,
-      "p95_distance_m": 0.008171368390321732,
+      "p95_distance_m": 0.00817137025296688,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -2183,7 +2183,7 @@
       "native_reuse_texels": 190545,
       "unmatched_surface_texels": 6303,
       "max_distance_m": 0.22547592222690582,
-      "p95_distance_m": 0.007931847125291824,
+      "p95_distance_m": 0.007931849919259548,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -2237,7 +2237,7 @@
       "native_reuse_texels": 199111,
       "unmatched_surface_texels": 20156,
       "max_distance_m": 0.04005939140915871,
-      "p95_distance_m": 0.004168190062046051,
+      "p95_distance_m": 0.004168189596384764,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -2316,7 +2316,7 @@
       "native_reuse_texels": 194007,
       "unmatched_surface_texels": 63641,
       "max_distance_m": 0.054832879453897476,
-      "p95_distance_m": 0.008379647508263588,
+      "p95_distance_m": 0.008379648439586163,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [
@@ -2345,7 +2345,7 @@
       "native_reuse_texels": 194173,
       "unmatched_surface_texels": 63032,
       "max_distance_m": 0.05604999512434006,
-      "p95_distance_m": 0.007825585082173347,
+      "p95_distance_m": 0.007825592532753944,
       "match_tolerance_m": 0.015,
       "normal_cosine_min": 0.95,
       "source_groups": [

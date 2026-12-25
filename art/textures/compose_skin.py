@@ -15,8 +15,9 @@ from scipy.ndimage import distance_transform_edt, median_filter
 from rasterize import (ROOT, OUT, SOURCE, EXPORT, SIZE, PAINT_SIZE, PX_PER_M, GUTTER_PX, extend_geometry, read_source,
                        save_map, sample, smoothstep, triplanar, upsample)
 from liveries import PAINT_GRAIN, SOURCE_BLUR_PX, specifications, paint, paint_grain, soften
-from insignia import FACTION_ROUNDELS, mark_footprints, sources, place_decals
-from panels import bare_aft, layout_fields, surface_height, tangent_normal
+from insignia import DARK_PAINT, FACTION_ROUNDELS, mark_footprints, sources, place_decals
+from panels import (BARE_AFT_JOINT_S, EDGE_FEATHER, FUSELAGE, bare_aft, intact_relief, layout_fields, surface_height,
+                    tangent_normal)
 from damage import compose_damage
 
 sys.path.insert(0, str(ROOT / 'art/blender'))
@@ -24,9 +25,10 @@ import atlas_guard  # noqa: E402
 
 REGIONS = {'nw': (0, 0), 'ne': (896, 0), 'sw': (0, 896), 'se': (896, 896)}
 STRUCTURE = ROOT / '.cache/review/wave2/p9b-round2/structure.json'
-# Albedo response to the airframe layout: grime in the joints, a faint ring at each fastener head.
-SEAM_SHADE = {'paint': .30, 'metal': .22}
-FASTENER_SHADE = {'paint': .16, 'metal': .16}
+LINE_STRENGTH = .46
+WEAR = .40
+SEAM_SHADE = {'paint': LINE_STRENGTH, 'metal': .75 * LINE_STRENGTH}
+FASTENER_SHADE = {'paint': .28, 'metal': .21}
 
 
 def assemble():
@@ -52,6 +54,33 @@ def despeckle(ao, used):
     """Lift lone dark texels of the one-sample AO bake to their 3 x 3 median; real occlusion is smooth and stays."""
     _, index = distance_transform_edt(~used, return_indices=True)
     return np.maximum(ao, median_filter(ao[index[0], index[1]], 3)) * used
+
+
+def paint_finish(pos, normal, part, names, fields, residual, bare):
+    """Vary paint batches by sheet. Stretch the paint grain aft where it collects along joints."""
+    body = np.isin(part, [i for i, name in enumerate(names, 1) if name.startswith(FUSELAGE)])
+    wing = np.isin(part, [i for i, name in enumerate(names, 1) if name.startswith(('wing_skin_', 'flap_', 'aileron_', 'lef_'))])
+    sheets = body | wing
+    batch = np.sin(fields['panel'].astype(np.float32) * 2.4 + 1) * sheets
+    source = soften(read_source('paint.png')).mean(axis=-1, keepdims=True)
+    flow = pos * np.array([2.7, .28, 2.7], np.float32)
+    grain = triplanar(source, flow, normal, 1)[..., 0] - source.mean()
+    distance = np.minimum(fields['seam_distance'].astype(np.float32), abs(fields['cover']))
+    edge = 1 - smoothstep(distance / EDGE_FEATHER)
+    rub = WEAR * (np.clip(.17 - 6 * grain, .04, .30) * edge - 3.5 * grain)
+    cover = smoothstep(.5 - fields['cover'] / .01)
+    tint = ((.016 + .012 * wing) * batch - rub - .035 * cover) * (1 - bare)
+    gloss = ((.036 + .05 * wing) * batch + 1.5 * residual - rub + .06 * cover) * (1 - bare)
+    return tint, gloss
+
+
+def temper_colour(colour, pos, bare, structure):
+    """Straw oxide fades to blue steel on the hot ring and petals."""
+    hot = bare > 0
+    distance = pos[..., 1][hot] + structure['S0'] - BARE_AFT_JOINT_S
+    blue = smoothstep((distance - .55) / .55)
+    shift = np.array([.29, .06, -.24]) + blue[:, None] * np.array([-.44, -.21, .29])
+    colour[hot] *= 1 + WEAR * bare[hot, None] * shift
 
 
 def compose(part_manifest=None):
@@ -93,10 +122,10 @@ def compose(part_manifest=None):
     extended_pos, extended_normal, extended_part, domain, dx, dy = extend_geometry(pos, normal, part)
     structure = resolve_record(json.loads(STRUCTURE.read_text()))
     fields, layout_report = layout_fields(extended_pos, extended_normal, extended_part, names, domain, structure)
-    height = surface_height(fields, PX_PER_M)
-    seam, fastener = fields['seam'], np.maximum(fields['rivet'], fields['screw'])
+    density = json.loads((OUT / 'geometry_checks.json').read_text())['uv']['median_px_per_m']
+    seam, fastener, height = intact_relief(fields, density)
     relief = np.maximum(seam, fastener)
-    cavity = np.clip(1 - .4 * seam - .22 * fastener, .55, 1).astype(np.float32)
+    cavity = np.clip(1 - .18 * seam - .22 * fastener, .55, 1).astype(np.float32)
     save_map(EXPORT / 'Icarus_skin_n.png', tangent_normal(height, used), used)
     with np.load(OUT / 'ao_maps.npz') as baked:
         baked_ao = upsample(despeckle(baked['combined'], paint_used), paint_used).astype(np.float32)
@@ -105,14 +134,15 @@ def compose(part_manifest=None):
     save_map(EXPORT / 'Icarus_skin_ao.png', np.repeat(ao[..., None], 3, axis=-1), used)
     # Unpainted aft fuselage on every livery, bounded by its panel seams.
     bare = bare_aft(pos, part, names, structure)
+    tint, gloss = paint_finish(pos, normal, part, names, fields, residual, bare)
     metallic = np.zeros((*part.shape, 4), np.float32)
     metallic[..., 0] = bare
-    metallic[..., 3] = .4 + .2 * bare - .12 * seam - .05 * fastener
+    metallic[..., 3] = .4 + .2 * bare + gloss - .12 * seam - .05 * fastener
     save_map(EXPORT / 'Icarus_skin_m.png', metallic, used)
     np.savez_compressed(OUT / 'surface_fields.npz', height=height.astype(np.float32), cavity=cavity.astype(np.float32),
-                        groove=seam.astype(np.float32), relief=relief.astype(np.float32),
+                        groove=fields['seam'], seam=seam, fastener=fastener, relief=relief.astype(np.float32),
                         baked_ao=baked_ao.astype(np.float32))
-    dmg_b, dmg_n = compose_damage(pos, normal, used, fade, height, fields)
+    dmg_b, dmg_n = compose_damage(pos, normal, used, fade, surface_height(fields, PX_PER_M), fields, relief)
     # Empty atlas past the gutter never opens, so mips and filtering pull no holes into island edges.
     save_map(EXPORT / 'Icarus_skin_dmg_b.png', dmg_b, used, empty=(0, 0, 0, 1))
     save_map(EXPORT / 'Icarus_skin_dmg_n.png', dmg_n, used)
@@ -120,7 +150,7 @@ def compose(part_manifest=None):
     report = {'atlas_size': SIZE, 'paint_size': PAINT_SIZE, 'px_per_m': PX_PER_M,
               'edge_fade_px': 14, 'gutter_dilation_px': GUTTER_PX, 'surface_relief': layout_report,
               'albedo': {'paint_grain': PAINT_GRAIN, 'source_blur_px': SOURCE_BLUR_PX,
-                         'seam_shade': SEAM_SHADE, 'fastener_shade': FASTENER_SHADE,
+                         'seam_shade': SEAM_SHADE, 'fastener_shade': FASTENER_SHADE, 'wear': WEAR,
                          'policy': 'generated paint keeps its broad tone; its painted seams, rivets and pitting are '
                                    'removed; joints and fasteners shade from the airframe layout'},
               'ao': 'baked at paint size, upsampled, times the layout cavity', 'coverage': float(used.mean()),
@@ -157,6 +187,14 @@ def compose(part_manifest=None):
             report[metal_key] = metal_report
             report[metal_key]['analytic_reflection_scope'] = 'world scheme before atlas sheet tones; current UV seam samples check the finished atlas'
         colour = np.clip(baseline * (1 + residual[..., None]), 0, 1)
+        detail = fields['tint'] != 0
+        base = colour[detail]
+        tone = fields['tint'][detail, None]
+        dark = not metal and base.mean(axis=1, keepdims=True) < DARK_PAINT
+        colour[detail] = np.where(dark, base - .43 * tone, base * (1 + tone))
+        if not metal:
+            colour *= (1 + tint[..., None])
+        temper_colour(colour, pos, bare, structure)
         paint_coverage = None
         if metal:
             _, glare = painted_parts(pos, normal, part, names)

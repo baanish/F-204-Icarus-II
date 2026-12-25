@@ -134,7 +134,7 @@ class LiveryKitContractTests(unittest.TestCase):
         over = colour * (1 - overlay[..., 3:] / 255)
         expected = colour * kit.shade(seam, fastener, "paint")[..., None]
         self.assertTrue(np.all(np.abs(over - expected) <= 1), (over, expected))
-        self.assertEqual(overlay[0, :, 3].astype(int).tolist(), [0, 77, 48, 41])
+        self.assertEqual(overlay[0, :, 3].astype(int).tolist(), [0, 117, 77, 71])
 
     def test_panel_line_overlay_runs_into_the_gutter_as_the_shipped_maps(self):
         width = kit.GUTTER_PX + 4

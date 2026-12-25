@@ -78,9 +78,11 @@ def tear_alpha(position, used, fields, luminance):
     return full
 
 
-def compose_damage(position, normal, used, fade, surface_height, fields):
+def compose_damage(position, normal, used, fade, surface_height, fields, relief):
     colour = triplanar(read_source('damage_source.png'), position, normal, 2.6)
     lum = colour.mean(axis=-1)
     # Damage relief follows the generated tears and scorch, with no procedural noise.
     height = (lum - gaussian_filter(lum, 8)) * 0.65 * fade + surface_height
-    return np.dstack((colour, tear_alpha(position, used, fields, lum))), tangent_normal(height, used, 3)
+    alpha = tear_alpha(position, used, fields, lum)
+    alpha[relief > .5] = LINE_ALPHA
+    return np.dstack((colour, alpha)), tangent_normal(height, used, 3)
