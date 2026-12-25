@@ -25,22 +25,21 @@ import numpy as np
 STORE_GAP = 0.05  # Stores rule 12
 LEG_R = 0.06  # the leg's half-width about its line, pivot to wheel centre
 # Stores the folding gear must keep STORE_GAP from, by hardpoint name part, and the airframe it cannot pass through,
-# by mesh name prefix: everything else on its way is skin a door opens or structure a well clears.
+# by rendered part: everything else on its way is skin a door opens or structure a well clears.
 STORE_HARDPOINTS = ("innerwing_L", "conformal_L", "centreline")
 # The optional weapon packs' mount keys begin so (IcarusAuthor.Identity.cs AryxPackMounts, MeridianWorksMounts,
 # ArmoryMounts): one whose pack has no mod_bundles entry is skipped and named; any other key that resolves nowhere is
 # an error.
 PACK_KEY_PREFIXES = ("aryx_", "meridian", "baanish_agk4_", "baanish_karambit_")
-HARD = ("wing_skin_inner_upper_L", "wing_skin_inner_lower_L", "wing_skin_outer_upper_L", "wing_skin_outer_lower_L",
-        "intake_duct_L", "engine_core")
+# JoinPartMeshes puts the wing skins on their spars and the engine core in the aft fuselage.
+HARD = ("wing_spar_L", "wing_spar_outer_L", "intake_duct_L", "fuselage_aft")
 # And skin no door can open, as (s from, s to, x from, x to) boxes of skin faces wholly inside them below z -0.1: the
 # left conformal trough with its rear ramp (art/blender/stations.py), whose faces follow the ramp's moving columns,
 # and the ramp's fade inboard of the forward main door's stepped edge, where a door would share an edge with the aft
 # door beside its inboard hinge (gear.GEAR["doors"]).
 NO_DOOR = ((5.0, 8.96, 0.30, 0.62), (8.95, 9.08, 0.30, 0.66))
-# The left forward and mid skin families' pieces (art/blender/parts.py SPLITS), whose faces NO_DOOR picks from.
-SKIN = ("skin_forward_L", "skin_forward_belly_L", "skin_mid_front_L", "skin_mid_rear_L", "skin_mid_front_belly_L",
-        "skin_mid_rear_belly_L")
+# The forward and mid skins, including the separate belly. The mid fuselage is the prefab root.
+SKIN = ("fuselage_forward", "Icarus", "fuselage_belly")
 
 
 def rot(axis, deg):
@@ -147,23 +146,28 @@ def clearance_scene(nobp):
         path = mesh_path(index, name)
         return np.array(meshverts.positions(path), float), np.asarray(meshverts.triangles(path), int).reshape(-1, 3)
 
-    tyre, hard = None, []
-    for t, (name, _, _) in plane.meshes.items():
-        if name == "gear_wheel_L_visible":
-            v, tris = plane.posed(t)
-            tyre = surface_points(blender(v), np.asarray(tris).reshape(-1, 3), 0.02)
-        elif name.startswith(HARD):
-            v, tris = plane.posed(t)
-            hard.append(surface_points(blender(v), np.asarray(tris).reshape(-1, 3), 0.02))
-        elif name in SKIN:
-            v, tris = plane.posed(t)
-            v, tris = blender(v), np.asarray(tris).reshape(-1, 3)
+    meshes = {name: t for t, (name, _, tris) in plane.meshes.items() if len(tris)}
+    wheel = "gear_wheel_L_visible"
+    missing = set(HARD + SKIN + (wheel,)) - meshes.keys()
+    if missing:
+        raise SystemExit("bundle missing rendered meshes for gear clearance: " + ", ".join(sorted(missing)))
+    v, tris = plane.posed(meshes[wheel])
+    centre = blender(v).mean(0)
+    tyre = surface_points(blender(v), tris, 0.02)
+    hard = []
+    for name in HARD + SKIN:
+        v, tris = plane.posed(meshes[name])
+        v = blender(v)
+        if name in SKIN:
             c = v[tris]
             keep = np.zeros(len(tris), bool)
             for s0, s1, x0, x1 in NO_DOOR:
                 keep |= np.all((c[..., 1] + 8 > s0) & (c[..., 1] + 8 < s1) & (c[..., 0] > x0) & (c[..., 0] < x1)
                                & (c[..., 2] < -0.1), axis=1)
-            hard.append(surface_points(v, tris[keep], 0.008))  # the tyre passes these closest
+            if not keep.any():
+                raise SystemExit(f"{name} has no faces in the NO_DOOR regions for gear clearance")
+            tris = tris[keep]
+        hard.append(surface_points(v, tris, 0.008 if name in SKIN else 0.02))
     stores, unswept = [], set()
     for s, (set_name, hardpoints) in enumerate(plane.sets):
         for hp_name, hp in hardpoints:
@@ -199,7 +203,6 @@ def clearance_scene(nobp):
                     stores.append(surface_points(blender(hung), np.asarray(tris).reshape(-1, 3)))
     if unswept:
         print("not swept, in no mod_bundles bundle of tools/local-paths.json: " + ", ".join(sorted(unswept)))
-    centre = blender(plane.posed(next(t for t, m in plane.meshes.items() if m[0] == "gear_wheel_L_visible"))[0]).mean(0)
     stores, hard = np.concatenate(stores), np.concatenate(hard)
     return {"tyre": tyre - centre, "centre": centre, "stores": cKDTree(stores), "hard": cKDTree(hard),
             "stores_box": (stores.min(0), stores.max(0)), "hard_box": (hard.min(0), hard.max(0))}
@@ -304,10 +307,16 @@ def main():
                                   "z up), gear down; with --scan, solves hinges for a swivel about it")
     ap.add_argument("--near", help="hx,hy,hz: with --pin, only hinges within --cone degrees of this one")
     ap.add_argument("--cone", type=float, default=40.0)
-    ap.add_argument("--solution", help="hx,hy,hz,fold,tx,ty,tz: sweep this hinge, fold and swivel")
+    ap.add_argument("--solution", help="hx,hy,hz,fold,tx,ty,tz: with --bundle, sweep this hinge, fold and swivel")
     ap.add_argument("--axis-pin", help="lo,hi,n: with --solution, pins along the swivel axis inboard of the wheel, "
                                        "lo to hi metres from its centre")
     a = ap.parse_args()
+    if a.scan and not a.bundle:
+        ap.error("--scan requires --bundle")
+    if a.solution and not a.bundle:
+        ap.error("--solution requires --bundle")
+    if a.axis_pin and not a.solution:
+        ap.error("--axis-pin requires --solution")
     ps, px, pz = (float(v) for v in a.pivot.split(","))
     ws, wx, wz = (float(v) for v in a.wheel.split(","))
     stow = tuple(float(v) for v in a.stow.split(","))
@@ -322,10 +331,13 @@ def main():
         scene = clearance_scene(a.bundle)
         print("clearance scene in %.1f s; tyre centre s %.3f x %.3f z %.3f" % (
             time.time() - t0, scene["centre"][1] + 8, scene["centre"][0], scene["centre"][2]))
-    if a.solution and a.axis_pin:
+    if a.solution:
         v = [float(x) for x in a.solution.split(",")]
         h, ang, t = np.array(v[:3]), v[3], np.array(v[4:])
         h, t = h / np.linalg.norm(h), t / np.linalg.norm(t)
+        if not a.axis_pin:
+            print("sweep: stores %.3f m at fold %.2f, airframe %.3f m at fold %.2f" % sweep_gaps(P, h, ang, t, scene))
+            return
         inboard = t if t[0] < 0 else -t
         lo, hi, n = (float(x) for x in a.axis_pin.split(","))
         for reach in np.linspace(lo, hi, int(n)):
