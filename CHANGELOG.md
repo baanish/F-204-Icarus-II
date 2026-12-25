@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0
+
+Built for Nuclear Option 0.35.4.
+
+- All seven liveries have a more detailed skin: panel joints and fasteners that show at flight distance, access covers, cooling vents, service stencils, light wear, and heat tint around the nozzle.
+- When a mission takes away part-used tip tanks, the wings stay on. The burned fuel's weight came off the wing twice, which could break the aircraft apart.
+- The cockpit stores page shows the wingtip and pylon stores on their own sides.
+- The game's log no longer fills with errors before the main menu, which could set off Blueprinter's "broken or incompatible mod" warning.
+- The cockpit clock has all its minute marks.
+- The tip tank icon no longer shows a nav light, and the aircraft description counts all seven stations.
+
 ## 0.6.2
 
 - The Icarus has its own engine sound again, outside and in the cockpit, in place of the FS-12 Revoker's: a turbojet's exhaust roar cut from an F110 recording, a turbine whine that holds its level as it rises with rpm, and an afterburner that lights with a thump before its roar builds.
