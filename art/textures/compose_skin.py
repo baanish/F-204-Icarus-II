@@ -25,10 +25,10 @@ import atlas_guard  # noqa: E402
 
 REGIONS = {'nw': (0, 0), 'ne': (896, 0), 'sw': (0, 896), 'se': (896, 896)}
 STRUCTURE = ROOT / '.cache/review/wave2/p9b-round2/structure.json'
-LINE_STRENGTH = .35
+LINE_STRENGTH = .46
 WEAR = .40
 SEAM_SHADE = {'paint': LINE_STRENGTH, 'metal': .75 * LINE_STRENGTH}
-FASTENER_SHADE = {'paint': .80 * LINE_STRENGTH, 'metal': .60 * LINE_STRENGTH}
+FASTENER_SHADE = {'paint': .28, 'metal': .21}
 
 
 def assemble():
@@ -58,7 +58,9 @@ def despeckle(ao, used):
 
 def paint_finish(pos, normal, part, names, fields, residual, bare):
     """Vary paint batches by sheet. Stretch the paint grain aft where it collects along joints."""
-    sheets = np.isin(part, [i for i, name in enumerate(names, 1) if name.startswith((*FUSELAGE, 'wing_skin_'))])
+    body = np.isin(part, [i for i, name in enumerate(names, 1) if name.startswith(FUSELAGE)])
+    wing = np.isin(part, [i for i, name in enumerate(names, 1) if name.startswith(('wing_skin_', 'flap_', 'aileron_', 'lef_'))])
+    sheets = body | wing
     batch = np.sin(fields['panel'].astype(np.float32) * 2.4 + 1) * sheets
     source = soften(read_source('paint.png')).mean(axis=-1, keepdims=True)
     flow = pos * np.array([2.7, .28, 2.7], np.float32)
@@ -67,8 +69,8 @@ def paint_finish(pos, normal, part, names, fields, residual, bare):
     edge = 1 - smoothstep(distance / EDGE_FEATHER)
     rub = WEAR * (np.clip(.17 - 6 * grain, .04, .30) * edge - 3.5 * grain)
     cover = smoothstep(.5 - fields['cover'] / .01)
-    tint = (.045 * batch - rub - .035 * cover) * (1 - bare)
-    gloss = (.065 * batch + 1.5 * residual - rub + .06 * cover) * (1 - bare)
+    tint = ((.016 + .012 * wing) * batch - rub - .035 * cover) * (1 - bare)
+    gloss = ((.036 + .05 * wing) * batch + 1.5 * residual - rub + .06 * cover) * (1 - bare)
     return tint, gloss
 
 

@@ -36,6 +36,8 @@ LETTERING = (
     ('nose_modex', 'modex', FORWARD, -5.2, .14, 1.05, .43, 'side', BOTH),
     ('rescue', 'rescue', FORWARD, -3.95, .37, .52, .10, 'side', BOTH),
     ('no_step_wing_root', 'no_step', WINGS, 1.35, 1.60, NO_STEP_WIDTH, NO_STEP_HEIGHT, 'top', BOTH),
+    ('tank_filler', 'fuel', WINGS, 2.45, 2.81, .095, .035, 'top', BOTH),
+    ('aileron_actuator', 'hyd', WINGS, 2.25, 2.81, .077, .035, 'top', BOTH),
     ('no_step_flap', 'no_step', ('flap_L_visible', 'flap_R_visible'), 1.55, 3.70, NO_STEP_WIDTH, NO_STEP_HEIGHT, 'top', BOTH),
     ('no_step_aileron', 'no_step', ('aileron_L_visible', 'aileron_R_visible'), 2.65, 3.65, NO_STEP_WIDTH, NO_STEP_HEIGHT,
      'top', BOTH),
@@ -151,9 +153,15 @@ def sources(roundels=False):
     h = sheet.shape[0]
     for name, (a, b) in {'pala': (0, .37), 'rescue': (.37, .67), 'no_step': (.67, 1)}.items():
         decals[name] = flat_print(sheet[int(a * h):int(b * h)], 1)
+    font_path = ROOT / 'art/textures/fonts/BarlowCondensed-SemiBold.ttf'
+    for label in ('fuel', 'hyd'):
+        plate = Image.new('RGB', (480, 180), 'white')
+        ImageDraw.Draw(plate).text((240, 90), label.upper(), font=ImageFont.truetype(str(font_path), 180),
+                                   fill='#495460', anchor='mm')
+        decals[label] = flat_print(np.asarray(plate), 1)
     canvas = Image.new('RGB', (1600, 1000), '#e6e8e7')
     draw = ImageDraw.Draw(canvas)
-    font = ImageFont.truetype(str(ROOT / 'art/textures/fonts/BarlowCondensed-SemiBold.ttf'), 24)
+    font = ImageFont.truetype(str(font_path), 24)
     for i, (name, rgba) in enumerate(decals.items()):
         straight = rgba.copy()
         straight[..., :3] /= np.maximum(rgba[..., 3:], 1e-6)
