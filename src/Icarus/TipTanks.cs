@@ -12,9 +12,9 @@ namespace Icarus;
 /// The tip tanks' fuel (art/blender/tip_tanks.py, IcarusAuthor.TipTanks.cs). Each tank is a store the game hangs and
 /// releases like a bomb; its store mass is the full tank. While a tank hangs, this keeps the internal cells topped up from
 /// it and moves the same mass from the tank's hardpoint to the cells, so the jet burns the tank first and its weight
-/// follows the fuel; once the tanks run dry the internal fuel goes down. A release takes the full store mass off the wing
-/// (MountedMissile.RemoveFromHardpoint), and this gives back what had already moved, so the jet sheds the shell and the
-/// fuel left in it. This follows the MiG-29 mods' external-fuel ledger; the internal cells stay stock.
+/// follows the fuel; once the tanks run dry the internal fuel goes down. A release or removal takes the full store mass off
+/// the wing (MountedMissile.RemoveFromHardpoint), and this gives back what had already moved, so the jet sheds the shell and
+/// the fuel left in it. This follows the MiG-29 mods' external-fuel ledger; the internal cells stay stock.
 ///
 /// The ledger runs where the aircraft is simulated (the owner: the player's own client, the host for AI), as the game's
 /// own fuel burn does. Nothing of it is sent over the network: the tanks' presence and their release are the game's
@@ -57,9 +57,8 @@ sealed class TipTanks : MonoBehaviour
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterSetFuelLevel))),
         new("tip-tanks", typeof(Missile), "StartMissile", Type.EmptyTypes,
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterStartMissile))),
-        new("tip-tank-release", typeof(MountedMissile), nameof(MountedMissile.Fire),
-            new[] { typeof(Unit), typeof(Unit), typeof(Vector3), typeof(WeaponStation), typeof(GlobalPosition) },
-            prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeFire))),
+        new("tip-tank-release", typeof(MountedMissile), "RemoveFromHardpoint", Type.EmptyTypes,
+            prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeRemoveFromHardpoint))),
         new("tip-tank-flip", typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(Loadout.Mount), typeof(HardpointSet) },
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterSpawnMount))),
         new("tip-tank-hud", typeof(CombatHUD), nameof(CombatHUD.ShowWeaponStation),
@@ -174,10 +173,11 @@ sealed class TipTanks : MonoBehaviour
         }
     }
 
-    // The mass the cells took from the hardpoint goes back to it. The game's release takes the whole store mass off that
-    // part (MountedMissile.Fire, through RemoveFromHardpoint) and sets its rigidbody to what is left with no floor, so with
-    // the fuel already moved the part would go below zero and the solver would tear the jet apart: a tank released with
-    // under about 130 kg left, on a 368 kg wing spar, did exactly that. Called before the game's subtraction.
+    // The mass the cells took from the hardpoint goes back to it. The game takes the whole store mass off that part in
+    // MountedMissile.RemoveFromHardpoint, whether the tank is fired, removed by a mission's ammo change (ForceRemoval) or
+    // destroyed with its mount, and sets its rigidbody to what is left with no floor, so with the fuel already moved the
+    // part would go below zero and the solver would tear the jet apart: a tank released with under about 130 kg left, on a
+    // 368 kg wing spar, did exactly that. Called before the game's subtraction.
     void ReturnMoved(Weapon weapon)
     {
         Tank? t = tanks.Find(x => x.Weapon == weapon);
@@ -189,10 +189,10 @@ sealed class TipTanks : MonoBehaviour
             IcarusPlugin.Log.Stage("tip-tanks-return", $"tip tank {t.Side}: {t.Returned:0} kg given back to its hardpoint ahead of the release", everyOccurrence: true);
     }
 
-    static void BeforeFire(MountedMissile __instance, Unit owner)
+    static void BeforeRemoveFromHardpoint(MountedMissile __instance)
     {
-        if (IcarusPlugin.FeaturesOff.Contains("tip-tank-release") || owner == null) return;
-        if (owner.TryGetComponent<TipTanks>(out var ledger)) ledger.ReturnMoved(__instance);
+        if (IcarusPlugin.FeaturesOff.Contains("tip-tank-release") || __instance.attachedUnit == null) return;
+        if (__instance.attachedUnit.TryGetComponent<TipTanks>(out var ledger)) ledger.ReturnMoved(__instance);
     }
 
     static void ShiftStoreMass(Tank t, float amount)
@@ -234,10 +234,13 @@ sealed class TipTanks : MonoBehaviour
                 t.Returned = 0f;
                 t.Fuel = 0f;
             }
-            else if (!t.Attached && attached)
+            else if (attached && (!t.Attached || t.Returned > 0f))
             {
+                // Hung again (rearm). Mass returned with the tank still attached means a mission removed and refilled it
+                // between two steps.
                 t.Moved = 0f;
-                t.Fuel = FuelKg; // hung again (rearm)
+                t.Returned = 0f;
+                t.Fuel = FuelKg;
             }
 
             t.Attached = attached;
