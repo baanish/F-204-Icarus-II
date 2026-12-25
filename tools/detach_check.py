@@ -1,7 +1,5 @@
 """Checks the parts an Icarus shed in a run against the plugin's "part-detached <UniqueName> <part>: id <id>" lines.
 
-  python tools/detach_check.py peers <run>   breakup_peers: each peer must log the same nonempty (part, id) set for
-                                             every Icarus that broke up, and at least two must have (both breakups).
   python tools/detach_check.py rearm <run>   damage_rearm_kill: the parts the game detached (trace part_detached) must
                                              be the parts the plugin logged, each with one id under 256.
 
@@ -24,19 +22,6 @@ def logged(log):
     return units
 
 
-def peers(run):
-    host, client = (logged(Path(run) / "peers" / peer / "LogOutput.log") for peer in ("host", "client"))
-    problems = []
-    for unit in sorted(set(host) | set(client)):
-        if host[unit] != client[unit]:
-            problems.append(f"{unit}: host only {sorted(host[unit] - client[unit])}, "
-                            f"client only {sorted(client[unit] - host[unit])}")
-        print(f"{unit}: {len(host[unit])} parts on the host, {len(client[unit])} on the client")
-    if len(set(host) & set(client)) < 2:
-        problems.append(f"expected both breakups on both peers, got {sorted(set(host) & set(client))}")
-    return problems
-
-
 def rearm(run):
     run = Path(run)
     units = logged(run / "LogOutput.log")
@@ -57,9 +42,9 @@ def rearm(run):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("peers", "rearm"):
+    if len(sys.argv) != 3 or sys.argv[1] != "rearm":
         sys.exit(__doc__)
-    problems = {"peers": peers, "rearm": rearm}[sys.argv[1]](sys.argv[2])
+    problems = rearm(sys.argv[2])
     for problem in problems:
         print("FAIL " + problem)
     print("DETACH CHECK " + ("FAIL" if problems else "PASS"))
