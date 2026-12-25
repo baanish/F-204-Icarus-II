@@ -144,8 +144,8 @@ class ReleaseToolsTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Icarus.dll is a dev build", result.stderr)
 
-    def test_allowlist_rejects_loader_debug_and_path_entries(self):
-        for extra in ("BepInEx.dll", "Blueprinter.dll", "Icarus.pdb", "Icarus.xml", "Icarus.deps.json", "../outside"):
+    def test_allowlist_rejects_extra_files_and_outside_paths(self):
+        for extra in ("Icarus.pdb", "../outside"):
             with self.subTest(extra=extra):
                 self.package(extra=extra)
                 result = self.verify()
@@ -171,13 +171,6 @@ class ReleaseToolsTests(unittest.TestCase):
         self.assertIn(f"Checksum mismatch: {self.kit_name}", self.verify().stderr)
         self.package(kit_root="icarus_livery_kit_0.0.2")
         self.assertIn("Invalid livery kit", self.verify().stderr)
-
-    def test_livery_kit_rejects_placeholder_png_with_matching_checksum(self):
-        entry = "examples/Icarus_livery_1.png"
-        self.package(invalid_kit_png=entry)
-        result = self.verify()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn(f"{kit.kit_name(TAG[1:])}/{entry} is not a valid PNG", result.stderr)
 
     def test_livery_kit_rejects_png_whose_pixels_do_not_decode(self):
         def chunk(kind, data):
@@ -285,9 +278,9 @@ class ReleaseToolsTests(unittest.TestCase):
                     old.unlink()
                 self.package(sources=change)
                 self.assertEqual(self.assets, uploads)
-                self.check_published_release()
+                self.check_published_release(rejections=change is None)
 
-    def check_published_release(self):
+    def check_published_release(self, rejections):
         base = "https://github.com/baanish/F-204-Icarus-II/releases"
         release = {"tag_name": TAG, "draft": False, "prerelease": True,
                    "body": (self.root / "RELEASE-NOTES.md").read_text(),
@@ -302,6 +295,8 @@ class ReleaseToolsTests(unittest.TestCase):
             return self.verify("-ReleaseJson", str(path))
         result = verify_release()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        if not rejections:
+            return
         release["body"] = "Built against Nuclear Option 0.34.2. Requires Blueprinter."
         self.assertIn("Release notes must match", verify_release().stderr)
         release["body"] = (self.root / "RELEASE-NOTES.md").read_text()

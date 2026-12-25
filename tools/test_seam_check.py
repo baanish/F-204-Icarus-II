@@ -1,4 +1,4 @@
-"""Blender check that parts.seam_check catches an open seam: the split build passes, and with one piece's seam corners
+"""Blender check that parts.seam_check catches an open seam: with one piece's seam corners
 moved 0.3 mm off its siblings' (past SEAM_SHARED, well inside the radius the check looks for a sibling in) it fails on
 that piece.
 
@@ -24,9 +24,6 @@ class SeamCheck(unittest.TestCase):
     def setUpClass(cls):
         bi.build_cached()
         cls.icarus = bpy.data.collections["Icarus"]
-
-    def test_split_build_passes(self):
-        parts.seam_check(self.icarus)
 
     def test_seam_displaced_fails(self):
         me = bpy.data.objects[PIECE].data

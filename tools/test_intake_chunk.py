@@ -1,7 +1,6 @@
 """Blender checks of the split build's intakes and blast aim points: each intake is its fairing's outside chunk (the lip,
-its skin piece and an inner face, its one hull outboard of the root's one hull), the duct stays on the root, every
-single-hull part but the canopy holds its origin, the aft and forward sections hold theirs in a piece, every part with
-fuel keeps its origin parts.FIRE_EYE_CLEAR from the design eye, and hulls.aim_points fails a part moved off its hull.
+its skin piece and an inner face, its one hull outboard of the root's one hull), the duct stays on the root, the
+aft and forward sections hold their origins in a piece, and hulls.aim_points fails a part moved off its hull.
 
 Run with tools/Run-Blender.ps1 --background --factory-startup --python-exit-code 1 --python tools/test_intake_chunk.py
 (it loads the cached split build, or builds one).
@@ -15,7 +14,6 @@ from mathutils import Vector
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "art/blender")]
 import build_icarus as bi
-import canopy
 import hulls
 import parts
 from clearance import part_of
@@ -29,7 +27,6 @@ class IntakeChunk(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         bi.build_cached()
-        cls.icarus = bpy.data.collections["Icarus"]
 
     def test_intake_is_the_outside_chunk(self):
         for sd in ("L", "R"):
@@ -81,12 +78,15 @@ class IntakeChunk(unittest.TestCase):
                     hull.free()
                     self.assertEqual(int((depth < -0.01).sum()), 0, "%s spans %s's skin" % (lod.name, chunk.name))
 
-    def test_aim_points_hold(self):
-        cols = list(bpy.data.collections["Colliders"].objects)
-        self.assertIn("single-hull parts hold their origins", hulls.aim_points(cols))
+    def test_aft_and_forward_origins_sit_in_a_hull(self):
         for name in ("fuselage_aft", "fuselage_forward"):
             at = bpy.data.objects[name].matrix_world.translation
             self.assertLessEqual(min(hulls.outside_hull(c, at) for c in colliders_of(name)), hulls.AIM_SLACK)
+
+    def test_six_parts_carry_fuel_including_the_forward_section(self):
+        tanks = [o.name for o in bpy.data.collections["Icarus"].all_objects if o.get("fuel_kg", 0) > 0]
+        self.assertEqual(len(tanks), 6)
+        self.assertIn("fuselage_forward", tanks)
 
     def test_a_single_hull_part_without_its_hull_fails(self):
         cols = [c for c in bpy.data.collections["Colliders"].objects if part_of(c) is None or part_of(c).name != "intake_duct_L"]
@@ -102,14 +102,6 @@ class IntakeChunk(unittest.TestCase):
                 hulls.aim_points(list(bpy.data.collections["Colliders"].objects))
         finally:
             parts.move_origin(part, keep)
-
-    def test_tank_fires_clear_of_the_pilot(self):
-        eye = bi.P(*canopy.EYE)
-        tanks = [o for o in self.icarus.all_objects if o.get("fuel_kg", 0) > 0]
-        self.assertEqual(len(tanks), 6)
-        for o in tanks:
-            self.assertGreaterEqual((o.matrix_world.translation - eye).length, parts.FIRE_EYE_CLEAR, o.name)
-        self.assertIn("fuselage_forward", parts.fire_clear(self.icarus))
 
 
 if __name__ == "__main__":

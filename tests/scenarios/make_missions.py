@@ -147,16 +147,6 @@ m["aircraft"][0]["savedLoadout"]["Selected"][0]["Key"] = "baanish_icarus_tip_tan
 save(m, "icarus_ignus_1km_fast_tanks", f"the player's Icarus for Primeva airborne over Ignus at 1,000 m MSL (x {IGNUS_X:.0f}, z {IGNUS_Z:.0f}), "
      "heading 090, 410 m/s, full fuel and a full tip tank on each wingtip, for full-stick pulls with the heaviest outer wings; no opponent.")
 
-# Full tip tanks at 3,000 m, 2 km short of the world origin heading east at 300 m/s: a hard turn there stays within a
-# few km of the origin, where float32 world positions resolve to a fraction of a millimetre, so the drawn wing's seams can
-# be read near their true size (at the other missions' 77 km out positions round to 7.8 mm).
-m = template("airborne")
-m["MapKey"] = IGNUS
-icarus(m["aircraft"][0], 1.0, {"x": -2000.0, "y": 3000.0, "z": 0.0}, rotation(90, 0), 300.0)
-m["aircraft"][0]["savedLoadout"]["Selected"][0]["Key"] = "baanish_icarus_tip_tank"
-save(m, "icarus_ignus_origin_tanks", "the player's Icarus for Primeva over Ignus at 3,000 m MSL, 2 km west of the world origin, heading 090, 300 m/s, "
-     "full fuel and a full tip tank on each wingtip, for drawn seams read where float32 positions are finest; no opponent.")
-
 # Eight Icarus inside the 10 km a jet keeps its per-part bodies from the camera (Aircraft.CheckPhysicsLod), for frame time
 # with a full flight: the player's and seven AI wingmen 400 m apart in a line abreast to the north.
 m = template("airborne")
@@ -258,17 +248,14 @@ save(m, "icarus_hyperion_ai", "the player's Icarus 30 km north of the Hyperion a
      "Boscali flies nothing.")
 
 # The Centreline station (hardpoint set 4) loaded, on missions made above or kept beside this script: the 500 kg bomb on
-# Sandrift's runway for the takeoff run, 19 km out for the landing and astern of the Hyperion with the hook for the trap,
-# to see the bomb clear the ground and the deck; and each centreline bomb at height for its release, the GPO-N in the
-# mission that allows nuclear weapons.
+# Sandrift's runway for the takeoff run and 19 km out for the landing, to see the bomb clear the ground; and each
+# centreline bomb at height for its release, the GPO-N in the mission that allows nuclear weapons.
 CENTRELINE = 4
 for name, base, key, what in [
     ("icarus_centreline_runway", "icarus_runway", "bomb_500_single", "parked on Sandrift Airbase's runway (Heartland), full fuel, for fly mode=takeoff"),
     ("icarus_centreline_final_19km", "icarus_sandrift_final_19km", "bomb_500_single", "19 km out on Sandrift Airbase's runway centreline at 1,200 m, 23% fuel, for a straight-in fly mode=land"),
-    ("icarus_centreline_hyperion_final", "icarus_hyperion_final", "bomb_500_single", "15 km astern of the Hyperion carrier (Ignus) with its arrestor hook, 20% fuel, for fly mode=land onto the deck"),
     ("icarus_centreline_bomb", "icarus_ignus_3km_300", "bomb_500_single", "at 3,000 m MSL and 300 m/s over the sea (Ignus), half fuel, for the release"),
     ("icarus_centreline_gpo_n", "icarus_gpo_n", "nuclearBomb1_external", "at 10,000 m in the mission that allows nuclear weapons, for the release"),
-    ("icarus_centreline_gpo_n_strategic", "icarus_gpo_n", "nuclearBomb1_strategic_external", "at 10,000 m in the mission that allows nuclear weapons, for the release"),
 ]:
     m = json.loads((here / f"{base}.mission.json").read_text(encoding="utf-8"))
     if base == "icarus_gpo_n":

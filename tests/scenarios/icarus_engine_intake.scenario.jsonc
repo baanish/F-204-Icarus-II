@@ -3,7 +3,7 @@
 // (act damage). The intake is one of the Turbojet's criticalParts (IcarusAuthor.Engine.cs EngineCriticalParts); below
 // the engine's damageThreshold of 50 HP its condition reaches 0 and Turbojet.KillEngine stops it (Turbojet_OnApplyDamage),
 // so the engine spools down to no thrust. Pass: the intake takes the damage and thrust falls under 1 kN within 30 s,
-// the aircraft still flying.
+// the aircraft still flying and the intake still attached.
 // From the repo root: no-agentic run tests/scenarios/icarus_engine_intake.scenario.jsonc
 {
   "config": { "baanish.icarus": { "Diagnostics": { "StageLogging": true } } },
@@ -25,6 +25,7 @@
     { "act": { "damage": "intake_duct_L", "amount": 0.6 } },
     { "check": { "event": "damage", "since": "hit" }, "within": 5, "label": "the left intake takes the damage" },
     { "check": { "path": "own.engines.0.thrust_n", "lt": 1000 }, "within": 30, "label": "the engine dies with its intake under 50 HP" },
+    { "check": { "not": { "event": "part_detached", "part": "intake_duct_L", "since": "hit" } }, "label": "the intake stayed attached through shutdown" },
     { "check": { "path": "own.alive", "eq": true }, "label": "the aircraft still flying" },
     { "record": { "path": "own.engines.0.rpm_frac" }, "label": "engine rpm after the intake hit" },
   ],
