@@ -18,7 +18,7 @@ Seven mono 48 kHz PCM24 clips cut from one recording of an F110-GE-100 afterburn
 
 ## How each clip was made
 
-[`tools/engine_loops.py`](../../../../../../tools/engine_loops.py) cuts every clip from the video's audio track (48 kHz) with fixed sections, filters and linear gain, and its comments give each setting. Each loop is crossfaded at its seam over 0.5 s.
+[`tools/engine_loops.py`](https://github.com/baanish/F-204-Icarus-II/blob/main/tools/engine_loops.py) cuts every clip from the video's audio track (48 kHz) with fixed sections, filters and linear gain, and its comments give each setting. Each loop is crossfaded at its seam over 0.5 s.
 
 - **Turbine:** the dry hold at 71.5-80.5 s, the steadiest stretch of the recording (the 1,793 Hz fan line moves under 0.7 dB), high-passed at 450 Hz, each frequency's level held steady over 0.4 s so no line swells, its upper mids raised 2 dB, and slowed so the fan line plays at 636 Hz at idle and 1,220 Hz at full rpm under the game's own spool pitch. The cockpit cut rolls off above 1.2 kHz.
 - **Exhaust low:** the dry hold at 225-234.7 s with its engine-order lines removed in the STFT and each frequency held steady over 1.5 s, two leftover lines at 135 and 176 Hz eased 3 dB, its 60-250 Hz raised and its top rolled off.
