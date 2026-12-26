@@ -4,7 +4,7 @@ A modernized F-104 Starfighter for [Nuclear Option](https://store.steampowered.c
 
 ![The Icarus II in PALA Navy on the Hyperion's deck](docs/img/icarus-hero.jpg)
 
-Version 0.6.2 is a prerelease. See the [changelog](CHANGELOG.md) for what changed.
+Version 0.7.0 is a prerelease. See the [changelog](CHANGELOG.md) for what changed.
 
 ## What you get
 
@@ -37,7 +37,7 @@ The mod needs your own copy of the game and uses the game's faction roundels on 
 1. Download `Icarus-v<version>-plugin-only.zip` from the [releases page](https://github.com/baanish/F-204-Icarus-II/releases). It holds the two files that make up the mod, `Icarus.dll`, the plugin, and `icarus_<version>.nobp`, the aircraft bundle, in `BepInEx/plugins/baanish.icarus/`. To build them yourself instead, follow [BUILD.md](BUILD.md).
 2. Close the game.
 3. Extract the ZIP into the game folder, so both files land in `BepInEx/plugins/baanish.icarus/`. They only work as a pair, so always replace both together. Keep only one copy. If a second `icarus_<version>.nobp` sits anywhere under `BepInEx/plugins`, Blueprinter skips the duplicate and the Icarus doesn't load.
-4. Start the game. `BepInEx/LogOutput.log` names the version on load: `F-204 Icarus II 0.6.2 (baanish.icarus)`.
+4. Start the game. `BepInEx/LogOutput.log` names the version on load: `F-204 Icarus II 0.7.0 (baanish.icarus)`.
 
 ### Mod managers
 
@@ -45,7 +45,7 @@ The Icarus is listed in NOMM. Install it from there, with BepInEx 5 and Blueprin
 
 ### Paint your own livery
 
-Download `icarus_livery_kit_0.6.2.zip` from the [releases page](https://github.com/baanish/F-204-Icarus-II/releases). The [livery kit guide](docs/livery-kit/README.md) shows how to paint on the 3D model or a flat template and install the result with the kit's builder.
+Download `icarus_livery_kit_0.7.0.zip` from the [releases page](https://github.com/baanish/F-204-Icarus-II/releases). The [livery kit guide](docs/livery-kit/README.md) shows how to paint on the 3D model or a flat template and install the result with the kit's builder.
 
 ## Flying it
 
@@ -95,7 +95,7 @@ The `[Tuning.*]` sections of a dev build's `BepInEx/config/baanish.icarus.cfg` h
 
 ## Credits
 
-- The texture source records are in [`art/textures/generated/`](art/textures/generated/). The source images and arrays are in [`Icarus-v0.6.2-texture-sources.zip`](https://github.com/baanish/F-204-Icarus-II/releases/download/v0.6.2/Icarus-v0.6.2-texture-sources.zip).
+- The texture source records are in [`art/textures/generated/`](art/textures/generated/). The source images and arrays are in [`Icarus-v0.7.0-texture-sources.zip`](https://github.com/baanish/F-204-Icarus-II/releases/download/v0.7.0/Icarus-v0.7.0-texture-sources.zip).
 - The engine sound comes from a public-domain DVIDS hush-house recording of an F110 engine. The gear sounds are resynthesized from CC0 recordings on Freesound, using [Earshot](https://github.com/Leonxlnx/earshot). [`Audio/CREDITS.md`](unity/Assets/Blueprinter/Mods/icarus/Audio/CREDITS.md) lists every source.
 - The cockpit lettering uses the [Barlow](https://github.com/jpt/barlow) font.
 - The aircraft is authored onto the game's FS-12 Revoker and loads through Blueprinter.
