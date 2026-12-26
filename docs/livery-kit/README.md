@@ -76,11 +76,11 @@ Your picture is only the colour of the paint. The game adds everything else from
 
 ## Install your livery
 
-The game loads a player's livery from a folder in its save data, built by the game developer's own livery project for Unity. These steps use that project with the kit's builder, which labels the livery for the Icarus and makes sure the build writes the catalog the game reads. The build, the folder and the livery list were tried in the game through the builder's command line (below). The Inspector steps run the same code but were not clicked through.
+The game loads a player's livery from a folder in its save data, built by the game developer's own livery project for Unity. These steps use that project with the kit's builder, which labels the livery for the Icarus and makes sure the build writes the catalog the game reads.
 
 You need:
 
-- Unity Hub and the Unity editor version the livery project asks for when you open it (2022.3.62f2 when this was written).
+- Unity Hub and the Unity editor version in the livery project's `ProjectSettings/ProjectVersion.txt` (currently 6000.3.28f1).
 - The livery project: download it from https://github.com/Shockfront-Studios/Nuclear-Option-Mods (**Code > Download ZIP**) and unzip it.
 
 Then:
@@ -110,7 +110,7 @@ To build without opening the editor, run Unity from a command prompt, as one lin
 
 Add `-icarusFaction Primeva` or `-icarusFaction Boscali` for one side only. The command imports your picture at 4096 itself and copies the folder to the skins folder, as **Build** does.
 
-Use the kit's builder, not the project's own Create Livery Builder. That one only knows the game's own aircraft, so its `meta.json` never matches the Icarus. And in a test on a fresh copy of the project, its build wrote no `catalog_1.json`, without which the game cannot load the livery.
+Use the kit's builder, not the project's own Create Livery Builder. That one only knows the game's own aircraft, so its `meta.json` never matches the Icarus.
 
 To give your livery to a friend, zip the folder from step 6. They unzip it into the same `Skins` folder on their PC.
 
