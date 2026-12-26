@@ -181,7 +181,9 @@ sealed class TipTanks : MonoBehaviour
     void ReturnMoved(Weapon weapon)
     {
         Tank? t = tanks.Find(x => x.Weapon == weapon);
-        if (t == null || t.Moved == 0f) return;
+        if (t == null) return;
+        if (aircraft.LocalSim && !weapon.gameObject.activeSelf) t.Attached = false;
+        if (t.Moved == 0f) return;
         ShiftStoreMass(t, t.Moved);
         t.Returned = t.Moved;
         t.Moved = 0f;
