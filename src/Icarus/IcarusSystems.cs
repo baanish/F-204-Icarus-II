@@ -1,5 +1,6 @@
 using System.Linq;
 using HarmonyLib;
+using NuclearOption.PhysicalHUD;
 using UnityEngine;
 
 namespace Icarus;
@@ -14,7 +15,16 @@ static class IcarusSystems
     {
         new("systems", typeof(Aircraft), nameof(Aircraft.SetLocalSim), new[] { typeof(bool) },
             postfix: AccessTools.Method(typeof(IcarusSystems), nameof(AfterSetLocalSim))),
+        new("physical-overspeed", typeof(PhysicalSpeedGauge), nameof(PhysicalSpeedGauge.Initialize), new[] { typeof(Aircraft) },
+            postfix: AccessTools.Method(typeof(IcarusSystems), nameof(AfterSpeedGaugeInitialize))),
     };
+
+    static void AfterSpeedGaugeInitialize(PhysicalSpeedGauge __instance, Aircraft aircraft)
+    {
+        if (aircraft == null || aircraft.definition.jsonKey != IcarusPlugin.JsonKey) return;
+        var legacy = aircraft.GetAircraftParameters().HUDExtras.GetComponentInChildren<SpeedGauge>(true);
+        __instance.OverspeedThreshold = (float)AccessTools.Field(typeof(SpeedGauge), "overspeedThreshold").GetValue(legacy);
+    }
 
     static void AfterSetLocalSim(Aircraft __instance, bool localSim)
     {
