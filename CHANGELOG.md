@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.1
+
+- Other players now see your afterburner stay lit while you burn tip tank fuel. The pilot, host and viewer all need 0.7.1.
+- After you lose a wing, other players see you drop the remaining tip tank.
+- A mission that halves your ammo no longer fires the remaining tip tank.
+- The 3D HUD now warns of overspeed at 850 m/s instead of 580 m/s.
+- Bare Metal tip tanks match the wings in the aircraft menu.
+- If Blueprinter is missing, the startup log now says so.
+
 ## 0.7.0
 
 Built for Nuclear Option 0.35.4.
