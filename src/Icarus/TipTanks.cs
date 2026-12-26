@@ -59,6 +59,8 @@ sealed class TipTanks : MonoBehaviour
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterStartMissile))),
         new("tip-tank-release", typeof(MountedMissile), "RemoveFromHardpoint", Type.EmptyTypes,
             prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeRemoveFromHardpoint))),
+        new("tip-tank-launch", typeof(WeaponStation), nameof(WeaponStation.LaunchMount),
+            prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeLaunchMount))),
         new("tip-tank-flip", typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(Loadout.Mount), typeof(HardpointSet) },
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterSpawnMount))),
         new("tip-tank-hud", typeof(CombatHUD), nameof(CombatHUD.ShowWeaponStation),
@@ -195,6 +197,12 @@ sealed class TipTanks : MonoBehaviour
     {
         if (IcarusPlugin.FeaturesOff.Contains("tip-tank-release") || __instance.attachedUnit == null) return;
         if (__instance.attachedUnit.TryGetComponent<TipTanks>(out var ledger)) ledger.ReturnMoved(__instance);
+    }
+
+    static void BeforeLaunchMount(WeaponStation __instance, Unit owner, ref int ___weaponIndex)
+    {
+        if (owner.LocalSim || ___weaponIndex != 0 || __instance.Weapons.Count != 2 || !IsTank(__instance.WeaponInfo)) return;
+        if (!__instance.Weapons[0].IsAttached()) ___weaponIndex++;
     }
 
     static void ShiftStoreMass(Tank t, float amount)
