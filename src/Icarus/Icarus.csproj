@@ -11,6 +11,7 @@
     <DefineConstants Condition="'$(IcarusDev)' == 'true'">$(DefineConstants);ICARUS_DEV</DefineConstants>
     <Nullable>enable</Nullable>
     <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src/Icarus</PathMap>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
