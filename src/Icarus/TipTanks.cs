@@ -502,6 +502,8 @@ sealed class TipTanks : MonoBehaviour
             if (turned) rack!.RotateAround(store.transform.position, store.transform.forward, 180f);
             Vector3 local = root.InverseTransformPoint(store.transform.position);
             if (local.x > 0f) RailOf(store) = MountedMissile.RailDirection.Right;
+            if (!aircraft.networked)
+                store.gameObject.AddComponent<MountMetallic>().Source = FindWing(IcarusSystems.Parts(aircraft), local.x < 0f ? "L" : "R")?.Skin;
             if (IcarusPlugin.Log.StageEnabled)
                 IcarusPlugin.Log.Stage("tip-tank-flip", $"tip tank {(local.x < 0f ? "L" : "R")} {(turned ? "turned" : "kept")}: at ({local.x:0.000}, {local.y:0.000}, {local.z:0.000}), " +
                     $"up {Vector3.Dot(store.transform.up, root.up):0.000}, forward {Vector3.Dot(store.transform.forward, root.forward):0.000}, rail {RailOf(store)}", everyOccurrence: true);
