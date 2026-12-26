@@ -12,7 +12,7 @@ namespace Icarus;
 /// AI supply repair and stock-mission supply, the iris nozzle driver, the cockpit's live instruments, the tip tanks' fuel, the live tuning knobs and its liveries' Workshop tag.
 /// </summary>
 [BepInPlugin(Guid, "F-204 Icarus II", Version)]
-[BepInDependency("com.nikkorap.blueprinter", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("com.nikkorap.blueprinter")]
 public sealed class IcarusPlugin : BaseUnityPlugin
 {
     public const string Guid = "baanish.icarus";
