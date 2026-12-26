@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using Mirage;
+using Mirage.Serialization;
+using NuclearOption.Networking;
 using NuclearOption.PhysicalHUD;
 using NuclearOption.SavedMission;
 using UnityEngine;
@@ -16,8 +19,8 @@ namespace Icarus;
 /// the wing (MountedMissile.RemoveFromHardpoint), and this gives back what had already moved, so the jet sheds the shell and
 /// the fuel left in it. This follows the MiG-29 mods' external-fuel ledger; the internal cells stay stock.
 ///
-/// The ledger runs where the aircraft is simulated (the owner: the player's own client, the host for AI), as the game's
-/// own fuel burn does. Nothing of it is sent over the network: the tanks' presence and their release are the game's
+/// The ledger runs where the aircraft is simulated (the owner: the player's own client, the host for AI). Other engines
+/// use the owner's fuel check, not their unfed cells. The tanks' presence and their release are the game's
 /// networked store release (Aircraft.CmdLaunchMissile, RpcLaunchMissile), and the falling tank is a networked round.
 /// Other peers' copies show the full store mass until the release, as with any stock store.
 ///
@@ -47,6 +50,12 @@ sealed class TipTanks : MonoBehaviour
 
     internal static readonly PatchTarget[] PatchTargets =
     {
+        new("tip-tank-fuel", typeof(NetworkManagerNuclearOption), "OnServerStarted",
+            postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterServerStarted))),
+        new("tip-tank-fuel", typeof(NetworkManagerNuclearOption), "ClientStarted",
+            postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterClientStarted))),
+        new("tip-tank-fuel", typeof(Aircraft), nameof(Aircraft.UseFuel), new[] { typeof(float) },
+            postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterUseFuel))),
         new("tip-tanks", typeof(Aircraft), nameof(Aircraft.GetFuelLevel), Type.EmptyTypes,
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterGetFuelLevel))),
         new("tip-tanks", typeof(Aircraft), nameof(Aircraft.GetFuelQuantity), Type.EmptyTypes,
@@ -108,6 +117,86 @@ sealed class TipTanks : MonoBehaviour
 
     void Start() => aircraft = GetComponent<Aircraft>();
 
+    readonly struct FuelState
+    {
+        public readonly NetworkIdentity Jet;
+        public readonly bool? HasFuel;
+
+        public FuelState(NetworkIdentity jet, bool? hasFuel) => (Jet, HasFuel) = (jet, hasFuel);
+    }
+
+    static TipTanks()
+    {
+        Writer<FuelState>.Write = (w, state) =>
+        {
+            w.WriteNetworkIdentity(state.Jet);
+            w.WriteNullable(state.HasFuel);
+        };
+        Reader<FuelState>.Read = r => new FuelState(r.ReadNetworkIdentity(), r.ReadNullable<bool>());
+    }
+
+    bool? ownerFuel;
+    bool fuelRequested;
+    readonly HashSet<INetworkPlayer> informed = new();
+
+    static void AfterServerStarted(NetworkManagerNuclearOption __instance)
+    {
+        __instance.Server.MessageHandler.RegisterHandler<FuelState>((sender, state) =>
+        {
+            if (!state.HasFuel.HasValue || state.Jet == null || state.Jet.Owner != sender || !state.Jet.TryGetComponent<TipTanks>(out var ledger)
+                || !ledger.fuelRequested || ledger.aircraft.LocalSim || ledger.ownerFuel == state.HasFuel) return;
+            ledger.ownerFuel = state.HasFuel;
+            ledger.informed.Clear();
+        }, false);
+    }
+
+    static void AfterClientStarted(NetworkManagerNuclearOption __instance)
+    {
+        __instance.Client.MessageHandler.RegisterHandler<FuelState>((_, state) =>
+        {
+            if (state.Jet == null || !state.Jet.TryGetComponent<TipTanks>(out var ledger)) return;
+            if (!state.HasFuel.HasValue) ledger.fuelRequested = state.Jet.HasAuthority;
+            else if (!state.Jet.HasAuthority) ledger.ownerFuel = state.HasFuel;
+        }, false);
+    }
+
+    static void AfterUseFuel(Aircraft __instance, ref bool __result)
+    {
+        if (!__instance.TryGetComponent<TipTanks>(out var ledger)) return;
+        if (!__instance.LocalSim)
+        {
+            __result = ledger.ownerFuel ?? __result;
+            return;
+        }
+
+        if (ledger.ownerFuel == __result || (ledger.tanks.Count == 0 && !ledger.ownerFuel.HasValue)) return;
+        if (!__instance.IsServer)
+        {
+            if (!ledger.fuelRequested || !__instance.HasAuthority) return;
+            __instance.Client.Player.Send(new FuelState(__instance.Identity, __result));
+        }
+        ledger.ownerFuel = __result;
+        ledger.informed.Clear();
+    }
+
+    void ShareFuel()
+    {
+        if (!aircraft.IsServer || (tanks.Count == 0 && !ownerFuel.HasValue) || IcarusPlugin.FeaturesOff.Contains("tip-tank-fuel")) return;
+        NetworkIdentity jet = aircraft.Identity;
+        if (!aircraft.LocalSim && !fuelRequested && jet.Owner != null && jet.observers.Contains(jet.Owner))
+        {
+            fuelRequested = true;
+            jet.Owner.Send(new FuelState(jet, null));
+        }
+        if (ownerFuel is not bool hasFuel) return;
+        informed.IntersectWith(jet.observers);
+        foreach (INetworkPlayer observer in jet.observers)
+        {
+            if (!observer.IsHost && observer != jet.Owner && informed.Add(observer))
+                observer.Send(new FuelState(jet, hasFuel));
+        }
+    }
+
     static bool IsTank(WeaponInfo? info)
     {
         if (info == null) return false;
@@ -143,6 +232,7 @@ sealed class TipTanks : MonoBehaviour
             }
         }
 
+        ShareFuel();
         Dress();
         if (!IcarusPlugin.Log.StageEnabled || Time.time < nextPose) return;
         nextPose = Time.time + ReportS;
