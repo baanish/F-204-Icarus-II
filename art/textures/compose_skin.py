@@ -22,6 +22,7 @@ from damage import compose_damage
 
 sys.path.insert(0, str(ROOT / 'art/blender'))
 import atlas_guard  # noqa: E402
+import nozzle_finish  # noqa: E402
 
 REGIONS = {'nw': (0, 0), 'ne': (896, 0), 'sw': (0, 896), 'se': (896, 896)}
 STRUCTURE = ROOT / '.cache/review/wave2/p9b-round2/structure.json'
@@ -74,13 +75,26 @@ def paint_finish(pos, normal, part, names, fields, residual, bare):
     return tint, gloss
 
 
-def temper_colour(colour, pos, bare, structure):
-    """Straw oxide fades to blue steel on the hot ring and petals."""
-    hot = bare > 0
-    distance = pos[..., 1][hot] + structure['S0'] - BARE_AFT_JOINT_S
+def temper_colour(colour, pos, bare, structure, fields, exhaust):
+    """Heat tint on the final metre of bare tail skin, between the butt joint and the nozzle."""
+    hot = (bare > 0) & ~exhaust
+    x, y, z = pos[hot].T
+    distance = y + structure['S0'] - BARE_AFT_JOINT_S
     blue = smoothstep((distance - .55) / .55)
     shift = np.array([.29, .06, -.24]) + blue[:, None] * np.array([-.44, -.21, .29])
     colour[hot] *= 1 + WEAR * bare[hot, None] * shift
+    angle = np.arctan2(z - .37, x)
+    rng = np.random.default_rng(1402)
+    brush = nozzle_finish.grain(rng, 2.56 * angle / np.pi, distance)
+    mottling = nozzle_finish.grain(rng, .256 * angle / np.pi, distance * .31)
+    sheet = np.sin(fields['panel'][hot] * 2.4 + 1)
+    edge = np.exp(-fields['seam_distance'][hot] / .025)
+    heat = .18 * sheet + .30 * mottling + .10 * brush - .14 * edge
+    bronze = smoothstep(.55 + heat)
+    oxide = [101, 108, 134] + bronze[:, None] * [78, 30, -39]
+    oxide *= (1 + .13 * brush + .07 * mottling - .09 * edge)[:, None]
+    strength = smoothstep(distance) * (.78 + .10 * heat)
+    colour[hot] += strength[:, None] * (oxide / 255 - colour[hot])
 
 
 def compose(part_manifest=None):
@@ -126,6 +140,7 @@ def compose(part_manifest=None):
     seam, fastener, height = intact_relief(fields, density)
     relief = np.maximum(seam, fastener)
     cavity = np.clip(1 - .18 * seam - .22 * fastener, .55, 1).astype(np.float32)
+    exhaust, alloy, polish = nozzle_finish.finish(extended_pos, extended_part, names, height, cavity)
     save_map(EXPORT / 'Icarus_skin_n.png', tangent_normal(height, used), used)
     with np.load(OUT / 'ao_maps.npz') as baked:
         baked_ao = upsample(despeckle(baked['combined'], paint_used), paint_used).astype(np.float32)
@@ -138,6 +153,7 @@ def compose(part_manifest=None):
     metallic = np.zeros((*part.shape, 4), np.float32)
     metallic[..., 0] = bare
     metallic[..., 3] = .4 + .2 * bare + gloss - .12 * seam - .05 * fastener
+    metallic[exhaust, 3] = polish
     save_map(EXPORT / 'Icarus_skin_m.png', metallic, used)
     np.savez_compressed(OUT / 'surface_fields.npz', height=height.astype(np.float32), cavity=cavity.astype(np.float32),
                         groove=fields['seam'], seam=seam, fastener=fastener, relief=relief.astype(np.float32),
@@ -194,7 +210,8 @@ def compose(part_manifest=None):
         colour[detail] = np.where(dark, base - .43 * tone, base * (1 + tone))
         if not metal:
             colour *= (1 + tint[..., None])
-        temper_colour(colour, pos, bare, structure)
+        temper_colour(colour, pos, bare, structure, fields, exhaust)
+        colour[exhaust] = alloy
         paint_coverage = None
         if metal:
             _, glare = painted_parts(pos, normal, part, names)
@@ -349,7 +366,8 @@ def measure():
     gate_inputs = [ROOT / 'art/export-manifest.json', OUT / 'geometry_maps.npz', OUT / 'atlas_geometry.npz',
                    OUT / 'ao_maps.npz', STRUCTURE]
     gate_inputs += sorted((ROOT / 'art/textures').glob('*.py')) + sorted((ROOT / 'art/textures/liveries').glob('*.json'))
-    gate_inputs += sorted(SOURCE.glob('*')) + [ROOT / 'art/blender/bake_skin.py', ROOT / 'art/blender/skin_review.py']
+    gate_inputs += sorted(SOURCE.glob('*')) + [ROOT / 'art/blender/bake_skin.py', ROOT / 'art/blender/skin_review.py',
+                                               ROOT / 'art/blender/nozzle_trim.py']
     gate_inputs += sorted((ROOT / 'art/textures/fonts').glob('*'))
     if composition.get('full_inputs'):
         for input_path, expected_hash in composition['full_inputs'].items():

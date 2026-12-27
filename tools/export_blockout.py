@@ -31,6 +31,7 @@ from scrub_fbx import scrub_file
 import build_icarus
 import canopy
 import gun_pod
+import nozzle_trim
 import stations
 import tail_hook
 import tip_tanks
@@ -203,6 +204,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     remove_previous(out)
     report = {}
+    nozzle = bpy.data.materials.get("Icarus_Nozzle") or bpy.data.materials.new("Icarus_Nozzle")
     for name, obj in sorted(by_name.items()):
         pivot, rotation, _ = obj.matrix_world.decompose()
         props = {k: json_value(obj[k]) for k in obj.keys() if not k.startswith("_")}
@@ -217,6 +219,8 @@ def main():
         # A part the skeleton is drawn in place of (skeleton.REPLACED) has no faces left: its FBX carries only its
         # colliders, and a folded one with none of those exports nothing, a node like an empty.
         render = evaluated_mesh(obj, name)
+        if name.startswith("nozzle"):
+            nozzle_trim.project(name, render, nozzle)
         drawn = len(render.polygons) > 0
         if not drawn:
             bpy.data.meshes.remove(render)
@@ -235,6 +239,8 @@ def main():
             if len(lods[name]) != 1:
                 raise ValueError(f"{name}: expected one LOD1 hull")
             lod = evaluated_mesh(lods[name][0], f"{name}_lod1")
+            if name == "nozzle":
+                nozzle_trim.project("nozzle_lod1", lod, nozzle)
             meshes.append((lod.name, lod))
         if not meshes:
             continue

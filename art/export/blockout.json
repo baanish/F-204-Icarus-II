@@ -7763,7 +7763,7 @@
      0.15
     ]
    ],
-   "sha256": "1b50444142992555717ea47765ba90fe6f6874b73cf9ae0d2f2dbb9338b9edf6",
+   "sha256": "ccd3eaca4925b921ce54de9a450b11a35603b9f7c8944b5d84c9d8aee2ab0e0b",
    "drawn": true,
    "colliders": [],
    "lod1": {
@@ -7788,7 +7788,7 @@
      736
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      1776
     ],
     [
@@ -7846,7 +7846,7 @@
      0.008
     ]
    ],
-   "sha256": "fef7cdb5471938654588ac704568f7dcccfc5919a630d7a5258bbee4cac08a63",
+   "sha256": "3950761f78111fc12649d0709d5450fc300b2e2766125164c40e98b712bdc586",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -7865,7 +7865,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -7919,7 +7919,7 @@
      0.008
     ]
    ],
-   "sha256": "0c08ab14e2bb699140b3038ffeec8036ad993f61b16822103934bb0dca83d43c",
+   "sha256": "416ba38a4659af1db136fbfdb0de74f4a09679a3bd5d2c4f0c1148793a2265bc",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -7938,7 +7938,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -7992,7 +7992,7 @@
      0.008
     ]
    ],
-   "sha256": "b6f0f8648a8548950b14e1ab5486e02105f7afdffa966baa0c6333c4dcdd973a",
+   "sha256": "96cc0428108bf38a8ec7de9cc45616661d245e78e5c24300dff10e654a6aa75e",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8011,7 +8011,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8065,7 +8065,7 @@
      0.008
     ]
    ],
-   "sha256": "af114d105ab0c07e23237c409288209433850c6990a690475d85487e370023f9",
+   "sha256": "a108381f0a243da994c077aeb694b9b671ec6d92195a925794055ab26653c8a1",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8084,7 +8084,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8138,7 +8138,7 @@
      0.008
     ]
    ],
-   "sha256": "69a433a31d036fde1fa7f22a91e4c103fcf3db172e83b70391ae995ff87fb90e",
+   "sha256": "dee2323fd3dcf3218534d20579913d774e1fd83fbf09c4e424ecace19d808880",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8157,7 +8157,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8211,7 +8211,7 @@
      0.008
     ]
    ],
-   "sha256": "f91491d185a4507257b4357c358a46aa30ab7ad1efe8689733fc0cc0af7d4afa",
+   "sha256": "ca5a606ca82a709fc9baa7e03f22a66264f1341032d86f5822511d6bffcaac6e",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8230,7 +8230,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8284,7 +8284,7 @@
      0.008
     ]
    ],
-   "sha256": "c53be90fd2cb75ab151f9cb13076b25aa3cb000e30fa87def7a78397f8a06016",
+   "sha256": "1a83d7fe79ca0b6b49d8c27f35a5a851e7d35093b40a7cf0dfe606cd9272e128",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8303,7 +8303,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8357,7 +8357,7 @@
      0.008
     ]
    ],
-   "sha256": "b761cdb2d57661c3ce101d5b8f8869a630fb6d8cd09bd40bef3b3e86784f1b24",
+   "sha256": "555ee4fe91f8fa73991b869f63391253a259113f18619f7bc5e65d37718d442f",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8376,7 +8376,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8430,7 +8430,7 @@
      0.008
     ]
    ],
-   "sha256": "c76410076ceadad0f4a2671ade89b3a7e34bbae8aa44a29a096ccbec656139d9",
+   "sha256": "f5c6b88a2535123a1b59726bd4352c19f79a191d95972756c61d849b733cc7d4",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8449,7 +8449,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8503,7 +8503,7 @@
      0.008
     ]
    ],
-   "sha256": "fff3195bc056cb2b2182d9df891142e486e98d324221c16307d374612e710337",
+   "sha256": "97e20faa78ef318e183ec4b7d570555cb018e5eae5107b2614c9bf1aa9323074",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8522,7 +8522,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8576,7 +8576,7 @@
      0.008
     ]
    ],
-   "sha256": "dd7017bf48c2701a1e8fd707fc8eb534b02f8a29d9e51ba4746a304b8207cc2d",
+   "sha256": "10f18f75e79831d73aa257507e2c858aadd8f9e7c075041792d7e72ebd96e196",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8595,7 +8595,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8649,7 +8649,7 @@
      0.008
     ]
    ],
-   "sha256": "cfc73a82e37a0bef76462ee1e2940ed388549288d2d258ae1ff634362596ffcf",
+   "sha256": "d0eb0bdf978a37effd00ec7d09d4bc90ca52fe91e5d94d0adc32fa80791952de",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8668,7 +8668,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8722,7 +8722,7 @@
      0.008
     ]
    ],
-   "sha256": "7615a79f63dce94d784af04124671affa1055e9d3896461e2ead92b748f6a455",
+   "sha256": "bd8c3511c181851604b37c22d8004a4ed7c412a7262e4d83bc5d565217770105",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8741,7 +8741,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8795,7 +8795,7 @@
      0.008
     ]
    ],
-   "sha256": "b482a1feea5dc5eb0cc88f56ce44f09e027e22194e937e07bfc06340f4facffd",
+   "sha256": "b49e56db879f98f675cd31308f19e7cb581b749a63888fdfe41e45db2a6220f5",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8814,7 +8814,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8868,7 +8868,7 @@
      0.008
     ]
    ],
-   "sha256": "2ac32f0377853ca42ced96a035aac64a1f9879c4dce54b3ece6ca9639369c1b8",
+   "sha256": "e3b50e87eeafecb89743845dca5522a5751f30a5e3feb79335d3cebca7a02651",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8887,7 +8887,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -8941,7 +8941,7 @@
      0.008
     ]
    ],
-   "sha256": "2b80eade0739ba5510702fdea67ca85aa7e57a56e5ebfe5efebe67b921e3e473",
+   "sha256": "f6b541affb1319a42c6331bd8e73d6b890c5a41446dc84d09648cd5584e92d28",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -8960,7 +8960,7 @@
    "tris": 12,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -9054,7 +9054,7 @@
      -0.0
     ]
    ],
-   "sha256": "5ecbc53ce864d0ff9cd4f566b3800462dad472ea9609c174f95aee48b4b306a4",
+   "sha256": "9b5d9838bef810dc851c7c22bbcf38155aa7d2626c98262c509c71ad0393dad6",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -9077,7 +9077,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -9171,7 +9171,7 @@
      -0.0
     ]
    ],
-   "sha256": "9b870abcdbb5f0cb19e773993c0525fc04c7a53b09333ca6b104f43f8433f02a",
+   "sha256": "b0881e9ca6dabe9cbcd2b7bac3c49d98ef044ca1bcdd604a9c7d8f00cf1d1acf",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -9194,7 +9194,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -9288,7 +9288,7 @@
      -0.0
     ]
    ],
-   "sha256": "d56766fb2bc13a92ccfce23dcedc21a191920fab3dff967f76c61be6ac534428",
+   "sha256": "db0c404c55c229373e8600976ea1bbcac9acb0a06d0d0ec20d8e65003db411a2",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -9311,7 +9311,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -9405,7 +9405,7 @@
      -0.0
     ]
    ],
-   "sha256": "6fcbfeedb9afb14ae8df51efe0e5f979bfda23f129ff5a358038f1fc6aa53525",
+   "sha256": "dd28486efe5c9df0e958d52e18374deb2838d351569dec196e793676ff3f6b23",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -9428,7 +9428,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -9522,7 +9522,7 @@
      -0.0
     ]
    ],
-   "sha256": "2fc1f1afede6b9ee2aaed56ec88629dba2bfc1b85a6ee21c06295c81bb2d914e",
+   "sha256": "408b3717de2a75765bcd35af14c4b284c1ffe86ae8b8ddbb4686ab2a73b179f0",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -9545,7 +9545,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -9639,7 +9639,7 @@
      -0.0
     ]
    ],
-   "sha256": "0d9bcd3c09fe63c7c8cc35dcd5b4e54777a312a7c58acb67883a82127eafe68f",
+   "sha256": "a24d73c52c5ba00894b91019ca97916cb7403ae241fe763c0c46bb81107c3bb0",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -9662,7 +9662,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -9756,7 +9756,7 @@
      -0.0
     ]
    ],
-   "sha256": "62cff7e82cdd1b91c597075ca5ad7b84cf617ecf07f5444b24d6b5873d33056b",
+   "sha256": "e3c87b4e96c77b93aebe977659d635ad664f3ecbee7d0033f4360609bbcff4a1",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -9779,7 +9779,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -9873,7 +9873,7 @@
      -0.0
     ]
    ],
-   "sha256": "e4d1521f2e8d8696d2d179e94a43cdd170a05e044dc820ed4578a2c4ff37fb05",
+   "sha256": "83d7000ca0f67df477506d5e53548d2a0779f05b7d8181c7190a2884f2d9d642",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -9896,7 +9896,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -9990,7 +9990,7 @@
      -0.0
     ]
    ],
-   "sha256": "565b369a792f26c007f46f6da0304368db82a2d0fc4664588732e2513ad6d037",
+   "sha256": "8e0e6933399cd61836420771508d33f59eabcf6d2a4f52240147dde5403d50be",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10013,7 +10013,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -10107,7 +10107,7 @@
      -0.0
     ]
    ],
-   "sha256": "ceb055b60a44769f5d85e92af30a0af517bd33ebe81199e98a58dbbf24f1b7aa",
+   "sha256": "168dd2c42a896b3b978b0585c790b6c5f865c02d519f913580107f4427bd1b19",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10130,7 +10130,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -10224,7 +10224,7 @@
      -0.0
     ]
    ],
-   "sha256": "9502aafba0e3c33f1f5d111cea9eba40bc2a160ff509f385a0f01407823dfde9",
+   "sha256": "81b98cc6846a848d88c638f29cf5a144c313dea39b5153fd2a83be5cf915ac38",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10247,7 +10247,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -10341,7 +10341,7 @@
      -0.0
     ]
    ],
-   "sha256": "22b57ae2b2a1baa7e9414a64e6d697bdab5e59be5d6ad994aa26487c80b3f6ab",
+   "sha256": "80629aa45ccbffb0237f7950092263455665ede236eb1455b6b11e8c38a77148",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10364,7 +10364,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -10458,7 +10458,7 @@
      -0.0
     ]
    ],
-   "sha256": "3e3f067cd115d98f473e92d621aee1e099ea027d13cb6fdfaae0c69de10431da",
+   "sha256": "b8f86f07b985df0b9408217816af242995872447ee060abe487037c328a776dd",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10481,7 +10481,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -10575,7 +10575,7 @@
      -0.0
     ]
    ],
-   "sha256": "14de053d7e905f60de4231d1413ff1c86290f002d62ed6512b8d3ad94a92c267",
+   "sha256": "cf3aa98dece25697106218aa38a4989cce08bb8823a71d50914cdf7439e8d31e",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10598,7 +10598,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -10692,7 +10692,7 @@
      -0.0
     ]
    ],
-   "sha256": "0890a145757a6759b4cfcfd51c785fac919cccb92eda8af541b7092a4334c0cf",
+   "sha256": "decbb55e38bacd91e726d126e7245aa55a55b68856bb9502b94d83bd44992b14",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10715,7 +10715,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -10809,7 +10809,7 @@
      -0.0
     ]
    ],
-   "sha256": "3e9dcefe397be50e7d68ee3241057da5c65e2cd394c42287a6f46895204be899",
+   "sha256": "ac4c6715a7978d6ec95bf4b19a806a275807130b598ab6be2d07e6db1c175980",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10832,7 +10832,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      84
     ]
    ],
@@ -10888,7 +10888,7 @@
      0.007
     ]
    ],
-   "sha256": "ffb6711a03dec91be8794710a45c003153f7ddf88c6645603a703f313a5f3597",
+   "sha256": "601fac323f6a065989c5159ff8cd2d2a3a72a167e93e1c5b2acf42487e00be5f",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10907,7 +10907,7 @@
    "tris": 52,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      52
     ]
    ],
@@ -10961,7 +10961,7 @@
      0.007
     ]
    ],
-   "sha256": "77660ae034a412e9e96cb47afe989447f0de0eb9fe5cd1c36a985268157e0f7f",
+   "sha256": "c6a0ed4790251e21fcf6faeb77bfc72b70629353271b409eb3d97261ce8a4d44",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -10980,7 +10980,7 @@
    "tris": 24,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      24
     ]
    ],
@@ -11036,7 +11036,7 @@
      0.007
     ]
    ],
-   "sha256": "012b872160de4d5157f7af1e2144aefafbf03a19bada7543a71e057f75e35168",
+   "sha256": "5f05dbdaa9a0e4482693e45ed562e4288b6aad21a8874effc59c0ef4c4aa2e36",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11055,7 +11055,7 @@
    "tris": 52,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      52
     ]
    ],
@@ -11109,7 +11109,7 @@
      0.007
     ]
    ],
-   "sha256": "af63411bcf27cb43aecf09fd42684023ae4b97b2e50a29fb422e20ab57b409aa",
+   "sha256": "692288d60e728d7dbae2f507af29c9cfe0f0a5c81e5c960e11ad7280375d28bf",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11128,7 +11128,7 @@
    "tris": 24,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      24
     ]
    ],
@@ -11184,7 +11184,7 @@
      0.007
     ]
    ],
-   "sha256": "0358d38907d4a141c6d544bb167f7b907172b6883e41349b0da55527d352a530",
+   "sha256": "743d720281d2a6ab0093091371bc4b090d834a23aeeadadad22211e185aa2843",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11203,7 +11203,7 @@
    "tris": 52,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      52
     ]
    ],
@@ -11257,7 +11257,7 @@
      0.007
     ]
    ],
-   "sha256": "c068880a8e8727e8b8304156d167a7920413cd5ece32ca4882790602e1144d92",
+   "sha256": "b18bee48d9ec17bbdc5ee9dfd913f9391c6cafe1298aade8b28886515d4eeae5",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11276,7 +11276,7 @@
    "tris": 24,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      24
     ]
    ],
@@ -11332,7 +11332,7 @@
      0.007
     ]
    ],
-   "sha256": "77055dafec0f0587f87ba09bcf9e4aaf49fcb3b616938cae01feae2e22e11eeb",
+   "sha256": "5da2cd4d009067c5feae02aa166bc1d40de66cab21cde7612eb05c37d89fe4ff",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11351,7 +11351,7 @@
    "tris": 52,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      52
     ]
    ],
@@ -11405,7 +11405,7 @@
      0.007
     ]
    ],
-   "sha256": "4052ca71002d0ea7c2dcbc9941fb8767a00a251d50beefe5a847c819638cef92",
+   "sha256": "8fcf8a995dfebf14aff1624ce4621dba150605b2df5f51d08e3f5173af7b52b0",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11424,7 +11424,7 @@
    "tris": 24,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      24
     ]
    ],
@@ -11480,7 +11480,7 @@
      0.007
     ]
    ],
-   "sha256": "a88221e4e206c6f376ef391249a7a22d30567e0b8b4d8ff232f9efbb3a636166",
+   "sha256": "ff5133a640c2b374b5de042ba62021691078cc0415a3cfcae4f954c3dfedf801",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11499,7 +11499,7 @@
    "tris": 52,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      52
     ]
    ],
@@ -11553,7 +11553,7 @@
      0.007
     ]
    ],
-   "sha256": "489e976703406fbe18b3670dd4dc6c5ac5834c8816ebe7b76b3d42a2be704055",
+   "sha256": "adf980c126a88722817650c7966461545b93259e9d95bfc0021b061b9102f1a0",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11572,7 +11572,7 @@
    "tris": 24,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      24
     ]
    ],
@@ -11628,7 +11628,7 @@
      0.007
     ]
    ],
-   "sha256": "a637eabb4326bfe2c73d0f2408fc00b62d5048f8bbfc989f15834266c688bb0b",
+   "sha256": "e9e18a8389149bdc29cf1baa33e5ac9401293dc5f709ea4f2ca372340ea884fc",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11647,7 +11647,7 @@
    "tris": 52,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      52
     ]
    ],
@@ -11701,7 +11701,7 @@
      0.007
     ]
    ],
-   "sha256": "a24bcfcf7b0b9e66963c3fdd4632801121cb68082ee02b7fe780326e15745486",
+   "sha256": "88fc31bc0c051be3dfbef33fc8c7465ea20fd99708b073b5928fc62a8e82c4fe",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11720,7 +11720,7 @@
    "tris": 24,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      24
     ]
    ],
@@ -11776,7 +11776,7 @@
      0.007
     ]
    ],
-   "sha256": "68a0e1b0a4c5a0fbd7a30c4a6f25e710266624566b94562333d82a85490660ba",
+   "sha256": "ba41c0528e78a6ea3d032a797165cd230f20df47b52a8981027beb125dc4ed5d",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11795,7 +11795,7 @@
    "tris": 52,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      52
     ]
    ],
@@ -11849,7 +11849,7 @@
      0.007
     ]
    ],
-   "sha256": "c2381763f6f0282c0704339919461909594fb6c88fb8be53c2cdff10d7d96124",
+   "sha256": "0b2ce2ceaaf9856ce417e22f808f6c088ccefdd1234e9236ff3e36ba2540fc1d",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11868,7 +11868,7 @@
    "tris": 24,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      24
     ]
    ],
@@ -11924,7 +11924,7 @@
      0.007
     ]
    ],
-   "sha256": "e48e0c8af52cabe10c58882c62dd894eb9c900aea07cd8e867fdb55cb6a68851",
+   "sha256": "1d1d6c5c3e3ac55e7f7f9d45cd90fc1ce944d052ab4d6e2dcb24b70d4f20b4f1",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -11943,7 +11943,7 @@
    "tris": 52,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      52
     ]
    ],
@@ -11997,7 +11997,7 @@
      0.007
     ]
    ],
-   "sha256": "7d4ea472aa36f0363e5c596d622ffd07bfc283e99c9e99a0a0baee0e35c2d7ea",
+   "sha256": "94f9e229ffe53b3af891bcaf77bdddb02bf4c290b4e68ce835bd7a1c1ff05108",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -12016,7 +12016,7 @@
    "tris": 24,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      24
     ]
    ],
@@ -12110,7 +12110,7 @@
      -0.0
     ]
    ],
-   "sha256": "fd4984753e24cd21323808f27c5e7f17e0ea6c5b4de3bbb2666b501b69c8066d",
+   "sha256": "1662d22ed84489dfdb0e6690c48c246782691e2fd540e140af81b484a360de74",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -12133,7 +12133,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -12227,7 +12227,7 @@
      -0.0
     ]
    ],
-   "sha256": "9ef883ae0a00dc1a02cfa8afecea6ceb5b5683d05229128aba26f4e53147b4dd",
+   "sha256": "c9ee1598b4fa922b7c8d58beab5371694d6717326bb4aa291045a04662ebd7ae",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -12250,7 +12250,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -12344,7 +12344,7 @@
      -0.0
     ]
    ],
-   "sha256": "7414dc1a56a13d23103322286399fab45469ec69c683b90f9ff17e1c0299806c",
+   "sha256": "5f25e497f1a7e4928aa16b0e64064cb261e892d7240ed33b583ad3e1babaa62c",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -12367,7 +12367,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -12461,7 +12461,7 @@
      -0.0
     ]
    ],
-   "sha256": "0587c1a2cc1e32080125b57396412afb4d34d45bee30277a9166120674507724",
+   "sha256": "030fd7a964fa0246b957f5d15603c737931c700f2608ac54b50f83dc2b55f982",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -12484,7 +12484,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -12578,7 +12578,7 @@
      -0.0
     ]
    ],
-   "sha256": "f1c99dfeb384c4f5b91bf1c04f442bdf4ee44f392af81c1972199a07c89e05f4",
+   "sha256": "4608df497832cfc0159518884e4a201941e95890f65658a3d4d674ba96da1469",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -12601,7 +12601,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -12695,7 +12695,7 @@
      -0.0
     ]
    ],
-   "sha256": "998a5eb4448cc3ae26b0c71991eb07360b5c183207d5f8bb942034e21aba828b",
+   "sha256": "d64a6aa4f13a58fadb14e2597f7ebea0edcaa9d1040c39d13b17aa6ec37705c1",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -12718,7 +12718,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -12812,7 +12812,7 @@
      -0.0
     ]
    ],
-   "sha256": "dc01dc2390723020e679d81f333f8d0ec1aba94169c171b06d71fa922087bd6c",
+   "sha256": "d92d14756e8ee1cb8ecb285e5f1156748fa383c70c121e9dcdfa144c79cd1b04",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -12835,7 +12835,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -12929,7 +12929,7 @@
      -0.0
     ]
    ],
-   "sha256": "0c81fab864942f37b13a6908eb74a1562102216015c5e0f676f782938b870c0d",
+   "sha256": "c096ac646257adf8f3d5f5b021db22add1e70e57e1c93fe89353aea45dbc2d3f",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -12952,7 +12952,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -13046,7 +13046,7 @@
      -0.0
     ]
    ],
-   "sha256": "20969aee72eb18771a1a75daba583e031699cc820732c73b2462e45258d7e398",
+   "sha256": "9c21f0bcf39ddb1e557de67ddf8996f28d424641c4c85ca86a3cc8279abb1a6e",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -13069,7 +13069,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -13163,7 +13163,7 @@
      -0.0
     ]
    ],
-   "sha256": "8fc663bea9168a0d17e095a0a99327b666c6405b7d73329cc07f9863ca96ddf0",
+   "sha256": "7d67b22f2e0aeade2a995ca5d7969d283c802f12f981975e97cbeaeecba8a5c2",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -13186,7 +13186,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -13280,7 +13280,7 @@
      -0.0
     ]
    ],
-   "sha256": "70910b4e7e7ed78c59de342c242b1fb30e090dcae1803c71e328184fb0598d9f",
+   "sha256": "6f491ea3a01ebb6b999d77c27f51b1909bac5d42eb4a3633dc160520449670d9",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -13303,7 +13303,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -13397,7 +13397,7 @@
      -0.0
     ]
    ],
-   "sha256": "4a57ece110d42003c1516b2f06268c3d16f96a679303c87fe9eeeebe2eab23c3",
+   "sha256": "da0d5763b42ed68ce25b4d567bc65f98a116f4fa27c75d474da835e04a08027f",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -13420,7 +13420,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -13514,7 +13514,7 @@
      -0.0
     ]
    ],
-   "sha256": "2decfd40d401c7b73c4eb916af05e014c37ae4a10bb0a1d565e9021c0ec00d21",
+   "sha256": "7a5c03e939607c1f3501721bcc5fdf5a2669389a6285941da7f6284568b6e326",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -13537,7 +13537,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -13631,7 +13631,7 @@
      -0.0
     ]
    ],
-   "sha256": "3520d21a801b22fe7cb344079399b308835fbe7b7da3f05a589049f1642020da",
+   "sha256": "56beb5c6b097e523a37acf12f1994fe0806d1d4050e06108e21162cd7b0a8b27",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -13654,7 +13654,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -13748,7 +13748,7 @@
      -0.0
     ]
    ],
-   "sha256": "af137bc695edb9cde5e7fb21b0afc30fd64ca2e6c43b82095184e705fae4b0b4",
+   "sha256": "237a9953fa85837e479deae27ef9ed061ec5b0ab13f81f3f5a6e8b153831e8d2",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -13771,7 +13771,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -13865,7 +13865,7 @@
      -0.0
     ]
    ],
-   "sha256": "b4e9960444f9d19b662a3ae953cafbf0f7c9d35df1485a01163b60abfee03b96",
+   "sha256": "407b219a89e39d2f3e322d9d5e8729030843ce59c6febe5e32571d732123a119",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -13888,7 +13888,7 @@
      28
     ],
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      12
     ]
    ],
@@ -13942,7 +13942,7 @@
      0.01
     ]
    ],
-   "sha256": "0ed96068c81bf441ed04c39a528ac9b5e44f3d28c62a164349328adcf3264315",
+   "sha256": "f7106d39377d1c50bcb0ef040b92e3499ff36eadd780e6ca977d304624fa4ffc",
    "drawn": true,
    "colliders": [],
    "lod1": null,
@@ -13961,7 +13961,7 @@
    "tris": 608,
    "materials": [
     [
-     "jet_mechanical",
+     "Icarus_Nozzle",
      608
     ]
    ],

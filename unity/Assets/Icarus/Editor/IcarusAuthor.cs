@@ -193,7 +193,7 @@ namespace Icarus.Editor
                     File.WriteAllBytes(target, bytes);
                     AssetDatabase.ImportAsset(target, ImportAssetOptions.ForceSynchronousImport);
                 }
-                var modelRemaps = remaps.Where(s => s.Key != NavFairingSlot || part.Materials.Contains(s.Key))
+                var modelRemaps = remaps.Where(s => (s.Key != NavFairingSlot && s.Key != "Icarus_Nozzle") || part.Materials.Contains(s.Key))
                     .ToDictionary(s => s.Key, s => s.Value);
                 ConfigureModelImporter(target, modelRemaps);
 

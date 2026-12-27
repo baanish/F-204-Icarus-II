@@ -21,7 +21,6 @@ namespace Icarus.Editor
             ("Icarus_Duct", new Color32(13, 13, 13, 255), 0f, 0.2f),
             ("Icarus_FuelCell", new Color32(89, 77, 53, 255), 0f, 0.15f),
             ("Icarus_WellDetail", new Color32(52, 54, 58, 255), 0.5f, 0.35f),
-            ("Icarus_Nozzle", new Color32(137, 128, 123, 255), 0.9f, 0.65f),
             ("Icarus_Petal", new Color32(180, 175, 170, 255), 0.85f, 0.7f),
             ("Icarus_Seal", new Color32(143, 140, 137, 255), 0.85f, 0.6f),
             ("Icarus_Int_Fuel", new Color32(238, 196, 97, 255), 0f, 0.4f),
@@ -65,6 +64,16 @@ namespace Icarus.Editor
             map[NavFairingSlot] = skin;
             foreach (var (slot, colour, metallic, smoothness) in FlatSlots)
                 map[slot] = AuthorFlat(slot, colour, metallic, smoothness);
+            var nozzle = AuthorFlat("Icarus_Nozzle", new Color32(255, 255, 255, 255), 1f, 1f);
+            nozzle.SetTexture("_BaseMap", skin.GetTexture("_Basecolor"));
+            nozzle.SetTexture("_MetallicGlossMap", skin.GetTexture("_Metallic"));
+            nozzle.SetTexture("_BumpMap", skin.GetTexture("_Normal"));
+            nozzle.SetTexture("_OcclusionMap", skin.GetTexture("_AO"));
+            nozzle.EnableKeyword("_METALLICSPECGLOSSMAP");
+            nozzle.EnableKeyword("_NORMALMAP");
+            nozzle.EnableKeyword("_OCCLUSIONMAP");
+            EditorUtility.SetDirty(nozzle);
+            map.Add(nozzle.name, nozzle);
             foreach (var slot in StockSlots)
                 map[slot] = Load<Material>(Stock + "Material/" + slot + "_PLACEHOLDER.mat");
             // The inner panes' slot keeps its old name; the game calls the Revoker's inner glass fighter1_glass_int.

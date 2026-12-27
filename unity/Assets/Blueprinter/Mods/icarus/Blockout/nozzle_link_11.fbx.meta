@@ -47,6 +47,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Icarus_Nozzle
+    second: {fileID: 2100000, guid: 730fc93fdbb31754ea312a41da63a2af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Icarus_Strut
     second: {fileID: 2100000, guid: 3e2a7fe0163fa5945954c783b219bf30, type: 2}
   - first:

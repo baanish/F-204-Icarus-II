@@ -306,9 +306,9 @@ MonoBehaviour:
       type: 3}
     terrainEffect: {fileID: 1709254077376921, guid: 0321921ecfd1aad408e510ad0a849db9,
       type: 3}
-    waterSurfaceEffect: {fileID: 1709254077376921, guid: f164f871b5ead114984c33f223010344,
+    waterSurfaceEffect: {fileID: 1709254077376921, guid: 09e56515f5676584982a1a41d187d440,
       type: 3}
-    underwaterEffect: {fileID: 1709254077376921, guid: f164f871b5ead114984c33f223010344,
+    underwaterEffect: {fileID: 1709254077376921, guid: 09e56515f5676584982a1a41d187d440,
       type: 3}
     fizzleEffect: {fileID: 0}
   blastYield: 1
