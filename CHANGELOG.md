@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+
+- The nozzle has more detail, and blue and bronze heat stains now spread onto the tail.
+
 ## 0.7.1
 
 - Other players now see your afterburner stay lit while you burn tip tank fuel. The pilot, host and viewer all need 0.7.1.
