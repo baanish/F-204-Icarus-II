@@ -9,7 +9,9 @@ namespace Icarus;
 /// Lets a mission ask for level bombing from altitude: an AI plane whose UniqueName starts with <see cref="Marker"/>
 /// keeps the altitude the mission placed it at until its first salvo is away. The stock pilot chooses the target, the
 /// heading and the release point, and flies on as usual afterwards.
-/// The autopilot patch is in place only while a mission with a marked plane is loaded.
+/// One enemy missile that goes off at a marked plane finishes it: a fuel tank burns and the crew bails out, as stock crews
+/// do from a wreck. Stock blast damage varies enough that a bomber can otherwise fly on and bomb after a direct hit.
+/// The patches are in place only while a mission with a marked plane is loaded.
 /// </summary>
 static class HighAltitudeBombers
 {
@@ -22,7 +24,10 @@ static class HighAltitudeBombers
     /// <summary>The correction uses the altitude expected this far ahead, which damps the climb and descent.</summary>
     const float PredictionS = 8f;
 
-    static readonly Harmony autopilotPatch = new(IcarusPlugin.Guid + ".high-altitude-bombers");
+    /// <summary>A missile that misses destroys itself well behind its target; one that hits goes off at the airframe.</summary>
+    const float HitRangeM = 60f;
+
+    static readonly Harmony missionPatches = new(IcarusPlugin.Guid + ".high-altitude-bombers");
 
     internal static readonly PatchTarget[] PatchTargets =
     {
@@ -32,13 +37,15 @@ static class HighAltitudeBombers
 
     static void BeforeSceneLoaded(Mission __instance)
     {
-        autopilotPatch.UnpatchSelf();
+        missionPatches.UnpatchSelf();
         int count = __instance.aircraft.FindAll(a => a.UniqueName.StartsWith(Marker)).Count;
         if (count == 0) return;
 
-        autopilotPatch.Patch(AccessTools.DeclaredMethod(typeof(AutopilotPlane), nameof(AutopilotPlane.AutoAim)),
+        missionPatches.Patch(AccessTools.DeclaredMethod(typeof(AutopilotPlane), nameof(AutopilotPlane.AutoAim)),
             prefix: new HarmonyMethod(typeof(HighAltitudeBombers), nameof(BeforeAutoAim)));
-        IcarusPlugin.Log.Info($"high altitude bombers: {count} hold their altitude until they release");
+        missionPatches.Patch(AccessTools.DeclaredMethod(typeof(Missile), nameof(Missile.Detonate)),
+            prefix: new HarmonyMethod(typeof(HighAltitudeBombers), nameof(BeforeDetonate)));
+        IcarusPlugin.Log.Info($"high altitude bombers: {count} hold their altitude until they release and fall to one missile");
     }
 
     static void BeforeAutoAim(Aircraft ___aircraft, ref GlobalPosition toDestination, ref bool aimVelocity, ref bool followTerrain)
@@ -55,6 +62,19 @@ static class HighAltitudeBombers
         toDestination = position + course;
         aimVelocity = true;
         followTerrain = false;
+    }
+
+    static void BeforeDetonate(Missile __instance, Unit ___target)
+    {
+        if (__instance.disabled || !__instance.IsServer || !__instance.IsArmed() || ___target is not Aircraft bomber || bomber.disabled
+            || !bomber.UniqueName.StartsWith(Marker, System.StringComparison.Ordinal) || __instance.NetworkHQ == bomber.NetworkHQ
+            || !FastMath.InRange(__instance.GlobalPosition(), bomber.GlobalPosition(), HitRangeM)) return;
+
+        bomber.RecordDamage(__instance.ownerID, 1f);
+        bomber.StartEjectionSequence();
+        FuelTank burning = bomber.GetFuelTanks().Find(tank => tank != null && tank.GetLevel() > 0f && tank.TryGetComponent<UnitPart>(out _));
+        if (burning != null) bomber.FuelTankStatus(burning.GetComponent<UnitPart>().id, ruptured: true, onFire: true);
+        IcarusPlugin.Log.Info($"high altitude bombers: {bomber.UniqueName} hit, {(burning != null ? "on fire, " : "")}crew bailing out");
     }
 
     static bool HasReleased(List<WeaponStation> stations)
