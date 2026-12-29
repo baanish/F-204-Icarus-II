@@ -70,6 +70,8 @@ sealed class TipTanks : MonoBehaviour
             prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeRemoveFromHardpoint))),
         new("tip-tank-launch", typeof(WeaponStation), nameof(WeaponStation.LaunchMount),
             prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeLaunchMount))),
+        new("tip-tank-ai", typeof(CombatAI), nameof(CombatAI.ChooseHQTarget),
+            prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeChooseHQTarget))),
         new("tip-tank-flip", typeof(Hardpoint), nameof(Hardpoint.SpawnMount), new[] { typeof(Aircraft), typeof(Loadout.Mount), typeof(HardpointSet) },
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterSpawnMount))),
         new("tip-tank-hud", typeof(CombatHUD), nameof(CombatHUD.ShowWeaponStation),
@@ -208,6 +210,13 @@ sealed class TipTanks : MonoBehaviour
         }
 
         return tank;
+    }
+
+    static void BeforeChooseHQTarget(Unit searcher, ref List<WeaponStation> stationList)
+    {
+        if (searcher is not Aircraft aircraft || aircraft.definition.jsonKey != IcarusPlugin.JsonKey) return;
+        static bool EmptyTank(WeaponStation station) => station.Ammo == 0 && IsTank(station.WeaponInfo);
+        if (stationList.Exists(EmptyTank)) stationList = stationList.FindAll(station => !EmptyTank(station));
     }
 
     void Refresh()
