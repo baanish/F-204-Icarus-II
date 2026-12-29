@@ -64,6 +64,8 @@ sealed class TipTanks : MonoBehaviour
             prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeCheckNeedsFuel))),
         new("tip-tanks", typeof(Aircraft), "SetFuelLevel", new[] { typeof(Unit) },
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterSetFuelLevel))),
+        new("tip-tank-refuel", typeof(FuelTank), nameof(FuelTank.Refuel), new[] { typeof(float) },
+            prefix: AccessTools.Method(typeof(TipTanks), nameof(BeforeRefuel))),
         new("tip-tanks", typeof(Missile), "StartMissile", Type.EmptyTypes,
             postfix: AccessTools.Method(typeof(TipTanks), nameof(AfterStartMissile))),
         new("tip-tank-release", typeof(MountedMissile), "RemoveFromHardpoint", Type.EmptyTypes,
@@ -260,6 +262,14 @@ sealed class TipTanks : MonoBehaviour
         if (extra <= 0f) return;
         float target = __instance.fuelLevel * ___fuelCapacity + extra;
         fuelRatio = __instance.fuelLevel * (fuelRatio * ___fuelCapacity + ledger.External) / target;
+    }
+
+    static void BeforeRefuel(FuelTank __instance, Aircraft ___aircraft, ref float ratio)
+    {
+        float capacity = __instance.GetCapacity();
+        if (capacity > 0f && __instance.fuelMass > capacity * ratio
+            && ___aircraft.TryGetComponent<TipTanks>(out var ledger) && ledger.ExternalCapacity == 0f)
+            ratio = __instance.fuelMass / capacity;
     }
 
     static void AfterSetFuelLevel(Aircraft __instance, Unit refueler)
