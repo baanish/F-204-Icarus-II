@@ -11,7 +11,7 @@ namespace Icarus;
 /// </summary>
 public sealed class PatchTarget
 {
-    public PatchTarget(string feature, Type type, string method, Type[]? parameters = null, MethodInfo? prefix = null, MethodInfo? postfix = null, bool diagnostic = false, MethodInfo? finalizer = null)
+    public PatchTarget(string feature, Type type, string method, Type[]? parameters = null, MethodInfo? prefix = null, MethodInfo? postfix = null, bool diagnostic = false, MethodInfo? finalizer = null, MethodInfo? transpiler = null)
     {
         Feature = feature;
         Type = type;
@@ -20,6 +20,7 @@ public sealed class PatchTarget
         Prefix = prefix;
         Postfix = postfix;
         Finalizer = finalizer;
+        Transpiler = transpiler;
         Diagnostic = diagnostic;
     }
 
@@ -30,6 +31,7 @@ public sealed class PatchTarget
     public MethodInfo? Prefix { get; }
     public MethodInfo? Postfix { get; }
     public MethodInfo? Finalizer { get; }
+    public MethodInfo? Transpiler { get; }
     /// <summary>Exists only to measure or log: installed only when Diagnostics.StageLogging is on at startup, so players
     /// run no diagnostic hooks (AGENTS.md rule 12).</summary>
     public bool Diagnostic { get; }
@@ -60,7 +62,9 @@ public sealed class PatchTarget
                     original,
                     target.Prefix == null ? null : new HarmonyMethod(target.Prefix),
                     target.Postfix == null ? null : new HarmonyMethod(target.Postfix),
-                    finalizer: target.Finalizer == null ? null : new HarmonyMethod(target.Finalizer));
+                    transpiler: target.Transpiler == null ? null : new HarmonyMethod(target.Transpiler),
+                    finalizer: target.Finalizer == null ? null : new HarmonyMethod(target.Finalizer),
+                    ilmanipulator: null);
             }
             catch (Exception e)
             {
@@ -69,7 +73,7 @@ public sealed class PatchTarget
                 {
                     var entry = installed[i];
                     if (entry.Target.Feature != target.Feature) continue;
-                    foreach (MethodInfo? patch in new[] { entry.Target.Prefix, entry.Target.Postfix, entry.Target.Finalizer })
+                    foreach (MethodInfo? patch in new[] { entry.Target.Prefix, entry.Target.Postfix, entry.Target.Finalizer, entry.Target.Transpiler })
                     {
                         if (patch != null) harmony.Unpatch(entry.Original, patch);
                     }

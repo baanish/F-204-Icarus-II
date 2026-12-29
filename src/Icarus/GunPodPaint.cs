@@ -12,7 +12,7 @@ namespace Icarus;
 /// </summary>
 static class GunPodPaint
 {
-    const string Feature = "gun-pod-paint", OwnPod = "baanish_icarus_gunpod_25mm", OwnBody = "gunpod_25mm_body", StockPod = "gunpod_20mm";
+    const string Feature = "gun-pod-paint", OwnPod = GunPodClearance.MountKey, OwnBody = "gunpod_25mm_body", StockPod = "gunpod_20mm";
     static readonly int LiveryId = Shader.PropertyToID("_Livery");
 
     internal static readonly PatchTarget[] PatchTargets =
