@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.3
+
+- New mission: F-204 Icarus II - Hail Mary, under Missions in the game's mission list.
+- The livery list no longer offers FS-12 Revoker liveries on the Icarus.
+- The 25mm Rotary Cannon pod no longer hits your own jet when you fire in a push.
+- AI Icarus with missiles left stay in the fight after dropping empty tip tanks.
+- Refueling after you drop the tip tanks no longer removes fuel.
+
 ## 0.7.2
 
 - The nozzle has more detail, and blue and bronze heat stains now spread onto the tail.
