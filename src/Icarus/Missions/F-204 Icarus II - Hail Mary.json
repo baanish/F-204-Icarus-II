@@ -1,0 +1,5405 @@
+{
+ "JsonVersion": 6,
+ "MapKey": {
+  "Type": "GameWorldPrefab",
+  "Path": "Terrain_naval"
+ },
+ "missionSettings": {
+  "description": "Defend Broken Atoll. If we lose the control tower, the vehicle depot and the large hangar, we lose the base.\nBroken Atoll was already hit by one Alkyon. Two more AB-4s are coming in at 58,000 feet with 30 bombs each.\n\nYour F-204 has one AAM-29 Scythe under each wing and a 25mm Rotary Cannon on the centreline. You only get one try.\n\nTime for a final stand and to show what this missile of a plane can do.",
+  "allowEventContent": false,
+  "Tags": [],
+  "playerMode": "Singleplayer",
+  "allowRespawn": false,
+  "playerStartingRank": 6,
+  "rankMultiplier": 1.0,
+  "successfulSortieBonus": 0.25,
+  "nuclearEscalationThreshold": 0.0,
+  "strategicEscalationThreshold": 0.0,
+  "minRankTacticalWarhead": 0,
+  "minRankStrategicWarhead": 0,
+  "cameraStartPosition": {
+   "IsOverride": false,
+   "Value": {
+    "Position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "Rotation": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0,
+     "w": 0.0
+    }
+   }
+  },
+  "missionRoads": {
+   "roads": []
+  },
+  "missionSeaLanes": {
+   "roads": []
+  },
+  "wrecksMaxNumber": 40,
+  "wrecksDecayTime": 600
+ },
+ "environment": {
+  "timeOfDay": 8.6,
+  "timeFactor": 0.0,
+  "weatherIntensity": 0.08,
+  "cloudAltitude": 2900,
+  "windSpeed": 0.0,
+  "windTurbulence": 0.0,
+  "windHeading": 0.0,
+  "windRandomHeading": 0.0,
+  "moonPhase": 14.0
+ },
+ "aircraft": [
+  {
+   "type": "baanish_icarus",
+   "faction": "Primeva",
+   "UniqueName": "Icarus",
+   "globalPosition": {
+    "x": -75326.35,
+    "y": 11.78,
+    "z": -28907.3
+   },
+   "rotation": {
+    "x": -0.001436768820450692,
+    "y": 0.6207497298928971,
+    "z": 0.0011375845683280993,
+    "w": 0.7840066418306683
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": true,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Key": ""
+     },
+     {
+      "Key": "AAM2_single"
+     },
+     {
+      "Key": ""
+     },
+     {
+      "Key": ""
+     },
+     {
+      "Key": "baanish_icarus_gunpod_25mm"
+     }
+    ]
+   },
+   "livery": 3,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 0.65,
+   "skill": 1.0,
+   "bravery": 0.5,
+   "startingSpeed": 0.0
+  },
+  {
+   "type": "FastBomber1",
+   "faction": "Boscali",
+   "UniqueName": "hold_altitude Lead",
+   "globalPosition": {
+    "x": 12109.86,
+    "y": 17700,
+    "z": -8970.5
+   },
+   "rotation": {
+    "x": 0.01631562320991458,
+    "y": 0.7817291063168357,
+    "z": 0.02047029706636325,
+    "w": -0.6230685128574293
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Key": ""
+     },
+     {
+      "Key": ""
+     },
+     {
+      "Key": "bomb_250_rotaryx30"
+     },
+     {
+      "Key": ""
+     },
+     {
+      "Key": ""
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 0.4,
+   "skill": 1.0,
+   "bravery": 9999,
+   "startingSpeed": 455
+  },
+  {
+   "type": "FastBomber1",
+   "faction": "Boscali",
+   "UniqueName": "hold_altitude Wing",
+   "globalPosition": {
+    "x": 12590.35,
+    "y": 17700,
+    "z": -7521.66
+   },
+   "rotation": {
+    "x": 0.016182755133414554,
+    "y": 0.7857465131894498,
+    "z": 0.020575496567641034,
+    "w": -0.6179944857261339
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Key": ""
+     },
+     {
+      "Key": ""
+     },
+     {
+      "Key": "bomb_250_rotaryx30"
+     },
+     {
+      "Key": ""
+     },
+     {
+      "Key": ""
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 0.4,
+   "skill": 1.0,
+   "bravery": 9999,
+   "startingSpeed": 455
+  },
+  {
+   "type": "FastBomber1",
+   "faction": "Boscali",
+   "UniqueName": "Vanguard",
+   "globalPosition": {
+    "x": -56864.48,
+    "y": 7500,
+    "z": -27855.72
+   },
+   "rotation": {
+    "x": -0.0,
+    "y": 0.7269343295366403,
+    "z": -0.0,
+    "w": -0.6867069830292358
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": [
+     {
+      "Key": ""
+     },
+     {
+      "Key": ""
+     },
+     {
+      "Key": ""
+     },
+     {
+      "Key": ""
+     },
+     {
+      "Key": ""
+     }
+    ]
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 0.55,
+   "skill": 0.1,
+   "bravery": 9999,
+   "startingSpeed": 430
+  },
+  {
+   "type": "Fighter1",
+   "faction": "Primeva",
+   "UniqueName": "Parked Fighter1",
+   "globalPosition": {
+    "x": -74790.97,
+    "y": 13.5,
+    "z": -28563.33
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": []
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 0.3,
+   "skill": 0.1,
+   "bravery": 9999,
+   "startingSpeed": 0
+  },
+  {
+   "type": "CAS1",
+   "faction": "Primeva",
+   "UniqueName": "Parked CAS1",
+   "globalPosition": {
+    "x": -74776.78,
+    "y": 13.5,
+    "z": -28536.36
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.8660254037844386,
+    "z": -0.0,
+    "w": 0.5000000000000001
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": []
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 0.3,
+   "skill": 0.1,
+   "bravery": 9999,
+   "startingSpeed": 0
+  },
+  {
+   "type": "trainer",
+   "faction": "Primeva",
+   "UniqueName": "Parked trainer",
+   "globalPosition": {
+    "x": -74168.72,
+    "y": 13.5,
+    "z": -28413.61
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "CaptureStrength": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "CaptureDefense": {
+    "IsOverride": false,
+    "Value": 0.0
+   },
+   "playerControlled": false,
+   "playerControlledPriority": 0,
+   "savedLoadout": {
+    "Selected": []
+   },
+   "livery": 0,
+   "liveryType": "Builtin",
+   "liveryName": "",
+   "fuel": 0.3,
+   "skill": 0.1,
+   "bravery": 9999,
+   "startingSpeed": 0
+  }
+ ],
+ "vehicles": [
+  {
+   "type": "HLT-R",
+   "faction": "Primeva",
+   "UniqueName": "Battery radar",
+   "globalPosition": {
+    "x": -75185.5,
+    "y": 12.7,
+    "z": -28715.89
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-RSAM",
+   "faction": "Primeva",
+   "UniqueName": "StratoLance",
+   "globalPosition": {
+    "x": -74940.56,
+    "y": 12.7,
+    "z": -28665.36
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-R",
+   "faction": "Primeva",
+   "UniqueName": "Radar truck",
+   "globalPosition": {
+    "x": -75133.36,
+    "y": 12.7,
+    "z": -28985.11
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 1",
+   "globalPosition": {
+    "x": -74868.84,
+    "y": 12.7,
+    "z": -28581.68
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 2",
+   "globalPosition": {
+    "x": -74849.37,
+    "y": 12.7,
+    "z": -28577.09
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-M",
+   "faction": "Primeva",
+   "UniqueName": "Truck 3",
+   "globalPosition": {
+    "x": -74829.91,
+    "y": 12.7,
+    "z": -28572.5
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Primeva",
+   "UniqueName": "Truck 4",
+   "globalPosition": {
+    "x": -74752.04,
+    "y": 12.7,
+    "z": -28554.16
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 5",
+   "globalPosition": {
+    "x": -74732.57,
+    "y": 12.7,
+    "z": -28549.57
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 6",
+   "globalPosition": {
+    "x": -74713.11,
+    "y": 12.7,
+    "z": -28544.98
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-T",
+   "faction": "Primeva",
+   "UniqueName": "Truck 7",
+   "globalPosition": {
+    "x": -74805.29,
+    "y": 12.7,
+    "z": -28546.16
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 8",
+   "globalPosition": {
+    "x": -74957.01,
+    "y": 12.7,
+    "z": -28948.69
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 9",
+   "globalPosition": {
+    "x": -74942.41,
+    "y": 12.7,
+    "z": -28945.25
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 10",
+   "globalPosition": {
+    "x": -74830.48,
+    "y": 12.7,
+    "z": -28918.87
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 11",
+   "globalPosition": {
+    "x": -74815.88,
+    "y": 12.7,
+    "z": -28915.43
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 12",
+   "globalPosition": {
+    "x": -74674.74,
+    "y": 12.7,
+    "z": -28882.17
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 13",
+   "globalPosition": {
+    "x": -74499.54,
+    "y": 12.7,
+    "z": -28840.88
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 14",
+   "globalPosition": {
+    "x": -74324.34,
+    "y": 12.7,
+    "z": -28799.6
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "Truck2-FT",
+   "faction": "Primeva",
+   "UniqueName": "Truck 15",
+   "globalPosition": {
+    "x": -74323.77,
+    "y": 12.7,
+    "z": -28453.23
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  },
+  {
+   "type": "HLT-M",
+   "faction": "Primeva",
+   "UniqueName": "Truck 16",
+   "globalPosition": {
+    "x": -74226.44,
+    "y": 12.7,
+    "z": -28430.3
+   },
+   "rotation": {
+    "x": 0.0,
+    "y": 0.6225146366376196,
+    "z": -0.0,
+    "w": 0.7826081568524139
+   },
+   "skill": 0.5,
+   "holdPosition": true,
+   "waypoints": []
+  }
+ ],
+ "ships": [],
+ "buildings": [],
+ "scenery": [],
+ "containers": [],
+ "missiles": [
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 01",
+   "globalPosition": {
+    "x": -74940.56,
+    "y": 516.69,
+    "z": -28665.36
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 02",
+   "globalPosition": {
+    "x": -75185.5,
+    "y": 746.3,
+    "z": -28715.89
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_penetrator1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 03",
+   "globalPosition": {
+    "x": -73740.07,
+    "y": 598.13,
+    "z": -28266.37
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_penetrator1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 04",
+   "globalPosition": {
+    "x": -73831.56,
+    "y": 656.22,
+    "z": -28287.93
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 05",
+   "globalPosition": {
+    "x": -73821.66,
+    "y": 693.33,
+    "z": -28290.73
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 06",
+   "globalPosition": {
+    "x": -74005.74,
+    "y": 731.04,
+    "z": -28307.4
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 07",
+   "globalPosition": {
+    "x": -74183.52,
+    "y": 808.32,
+    "z": -28359.56
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 08",
+   "globalPosition": {
+    "x": -74173.61,
+    "y": 847.87,
+    "z": -28362.37
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_penetrator1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 09",
+   "globalPosition": {
+    "x": -75127.48,
+    "y": 1037.73,
+    "z": -28408.38
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 10",
+   "globalPosition": {
+    "x": -75205.87,
+    "y": 1124.32,
+    "z": -28590.21
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 11",
+   "globalPosition": {
+    "x": -75326.88,
+    "y": 1231.47,
+    "z": -28373.18
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 12",
+   "globalPosition": {
+    "x": -75316.97,
+    "y": 1277.16,
+    "z": -28375.98
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 13",
+   "globalPosition": {
+    "x": -75346.54,
+    "y": 1304.87,
+    "z": -28481.58
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 14",
+   "globalPosition": {
+    "x": -75588.38,
+    "y": 1437.08,
+    "z": -28697.82
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 15",
+   "globalPosition": {
+    "x": -75578.48,
+    "y": 1485.47,
+    "z": -28700.62
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_penetrator1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 16",
+   "globalPosition": {
+    "x": -75717.5,
+    "y": 1554.24,
+    "z": -28559.75
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_penetrator1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 17",
+   "globalPosition": {
+    "x": -75778.8,
+    "y": 1634.3,
+    "z": -28626.59
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 18",
+   "globalPosition": {
+    "x": -75768.89,
+    "y": 1685.14,
+    "z": -28629.4
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_penetrator1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 19",
+   "globalPosition": {
+    "x": -75773.77,
+    "y": 1715.94,
+    "z": -28434.31
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_penetrator1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 20",
+   "globalPosition": {
+    "x": -75866.11,
+    "y": 1820.19,
+    "z": -28321.49
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_penetrator1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 21",
+   "globalPosition": {
+    "x": -75941.42,
+    "y": 1905.36,
+    "z": -28437.86
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb500",
+   "faction": "Boscali",
+   "UniqueName": "Raid 22",
+   "globalPosition": {
+    "x": -75931.52,
+    "y": 1959.38,
+    "z": -28440.67
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 23",
+   "globalPosition": {
+    "x": -74226.44,
+    "y": 855.86,
+    "z": -28430.3
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 24",
+   "globalPosition": {
+    "x": -74323.77,
+    "y": 904.28,
+    "z": -28453.23
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 25",
+   "globalPosition": {
+    "x": -74717.97,
+    "y": 953.59,
+    "z": -28546.13
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 26",
+   "globalPosition": {
+    "x": -74750.09,
+    "y": 986.95,
+    "z": -28553.7
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 27",
+   "globalPosition": {
+    "x": -74793.27,
+    "y": 1020.71,
+    "z": -28553.6
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 28",
+   "globalPosition": {
+    "x": -74834.77,
+    "y": 1054.85,
+    "z": -28573.65
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 29",
+   "globalPosition": {
+    "x": -74863.97,
+    "y": 1089.39,
+    "z": -28580.53
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 30",
+   "globalPosition": {
+    "x": -74774.77,
+    "y": 1124.32,
+    "z": -28566.7
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 31",
+   "globalPosition": {
+    "x": -74324.34,
+    "y": 839.91,
+    "z": -28799.6
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 32",
+   "globalPosition": {
+    "x": -74499.54,
+    "y": 920.62,
+    "z": -28840.88
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 33",
+   "globalPosition": {
+    "x": -74674.74,
+    "y": 1003.78,
+    "z": -28882.17
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 34",
+   "globalPosition": {
+    "x": -74823.66,
+    "y": 1106.81,
+    "z": -28917.26
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 35",
+   "globalPosition": {
+    "x": -74950.2,
+    "y": 1195.36,
+    "z": -28947.08
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 36",
+   "globalPosition": {
+    "x": -73912.22,
+    "y": 685.86,
+    "z": -28368.58
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 37",
+   "globalPosition": {
+    "x": -74003.14,
+    "y": 746.3,
+    "z": -28723.9
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 38",
+   "globalPosition": {
+    "x": -74136.7,
+    "y": 777.11,
+    "z": -28287.92
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 39",
+   "globalPosition": {
+    "x": -74167.46,
+    "y": 808.32,
+    "z": -28767.76
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 40",
+   "globalPosition": {
+    "x": -74411.25,
+    "y": 888.04,
+    "z": -28823.16
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 41",
+   "globalPosition": {
+    "x": -74585.99,
+    "y": 970.22,
+    "z": -28866.39
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_125_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 42",
+   "globalPosition": {
+    "x": -74751.46,
+    "y": 1072.07,
+    "z": -28905.39
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 43",
+   "globalPosition": {
+    "x": -74950.9,
+    "y": 1098.09,
+    "z": -28407.87
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 44",
+   "globalPosition": {
+    "x": -75375.69,
+    "y": 1360.94,
+    "z": -28610.71
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 45",
+   "globalPosition": {
+    "x": -75520.02,
+    "y": 1475.74,
+    "z": -28521.43
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "bomb_250_1",
+   "faction": "Boscali",
+   "UniqueName": "Raid 46",
+   "globalPosition": {
+    "x": -75869.86,
+    "y": 1757.34,
+    "z": -28562.78
+   },
+   "rotation": {
+    "x": 0.7071067811865476,
+    "y": 0.0,
+    "z": -0.0,
+    "w": 0.7071067811865476
+   },
+   "startingSpeed": 95,
+   "targetUnitName": "",
+   "guidingUnit": ""
+  },
+  {
+   "type": "SAM_Radar2",
+   "faction": "Primeva",
+   "UniqueName": "R9",
+   "globalPosition": {
+    "x": -65129.41,
+    "y": 4700.47,
+    "z": -28244.23
+   },
+   "rotation": {
+    "x": -0.15944026662803598,
+    "y": 0.6747053128930071,
+    "z": 0.15274327391533052,
+    "w": 0.704287607732208
+   },
+   "startingSpeed": 950,
+   "targetUnitName": "Vanguard",
+   "guidingUnit": "Battery radar"
+  }
+ ],
+ "pilots": [],
+ "factions": [
+  {
+   "factionName": "Boscali",
+   "preventJoin": true,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 500,
+   "playerJoinAllowance": 50,
+   "playerTaxRate": 0.2,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 100,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "restrictions": {
+    "aircraft": [],
+    "weapons": []
+   },
+   "cameraStartPosition": {
+    "IsOverride": false,
+    "Value": {
+     "Position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 0.0
+     }
+    }
+   }
+  },
+  {
+   "factionName": "Primeva",
+   "preventJoin": false,
+   "preventDonation": true,
+   "supplies": [],
+   "startingBalance": 500,
+   "playerJoinAllowance": 50,
+   "playerTaxRate": 0.2,
+   "regularIncome": 0.0,
+   "excessFundsDistributePercent": 0.25,
+   "killReward": 1.0,
+   "airSkillMultiplier": 1.0,
+   "surfaceSkillMultiplier": 1.0,
+   "startingWarheads": 0,
+   "reserveWarheads": 0,
+   "reserveAirframes": 0,
+   "extraReservesPerPlayer": 0,
+   "AIAircraftLimit": 0,
+   "reduceAIPerFriendlyPlayer": 0.0,
+   "addAIPerEnemyPlayer": 0.0,
+   "restrictions": {
+    "aircraft": [
+     "COIN",
+     "UCAV1",
+     "trainer",
+     "VTOLTrainer1",
+     "UtilityHelo1",
+     "AttackHelo1",
+     "CAS1",
+     "Fighter1",
+     "SmallFighter1",
+     "QuadVTOL1",
+     "Multirole1",
+     "EW1",
+     "Darkreach",
+     "CargoJet1",
+     "FastBomber1",
+     "UFO"
+    ],
+    "weapons": [
+     "AAM1_single",
+     "AAM3_single",
+     "baanish_icarus_tip_tank",
+     "gunpod_20mm",
+     "baanish_icarus_AAM2_conformal",
+     "AAM4_single",
+     "AAM1_double",
+     "AAM3_double",
+     "AAM2_double",
+     "AGM_heavy_single",
+     "bomb_500_single",
+     "bomb_cluster1_single",
+     "AIR-2_Genie_single",
+     "nuclearBomb1_external",
+     "nuclearBomb1_strategic_external",
+     "Rocket2_4Pod",
+     "SpecialSmokePod",
+     "SpecialFlarePod",
+     "baanish_icarus_AAM1_conformal",
+     "baanish_icarus_AAM3_conformal",
+     "baanish_icarus_tail_hook",
+     "Aryx_SRIRM1_Single",
+     "Aryx_LRIRM1_Single",
+     "Aryx_Wep_ARM2_single",
+     "Aryx_SRIRM1_Double",
+     "Aryx_LRIRM1_Double",
+     "Aryx_FastAGM1_x1",
+     "Aryx_HeavyRocket1_x1",
+     "Aryx_SmallCruiseMissile1_Single",
+     "aryx_glidebomb400_single",
+     "MeridianSRM8_single",
+     "MeridianSRM20_single",
+     "MeridianAMRAAM_single",
+     "MeridianAAM63_single",
+     "MeridianScreamer_single",
+     "MeridianAAM7_single",
+     "MeridianJackal_single",
+     "MeridianAGM58F_single",
+     "MeridianBlackArrow_single",
+     "MeridianAGM33L_single",
+     "MeridianSRM8_double_compact",
+     "MeridianSRM20_double",
+     "MeridianAMRAAM_double",
+     "MeridianJackal_x2",
+     "MeridianAGM58F_x2",
+     "MeridianBlackArrow_x2",
+     "baanish_agk4_lance_4pod",
+     "baanish_karambit_2_external",
+     "baanish_karambit_4_external",
+     "gun_20mm_pod"
+    ]
+   },
+   "cameraStartPosition": {
+    "IsOverride": false,
+    "Value": {
+     "Position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "Rotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 0.0
+     }
+    }
+   }
+  }
+ ],
+ "airbases": [
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "City Airport",
+   "DisplayName": "City Airport",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2100.0,
+   "Center": {
+    "x": 2206.0,
+    "y": 8.08,
+    "z": 4153.0
+   },
+   "SelectionPosition": {
+    "x": 1847.0,
+    "y": 8.975,
+    "z": 3635.0
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "SE Airbase",
+   "DisplayName": "SE Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2600.0,
+   "Center": {
+    "x": 74648.0,
+    "y": 0.0,
+    "z": -28520.0
+   },
+   "SelectionPosition": {
+    "x": 73798.7,
+    "y": 13.29,
+    "z": -30105.7
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "NW Airbase",
+   "DisplayName": "NW Airbase",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 2283.0,
+   "Center": {
+    "x": -75861.8359,
+    "y": 13.6,
+    "z": 33605.4922
+   },
+   "SelectionPosition": {
+    "x": -76375.8359,
+    "y": 10.97,
+    "z": 33652.69
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island7 Airstrip",
+   "DisplayName": "Island7 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 713.0,
+   "Center": {
+    "x": -37929.875,
+    "y": 14.6,
+    "z": 11240.9443
+   },
+   "SelectionPosition": {
+    "x": -38201.08,
+    "y": 14.6,
+    "z": 11257.0439
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island9 Airstrip",
+   "DisplayName": "Island9 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1100.0,
+   "Center": {
+    "x": -13454.6,
+    "y": 11.0,
+    "z": 30503.2
+   },
+   "SelectionPosition": {
+    "x": -13327.36,
+    "y": 11.038,
+    "z": 31289.8
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island14 Airstrip",
+   "DisplayName": "Island14 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1032.0,
+   "Center": {
+    "x": 55365.0,
+    "y": 10.0,
+    "z": -27038.0
+   },
+   "SelectionPosition": {
+    "x": 55121.8,
+    "y": 9.84,
+    "z": -27373.5
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Primeva",
+   "UniqueName": "SW Airbase",
+   "DisplayName": "Broken Atoll Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1394.0,
+   "Center": {
+    "x": -74591.8,
+    "y": 12.5,
+    "z": -28639.36
+   },
+   "SelectionPosition": {
+    "x": -75528.51,
+    "y": 9.38,
+    "z": -28557.09
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "Boscali",
+   "UniqueName": "NE Airbase",
+   "DisplayName": "Cliffline Airbase",
+   "Disabled": false,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 1592.0,
+   "Center": {
+    "x": 69687.6,
+    "y": 11.58,
+    "z": 26056.8
+   },
+   "SelectionPosition": {
+    "x": 70792.99,
+    "y": 7.72999954,
+    "z": 26749.83
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  },
+  {
+   "IsOverride": true,
+   "faction": "None",
+   "UniqueName": "Island5 Airstrip",
+   "DisplayName": "Island5 Airstrip",
+   "Disabled": true,
+   "Capturable": false,
+   "CaptureDefense": 10.0,
+   "CaptureRange": 879.0,
+   "Center": {
+    "x": 42140.1,
+    "y": 9.64,
+    "z": -213.2
+   },
+   "SelectionPosition": {
+    "x": 42324.8,
+    "y": 6.65000057,
+    "z": 95.2
+   },
+   "Tower": "",
+   "VerticalLandingPoints": [],
+   "ServicePoints": [],
+   "roads": {
+    "roads": []
+   },
+   "runways": []
+  }
+ ],
+ "objectives": [
+  {
+   "Type": "None",
+   "UniqueName": "Mission Start",
+   "Faction": "",
+   "DisplayName": "",
+   "Hidden": true,
+   "Outcomes": [
+    "Track Vanguard",
+    "First salvo",
+    "Begin"
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 1",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 1",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 2",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 4.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 2",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 4.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 3",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 8.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 3",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 8.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 4",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 12.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 4",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 12.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 5",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 15.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 5",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 15.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 6",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 19.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 6",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 19.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 7",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 23.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 7",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 23.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 8",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 26.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 8",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 26.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 9",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 30.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 9",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 30.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 10",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 34.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 10",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 34.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 11",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 38.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 11",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 38.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 12",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 41.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 12",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 41.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 13",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 45.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 13",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 45.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 14",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 49.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 14",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 49.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 15",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 52.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 15",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 52.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 16",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 56.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 16",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 56.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 17",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 60.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 17",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 60.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 18",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 63.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 18",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 63.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 19",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 67.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 19",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 67.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 20",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 71.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 20",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 71.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 21",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 75.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 21",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 75.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 22",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 78.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 22",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 78.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 23",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 82.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 23",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 82.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 24",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 86.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 24",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 86.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 25",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 89.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 25",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 89.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 26",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 93.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 26",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 93.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 27",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 97.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 27",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 97.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 28",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 100.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 28",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 100.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 29",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 104.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 29",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 104.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 30",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 108.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 30",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 108.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 31",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 112.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 31",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 112.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 32",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 115.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 32",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 115.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 33",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 119.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 33",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 119.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 34",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 123.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 34",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 123.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 35",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 126.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 35",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 126.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 36",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 130.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 36",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 130.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 37",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 134.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 37",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 134.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 38",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 137.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 38",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 137.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 39",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 141.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 39",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 141.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 40",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 145.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 40",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 145.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 41",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 149.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 41",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 149.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 42",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 152.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 42",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 152.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 43",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 156.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 43",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 156.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 44",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 160.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 44",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 160.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 45",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 163.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 45",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 163.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 46",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 167.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 46",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 167.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 47",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 171.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 47",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 171.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 48",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 174.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 48",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 174.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 49",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 178.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 49",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 178.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 50",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 182.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 50",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 182.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 51",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 186.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 51",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 186.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 52",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 189.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 52",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 189.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 53",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 193.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 53",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 193.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 54",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 197.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 54",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 197.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 55",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 200.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 55",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 200.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 56",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 204.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 56",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 204.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 57",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 208.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 57",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 208.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 58",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 211.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 58",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 211.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 59",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 215.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 59",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 215.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 60",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 219.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 60",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 219.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 61",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 223.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 61",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 223.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 62",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 226.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 62",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 226.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 63",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 230.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 63",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 230.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 64",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 234.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 64",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 234.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 65",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 237.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 65",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 237.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 66",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 241.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 66",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 241.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 67",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 245.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 67",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 245.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 68",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 248.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 68",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 248.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 69",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 252.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 69",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 252.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 70",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 256.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 70",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 256.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 71",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 260.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 71",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 260.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 72",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 263.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 72",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 263.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 73",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 267.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 73",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 267.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 74",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 271.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 74",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 271.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 75",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 274.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 75",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 274.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 76",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 278.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 76",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 278.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 77",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 282.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 77",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 282.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 78",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 285.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 78",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 285.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 79",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 289.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 79",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 289.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 80",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 293.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 80",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 293.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 81",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 297.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 81",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 297.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 82",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 300.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 82",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 300.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 83",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 304.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 83",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 304.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 84",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 308.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 84",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 308.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 85",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 311.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 85",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 311.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 86",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 315.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 86",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 315.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 87",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 319.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 87",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 319.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 88",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 322.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 88",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 322.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 89",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 326.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 89",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 326.6
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 90",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 330.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 90",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 330.3
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 91",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 334.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 91",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 334.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 92",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 337.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 92",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 337.7
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 93",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 341.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 93",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 341.4
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 94",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 345.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 94",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 345.1
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 95",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 348.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 95",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 348.8
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 96",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 352.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 96",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 352.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 97",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 356.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 97",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 356.2
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Lead 98",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Lead"
+   ],
+   "seconds": 359.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Radar Wing 98",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Track Wing"
+   ],
+   "seconds": 359.9
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Ground",
+   "Faction": "Boscali",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Field"
+   ],
+   "seconds": 1
+  },
+  {
+   "Type": "ReachWaypoints",
+   "UniqueName": "Approach",
+   "Faction": "Boscali",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5,
+   "completeOnEnterRange": true,
+   "waypoints": [
+    {
+     "Position": {
+      "x": -74621.64,
+      "y": 12,
+      "z": -28453.56
+     },
+     "Range": 1000.0
+    }
+   ]
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Say zoom",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Zoom"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Say strike",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Strike"
+   ],
+   "seconds": 5.6
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Lead AB-4 lost",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "First AB-4"
+   ],
+   "targetUnits": [
+    "Vanguard"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Air defence lost",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Report defences"
+   ],
+   "targetUnits": [
+    "StratoLance",
+    "Battery radar"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Say defences",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Defences"
+   ],
+   "seconds": 11
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Say BRA",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "BRA"
+   ],
+   "seconds": 25
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Say standing",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Standing"
+   ],
+   "seconds": 38
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Say inbound",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Inbound"
+   ],
+   "seconds": 63
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Say close",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Close"
+   ],
+   "seconds": 126
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Bombs due",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Drop short wait"
+   ],
+   "seconds": 134
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Lead down",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Drop Lead track"
+   ],
+   "targetUnits": [
+    "hold_altitude Lead"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Wing down",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Drop Wing track"
+   ],
+   "targetUnits": [
+    "hold_altitude Wing"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "First kill",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Hold both calls",
+    "One down"
+   ],
+   "targetUnits": [
+    "hold_altitude Lead",
+    "hold_altitude Wing"
+   ],
+   "completeOrder": "CompleteAny",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Radar truck lost",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Cut the feed",
+    "Radar out"
+   ],
+   "targetUnits": [
+    "Radar truck"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Tower lost",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Tower lost call"
+   ],
+   "targetUnits": [
+    "<MAP_UNIT>++controlTower1_3"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Depot lost",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Depot lost call"
+   ],
+   "targetUnits": [
+    "<MAP_UNIT>++VehicleDepot1_4"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Hangar lost",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Hangar lost call"
+   ],
+   "targetUnits": [
+    "<MAP_UNIT>++hangar_large1"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Intercept",
+   "Faction": "Primeva",
+   "Hidden": false,
+   "DisplayName": "Defend Broken Atoll against the second wave",
+   "Outcomes": [
+    "Cancel all clear",
+    "Check field",
+    "Wait for bombs"
+   ],
+   "targetUnits": [
+    "hold_altitude Lead",
+    "hold_altitude Wing"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "DestroyUnits",
+   "UniqueName": "Field lost",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Cancel all clear",
+    "Hold all clear",
+    "Field gone",
+    "Defeat"
+   ],
+   "targetUnits": [
+    "<MAP_UNIT>++hangar_large1",
+    "<MAP_UNIT>++controlTower1_3",
+    "<MAP_UNIT>++VehicleDepot1_4"
+   ],
+   "completeOrder": "CompleteAll",
+   "completeSomePercent": 0.5
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "All clear",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Drop long wait",
+    "Survived",
+    "Clear"
+   ],
+   "seconds": 25
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "All clear late",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Survived",
+    "Clear"
+   ],
+   "seconds": 85
+  },
+  {
+   "Type": "WaitSeconds",
+   "UniqueName": "Raid over",
+   "Faction": "Primeva",
+   "Hidden": true,
+   "DisplayName": "",
+   "Outcomes": [
+    "Survived",
+    "Safe"
+   ],
+   "seconds": 540
+  }
+ ],
+ "outcomes": [
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Begin",
+   "objectivesToStart": [
+    "Radar Lead 1",
+    "Radar Wing 1",
+    "Radar Lead 2",
+    "Radar Wing 2",
+    "Radar Lead 3",
+    "Radar Wing 3",
+    "Radar Lead 4",
+    "Radar Wing 4",
+    "Radar Lead 5",
+    "Radar Wing 5",
+    "Radar Lead 6",
+    "Radar Wing 6",
+    "Radar Lead 7",
+    "Radar Wing 7",
+    "Radar Lead 8",
+    "Radar Wing 8",
+    "Radar Lead 9",
+    "Radar Wing 9",
+    "Radar Lead 10",
+    "Radar Wing 10",
+    "Radar Lead 11",
+    "Radar Wing 11",
+    "Radar Lead 12",
+    "Radar Wing 12",
+    "Radar Lead 13",
+    "Radar Wing 13",
+    "Radar Lead 14",
+    "Radar Wing 14",
+    "Radar Lead 15",
+    "Radar Wing 15",
+    "Radar Lead 16",
+    "Radar Wing 16",
+    "Radar Lead 17",
+    "Radar Wing 17",
+    "Radar Lead 18",
+    "Radar Wing 18",
+    "Radar Lead 19",
+    "Radar Wing 19",
+    "Radar Lead 20",
+    "Radar Wing 20",
+    "Radar Lead 21",
+    "Radar Wing 21",
+    "Radar Lead 22",
+    "Radar Wing 22",
+    "Radar Lead 23",
+    "Radar Wing 23",
+    "Radar Lead 24",
+    "Radar Wing 24",
+    "Radar Lead 25",
+    "Radar Wing 25",
+    "Radar Lead 26",
+    "Radar Wing 26",
+    "Radar Lead 27",
+    "Radar Wing 27",
+    "Radar Lead 28",
+    "Radar Wing 28",
+    "Radar Lead 29",
+    "Radar Wing 29",
+    "Radar Lead 30",
+    "Radar Wing 30",
+    "Radar Lead 31",
+    "Radar Wing 31",
+    "Radar Lead 32",
+    "Radar Wing 32",
+    "Radar Lead 33",
+    "Radar Wing 33",
+    "Radar Lead 34",
+    "Radar Wing 34",
+    "Radar Lead 35",
+    "Radar Wing 35",
+    "Radar Lead 36",
+    "Radar Wing 36",
+    "Radar Lead 37",
+    "Radar Wing 37",
+    "Radar Lead 38",
+    "Radar Wing 38",
+    "Radar Lead 39",
+    "Radar Wing 39",
+    "Radar Lead 40",
+    "Radar Wing 40",
+    "Radar Lead 41",
+    "Radar Wing 41",
+    "Radar Lead 42",
+    "Radar Wing 42",
+    "Radar Lead 43",
+    "Radar Wing 43",
+    "Radar Lead 44",
+    "Radar Wing 44",
+    "Radar Lead 45",
+    "Radar Wing 45",
+    "Radar Lead 46",
+    "Radar Wing 46",
+    "Radar Lead 47",
+    "Radar Wing 47",
+    "Radar Lead 48",
+    "Radar Wing 48",
+    "Radar Lead 49",
+    "Radar Wing 49",
+    "Radar Lead 50",
+    "Radar Wing 50",
+    "Radar Lead 51",
+    "Radar Wing 51",
+    "Radar Lead 52",
+    "Radar Wing 52",
+    "Radar Lead 53",
+    "Radar Wing 53",
+    "Radar Lead 54",
+    "Radar Wing 54",
+    "Radar Lead 55",
+    "Radar Wing 55",
+    "Radar Lead 56",
+    "Radar Wing 56",
+    "Radar Lead 57",
+    "Radar Wing 57",
+    "Radar Lead 58",
+    "Radar Wing 58",
+    "Radar Lead 59",
+    "Radar Wing 59",
+    "Radar Lead 60",
+    "Radar Wing 60",
+    "Radar Lead 61",
+    "Radar Wing 61",
+    "Radar Lead 62",
+    "Radar Wing 62",
+    "Radar Lead 63",
+    "Radar Wing 63",
+    "Radar Lead 64",
+    "Radar Wing 64",
+    "Radar Lead 65",
+    "Radar Wing 65",
+    "Radar Lead 66",
+    "Radar Wing 66",
+    "Radar Lead 67",
+    "Radar Wing 67",
+    "Radar Lead 68",
+    "Radar Wing 68",
+    "Radar Lead 69",
+    "Radar Wing 69",
+    "Radar Lead 70",
+    "Radar Wing 70",
+    "Radar Lead 71",
+    "Radar Wing 71",
+    "Radar Lead 72",
+    "Radar Wing 72",
+    "Radar Lead 73",
+    "Radar Wing 73",
+    "Radar Lead 74",
+    "Radar Wing 74",
+    "Radar Lead 75",
+    "Radar Wing 75",
+    "Radar Lead 76",
+    "Radar Wing 76",
+    "Radar Lead 77",
+    "Radar Wing 77",
+    "Radar Lead 78",
+    "Radar Wing 78",
+    "Radar Lead 79",
+    "Radar Wing 79",
+    "Radar Lead 80",
+    "Radar Wing 80",
+    "Radar Lead 81",
+    "Radar Wing 81",
+    "Radar Lead 82",
+    "Radar Wing 82",
+    "Radar Lead 83",
+    "Radar Wing 83",
+    "Radar Lead 84",
+    "Radar Wing 84",
+    "Radar Lead 85",
+    "Radar Wing 85",
+    "Radar Lead 86",
+    "Radar Wing 86",
+    "Radar Lead 87",
+    "Radar Wing 87",
+    "Radar Lead 88",
+    "Radar Wing 88",
+    "Radar Lead 89",
+    "Radar Wing 89",
+    "Radar Lead 90",
+    "Radar Wing 90",
+    "Radar Lead 91",
+    "Radar Wing 91",
+    "Radar Lead 92",
+    "Radar Wing 92",
+    "Radar Lead 93",
+    "Radar Wing 93",
+    "Radar Lead 94",
+    "Radar Wing 94",
+    "Radar Lead 95",
+    "Radar Wing 95",
+    "Radar Lead 96",
+    "Radar Wing 96",
+    "Radar Lead 97",
+    "Radar Wing 97",
+    "Radar Lead 98",
+    "Radar Wing 98",
+    "Ground",
+    "Approach",
+    "Say zoom",
+    "Say strike",
+    "Lead AB-4 lost",
+    "Air defence lost",
+    "Say BRA",
+    "Say standing",
+    "Say inbound",
+    "Say close",
+    "Bombs due",
+    "Lead down",
+    "Wing down",
+    "First kill",
+    "Radar truck lost",
+    "Tower lost",
+    "Depot lost",
+    "Hangar lost",
+    "Intercept",
+    "Field lost",
+    "Raid over"
+   ]
+  },
+  {
+   "Type": "RevealUnit",
+   "UniqueName": "Track Lead",
+   "UnitsToReveal": [
+    "hold_altitude Lead"
+   ]
+  },
+  {
+   "Type": "RevealUnit",
+   "UniqueName": "Track Wing",
+   "UnitsToReveal": [
+    "hold_altitude Wing"
+   ]
+  },
+  {
+   "Type": "RevealUnit",
+   "UniqueName": "Field",
+   "UnitsToReveal": [
+    "<MAP_UNIT>++hangar_large1",
+    "<MAP_UNIT>++controlTower1_3",
+    "<MAP_UNIT>++VehicleDepot1_4"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Zoom",
+   "Message": "Ops: Two AB-4s inbound, high and fast. Light the burners. Build speed, then pull up to 60 degrees for the zoom climb.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Strike",
+   "Message": "Tower: Bombs on the field!",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "First AB-4",
+   "Message": "Tower: Lead AB-4 is down. Eyes on the second wave.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Report defences",
+   "objectivesToStart": [
+    "Say defences"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Defences",
+   "Message": "Tower: We lost StratoLance. No air defences left.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "BRA",
+   "Message": "Radar: Two more AB-4s, BRA 077, 42 miles, 58 thousand, hot.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Standing",
+   "Message": "Tower: Tower, depot and the big hangar are still up. Nearly everything else is burning.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Inbound",
+   "Message": "Radar: Both AB-4s still inbound at 58 thousand.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Close",
+   "Message": "Tower: They're getting close. We can't take another pass like that.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop Lead track",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Radar Lead 1",
+    "Radar Lead 2",
+    "Radar Lead 3",
+    "Radar Lead 4",
+    "Radar Lead 5",
+    "Radar Lead 6",
+    "Radar Lead 7",
+    "Radar Lead 8",
+    "Radar Lead 9",
+    "Radar Lead 10",
+    "Radar Lead 11",
+    "Radar Lead 12",
+    "Radar Lead 13",
+    "Radar Lead 14",
+    "Radar Lead 15",
+    "Radar Lead 16",
+    "Radar Lead 17",
+    "Radar Lead 18",
+    "Radar Lead 19",
+    "Radar Lead 20",
+    "Radar Lead 21",
+    "Radar Lead 22",
+    "Radar Lead 23",
+    "Radar Lead 24",
+    "Radar Lead 25",
+    "Radar Lead 26",
+    "Radar Lead 27",
+    "Radar Lead 28",
+    "Radar Lead 29",
+    "Radar Lead 30",
+    "Radar Lead 31",
+    "Radar Lead 32",
+    "Radar Lead 33",
+    "Radar Lead 34",
+    "Radar Lead 35",
+    "Radar Lead 36",
+    "Radar Lead 37",
+    "Radar Lead 38",
+    "Radar Lead 39",
+    "Radar Lead 40",
+    "Radar Lead 41",
+    "Radar Lead 42",
+    "Radar Lead 43",
+    "Radar Lead 44",
+    "Radar Lead 45",
+    "Radar Lead 46",
+    "Radar Lead 47",
+    "Radar Lead 48",
+    "Radar Lead 49",
+    "Radar Lead 50",
+    "Radar Lead 51",
+    "Radar Lead 52",
+    "Radar Lead 53",
+    "Radar Lead 54",
+    "Radar Lead 55",
+    "Radar Lead 56",
+    "Radar Lead 57",
+    "Radar Lead 58",
+    "Radar Lead 59",
+    "Radar Lead 60",
+    "Radar Lead 61",
+    "Radar Lead 62",
+    "Radar Lead 63",
+    "Radar Lead 64",
+    "Radar Lead 65",
+    "Radar Lead 66",
+    "Radar Lead 67",
+    "Radar Lead 68",
+    "Radar Lead 69",
+    "Radar Lead 70",
+    "Radar Lead 71",
+    "Radar Lead 72",
+    "Radar Lead 73",
+    "Radar Lead 74",
+    "Radar Lead 75",
+    "Radar Lead 76",
+    "Radar Lead 77",
+    "Radar Lead 78",
+    "Radar Lead 79",
+    "Radar Lead 80",
+    "Radar Lead 81",
+    "Radar Lead 82",
+    "Radar Lead 83",
+    "Radar Lead 84",
+    "Radar Lead 85",
+    "Radar Lead 86",
+    "Radar Lead 87",
+    "Radar Lead 88",
+    "Radar Lead 89",
+    "Radar Lead 90",
+    "Radar Lead 91",
+    "Radar Lead 92",
+    "Radar Lead 93",
+    "Radar Lead 94",
+    "Radar Lead 95",
+    "Radar Lead 96",
+    "Radar Lead 97",
+    "Radar Lead 98"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop Wing track",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Radar Wing 1",
+    "Radar Wing 2",
+    "Radar Wing 3",
+    "Radar Wing 4",
+    "Radar Wing 5",
+    "Radar Wing 6",
+    "Radar Wing 7",
+    "Radar Wing 8",
+    "Radar Wing 9",
+    "Radar Wing 10",
+    "Radar Wing 11",
+    "Radar Wing 12",
+    "Radar Wing 13",
+    "Radar Wing 14",
+    "Radar Wing 15",
+    "Radar Wing 16",
+    "Radar Wing 17",
+    "Radar Wing 18",
+    "Radar Wing 19",
+    "Radar Wing 20",
+    "Radar Wing 21",
+    "Radar Wing 22",
+    "Radar Wing 23",
+    "Radar Wing 24",
+    "Radar Wing 25",
+    "Radar Wing 26",
+    "Radar Wing 27",
+    "Radar Wing 28",
+    "Radar Wing 29",
+    "Radar Wing 30",
+    "Radar Wing 31",
+    "Radar Wing 32",
+    "Radar Wing 33",
+    "Radar Wing 34",
+    "Radar Wing 35",
+    "Radar Wing 36",
+    "Radar Wing 37",
+    "Radar Wing 38",
+    "Radar Wing 39",
+    "Radar Wing 40",
+    "Radar Wing 41",
+    "Radar Wing 42",
+    "Radar Wing 43",
+    "Radar Wing 44",
+    "Radar Wing 45",
+    "Radar Wing 46",
+    "Radar Wing 47",
+    "Radar Wing 48",
+    "Radar Wing 49",
+    "Radar Wing 50",
+    "Radar Wing 51",
+    "Radar Wing 52",
+    "Radar Wing 53",
+    "Radar Wing 54",
+    "Radar Wing 55",
+    "Radar Wing 56",
+    "Radar Wing 57",
+    "Radar Wing 58",
+    "Radar Wing 59",
+    "Radar Wing 60",
+    "Radar Wing 61",
+    "Radar Wing 62",
+    "Radar Wing 63",
+    "Radar Wing 64",
+    "Radar Wing 65",
+    "Radar Wing 66",
+    "Radar Wing 67",
+    "Radar Wing 68",
+    "Radar Wing 69",
+    "Radar Wing 70",
+    "Radar Wing 71",
+    "Radar Wing 72",
+    "Radar Wing 73",
+    "Radar Wing 74",
+    "Radar Wing 75",
+    "Radar Wing 76",
+    "Radar Wing 77",
+    "Radar Wing 78",
+    "Radar Wing 79",
+    "Radar Wing 80",
+    "Radar Wing 81",
+    "Radar Wing 82",
+    "Radar Wing 83",
+    "Radar Wing 84",
+    "Radar Wing 85",
+    "Radar Wing 86",
+    "Radar Wing 87",
+    "Radar Wing 88",
+    "Radar Wing 89",
+    "Radar Wing 90",
+    "Radar Wing 91",
+    "Radar Wing 92",
+    "Radar Wing 93",
+    "Radar Wing 94",
+    "Radar Wing 95",
+    "Radar Wing 96",
+    "Radar Wing 97",
+    "Radar Wing 98"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Hold both calls",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Say inbound",
+    "Say close"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "One down",
+   "Message": "Ops: One AB-4 down. One to go.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Cut the feed",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Radar Lead 1",
+    "Radar Lead 2",
+    "Radar Lead 3",
+    "Radar Lead 4",
+    "Radar Lead 5",
+    "Radar Lead 6",
+    "Radar Lead 7",
+    "Radar Lead 8",
+    "Radar Lead 9",
+    "Radar Lead 10",
+    "Radar Lead 11",
+    "Radar Lead 12",
+    "Radar Lead 13",
+    "Radar Lead 14",
+    "Radar Lead 15",
+    "Radar Lead 16",
+    "Radar Lead 17",
+    "Radar Lead 18",
+    "Radar Lead 19",
+    "Radar Lead 20",
+    "Radar Lead 21",
+    "Radar Lead 22",
+    "Radar Lead 23",
+    "Radar Lead 24",
+    "Radar Lead 25",
+    "Radar Lead 26",
+    "Radar Lead 27",
+    "Radar Lead 28",
+    "Radar Lead 29",
+    "Radar Lead 30",
+    "Radar Lead 31",
+    "Radar Lead 32",
+    "Radar Lead 33",
+    "Radar Lead 34",
+    "Radar Lead 35",
+    "Radar Lead 36",
+    "Radar Lead 37",
+    "Radar Lead 38",
+    "Radar Lead 39",
+    "Radar Lead 40",
+    "Radar Lead 41",
+    "Radar Lead 42",
+    "Radar Lead 43",
+    "Radar Lead 44",
+    "Radar Lead 45",
+    "Radar Lead 46",
+    "Radar Lead 47",
+    "Radar Lead 48",
+    "Radar Lead 49",
+    "Radar Lead 50",
+    "Radar Lead 51",
+    "Radar Lead 52",
+    "Radar Lead 53",
+    "Radar Lead 54",
+    "Radar Lead 55",
+    "Radar Lead 56",
+    "Radar Lead 57",
+    "Radar Lead 58",
+    "Radar Lead 59",
+    "Radar Lead 60",
+    "Radar Lead 61",
+    "Radar Lead 62",
+    "Radar Lead 63",
+    "Radar Lead 64",
+    "Radar Lead 65",
+    "Radar Lead 66",
+    "Radar Lead 67",
+    "Radar Lead 68",
+    "Radar Lead 69",
+    "Radar Lead 70",
+    "Radar Lead 71",
+    "Radar Lead 72",
+    "Radar Lead 73",
+    "Radar Lead 74",
+    "Radar Lead 75",
+    "Radar Lead 76",
+    "Radar Lead 77",
+    "Radar Lead 78",
+    "Radar Lead 79",
+    "Radar Lead 80",
+    "Radar Lead 81",
+    "Radar Lead 82",
+    "Radar Lead 83",
+    "Radar Lead 84",
+    "Radar Lead 85",
+    "Radar Lead 86",
+    "Radar Lead 87",
+    "Radar Lead 88",
+    "Radar Lead 89",
+    "Radar Lead 90",
+    "Radar Lead 91",
+    "Radar Lead 92",
+    "Radar Lead 93",
+    "Radar Lead 94",
+    "Radar Lead 95",
+    "Radar Lead 96",
+    "Radar Lead 97",
+    "Radar Lead 98",
+    "Radar Wing 1",
+    "Radar Wing 2",
+    "Radar Wing 3",
+    "Radar Wing 4",
+    "Radar Wing 5",
+    "Radar Wing 6",
+    "Radar Wing 7",
+    "Radar Wing 8",
+    "Radar Wing 9",
+    "Radar Wing 10",
+    "Radar Wing 11",
+    "Radar Wing 12",
+    "Radar Wing 13",
+    "Radar Wing 14",
+    "Radar Wing 15",
+    "Radar Wing 16",
+    "Radar Wing 17",
+    "Radar Wing 18",
+    "Radar Wing 19",
+    "Radar Wing 20",
+    "Radar Wing 21",
+    "Radar Wing 22",
+    "Radar Wing 23",
+    "Radar Wing 24",
+    "Radar Wing 25",
+    "Radar Wing 26",
+    "Radar Wing 27",
+    "Radar Wing 28",
+    "Radar Wing 29",
+    "Radar Wing 30",
+    "Radar Wing 31",
+    "Radar Wing 32",
+    "Radar Wing 33",
+    "Radar Wing 34",
+    "Radar Wing 35",
+    "Radar Wing 36",
+    "Radar Wing 37",
+    "Radar Wing 38",
+    "Radar Wing 39",
+    "Radar Wing 40",
+    "Radar Wing 41",
+    "Radar Wing 42",
+    "Radar Wing 43",
+    "Radar Wing 44",
+    "Radar Wing 45",
+    "Radar Wing 46",
+    "Radar Wing 47",
+    "Radar Wing 48",
+    "Radar Wing 49",
+    "Radar Wing 50",
+    "Radar Wing 51",
+    "Radar Wing 52",
+    "Radar Wing 53",
+    "Radar Wing 54",
+    "Radar Wing 55",
+    "Radar Wing 56",
+    "Radar Wing 57",
+    "Radar Wing 58",
+    "Radar Wing 59",
+    "Radar Wing 60",
+    "Radar Wing 61",
+    "Radar Wing 62",
+    "Radar Wing 63",
+    "Radar Wing 64",
+    "Radar Wing 65",
+    "Radar Wing 66",
+    "Radar Wing 67",
+    "Radar Wing 68",
+    "Radar Wing 69",
+    "Radar Wing 70",
+    "Radar Wing 71",
+    "Radar Wing 72",
+    "Radar Wing 73",
+    "Radar Wing 74",
+    "Radar Wing 75",
+    "Radar Wing 76",
+    "Radar Wing 77",
+    "Radar Wing 78",
+    "Radar Wing 79",
+    "Radar Wing 80",
+    "Radar Wing 81",
+    "Radar Wing 82",
+    "Radar Wing 83",
+    "Radar Wing 84",
+    "Radar Wing 85",
+    "Radar Wing 86",
+    "Radar Wing 87",
+    "Radar Wing 88",
+    "Radar Wing 89",
+    "Radar Wing 90",
+    "Radar Wing 91",
+    "Radar Wing 92",
+    "Radar Wing 93",
+    "Radar Wing 94",
+    "Radar Wing 95",
+    "Radar Wing 96",
+    "Radar Wing 97",
+    "Radar Wing 98",
+    "Say inbound",
+    "Say close",
+    "Say BRA"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Radar out",
+   "Message": "Ops: Radar truck down. We lost the tracks.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Tower lost call",
+   "Message": "Ops: We lost the control tower.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Depot lost call",
+   "Message": "Ops: Vehicle depot destroyed.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Hangar lost call",
+   "Message": "Ops: The big hangar is down.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "StartObjective",
+   "UniqueName": "Wait for bombs",
+   "objectivesToStart": [
+    "All clear",
+    "All clear late"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Cancel all clear",
+   "options": "Stop",
+   "objectivesToStart": [
+    "Raid over",
+    "Bombs due"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Hold all clear",
+   "options": "Stop",
+   "objectivesToStart": [
+    "All clear",
+    "All clear late"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop short wait",
+   "options": "Stop",
+   "objectivesToStart": [
+    "All clear"
+   ]
+  },
+  {
+   "Type": "StopOrCompleteObjective",
+   "UniqueName": "Drop long wait",
+   "options": "Stop",
+   "objectivesToStart": [
+    "All clear late"
+   ]
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Check field",
+   "Message": "Ops: Both AB-4s down. Checking for bombs still falling.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Field gone",
+   "Message": "Ops: We've lost Broken Atoll.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "ShowMessage",
+   "UniqueName": "Survived",
+   "Message": "Ops: No more bombers. Broken Atoll is still standing.",
+   "PlaySound": true,
+   "ObjectiveFactionOnly": true
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Clear",
+   "endType": "Victory",
+   "endDelay": 5
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Defeat",
+   "endType": "Defeat",
+   "endDelay": 2
+  },
+  {
+   "Type": "EndGame",
+   "UniqueName": "Safe",
+   "endType": "Victory",
+   "endDelay": 5
+  },
+  {
+   "Type": "SpawnUnit",
+   "UniqueName": "First salvo",
+   "UnitsToSpawn": [
+    "R9"
+   ],
+   "GroupsToSpawn": []
+  },
+  {
+   "Type": "RevealUnit",
+   "UniqueName": "Track Vanguard",
+   "UnitsToReveal": [
+    "Vanguard"
+   ]
+  }
+ ]
+}

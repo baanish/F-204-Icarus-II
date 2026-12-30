@@ -1,0 +1,2 @@
+# The build embeds these files, so every checkout needs the same bytes.
+*.json -text

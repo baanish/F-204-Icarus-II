@@ -56,6 +56,7 @@ public sealed class IcarusPlugin : BaseUnityPlugin
 #endif
         harmony = new Harmony(Guid);
         FeaturesOff = PatchTarget.InstallAll(harmony, PatchTargets, Log);
+        BuiltInMissions.Install(Config, harmony);
     }
 
     void OnDestroy() => harmony?.UnpatchSelf();

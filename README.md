@@ -15,6 +15,7 @@ Version 0.7.2 is a prerelease. See the [changelog](CHANGELOG.md) for what change
 - An iris nozzle that opens with afterburner and vectors thrust up to 4 degrees in pitch and yaw.
 - Seven liveries with faction roundels. Primeva gets PALA Navy, Black, Desert and Bare Metal. Boscali gets BDF Matte Gray, Gray Camo and Bare Metal. The aircraft menu opens in your faction's Bare Metal until you pick a livery.
 - Its own engine and gear sounds.
+- A single-player mission, F-204 Icarus II - Hail Mary, in the game's own mission list. To hide it, set `Hail Mary = false` under `[Missions]` in `BepInEx/config/baanish.icarus.cfg` and restart the game.
 
 ![A low, fast pass over the desert in Bare Metal, afterburner lit](docs/img/icarus-flyby.gif)
 
