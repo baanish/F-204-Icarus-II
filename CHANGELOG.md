@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.4
 
 - Rolling while you pull or push past Mach 1.8 no longer damages the spine or tears off a wing. An engine intake brushing the airframe counted as a crash.
 
