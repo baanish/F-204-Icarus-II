@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Rolling while you pull or push past Mach 1.8 no longer damages the spine or tears off a wing. An engine intake brushing the airframe counted as a crash.
+
 ## 0.7.3
 
 - New mission: F-204 Icarus II - Hail Mary, under Missions in the game's mission list.
